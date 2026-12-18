@@ -60,3 +60,47 @@ body {
 /*        background-color: var(--background-light);*/
 /*    }*/
 /*}*/
+
+.task-card {
+  display: block;
+  position: relative;
+  padding: 0.5rem 0.75rem;
+  box-shadow: 0 0 0 2px var(--color-neutral-100);
+
+  background-color: var(--color-neutral-0);
+  outline: 2px solid transparent;
+  outline-offset: 0;
+  transition: 0.15s all ease;
+  color: var(--color-neutral-100);
+  text-decoration: none;
+  cursor: pointer;
+  border-radius: 2px;
+}
+
+.task-card::after {
+  position: absolute;
+  content: "";
+  right: 0.75rem;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.task-card:hover::after {
+  content: "X";
+}
+
+.task-card-text {
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  transition: 0.15s all ease;
+  align-self: flex-start;
+}
+
+.task-card:hover {
+  /*box-shadow:
+    0 0 0 2px var(--color-neutral-100),
+    4px 4px 0px 0 var(--color-neutral-100);*/
+  outline-color: var(--color-neutral-100);
+  outline-offset: 4px;
+}

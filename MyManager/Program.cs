@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using MyManager;
 using MyManager.Http;
 using MyManager.Routing;
 using MyManager.Services;
@@ -6,10 +7,12 @@ using MyManager.Services;
 var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddOpenApi();
 
-builder.RegisterModuleServices();
+// builder.RegisterModuleServices();
 
+builder.Services.RegisterAutoDbContexts();
 builder.Services.RegisterAutoServices();
 
+// only works if an endpoint encounters an exception
 builder.Services.AddProblemDetails(opts =>
 {
     opts.CustomizeProblemDetails = ctx =>

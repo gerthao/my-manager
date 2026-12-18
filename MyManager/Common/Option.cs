@@ -1,10 +1,10 @@
 ﻿using System.Collections;
+using System.Diagnostics.Contracts;
 using System.Runtime.CompilerServices;
 
 namespace MyManager.Common;
 
 public sealed record Some<T>(T Value) where T : notnull;
-
 public sealed record None;
 
 [Union]
@@ -12,161 +12,160 @@ public readonly struct Option<T> : IUnion where T : notnull
 {
     public object Value { get; }
 
-    public Option(Some<T> value) => Value = value;
-    public Option(None value) => Value = value;
+    public Option(Some<T> value)
+    {
+        Value = value;
+    }
 
-    public static Option<T> Of(T? value) => value is null ? new(new None()) : new(new Some<T>(value));
-    public static implicit operator Option<T>(T? value) => value is null ? new(new None()) : new(new Some<T>(value));
+    public Option(None value)
+    {
+        Value = value;
+    }
 
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    [Pure]
+    public static Option<T> Some(T value) => new(new Some<T>(value));
+
+    [Pure]
+    public static Option<T> None => new(new None());
+
+    public static Option<T> Of(T? value) => value is null ? new Option<T>(new None()) : new Option<T>(new Some<T>(value));
+    public static implicit operator Option<T>(T? value) => value is null ? new Option<T>(new None()) : new Option<T>(new Some<T>(value));
+
     public static Option<T> Condition(bool test, Func<T> provider) => test ? provider() : new None();
 
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static Option<T> Condition(bool test, T value) => test ? value : new None();
 
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public bool Contains(T element) => this switch
     {
         Some<T>(var value) => value.Equals(element),
         _ => false,
     };
 
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public bool Exists(Func<T, bool> predicate) => this is Some<T>(var value) && predicate(value);
 
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public Option<T> Filter(Func<T, bool> predicate) => this switch
     {
         Some<T>(var value) when predicate(value) => this,
         _ => new None(),
     };
 
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public Option<T> FilterNot(Func<T, bool> predicate) => this switch
     {
         Some<T>(var value) when !predicate(value) => this,
         _ => new None(),
     };
 
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public Option<TA> FlatMap<TA>(Func<T, Option<TA>> binder) where TA : notnull => this switch
     {
         Some<T>(var value) => binder(value),
         _ => new None(),
     };
 
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public Task<Option<TA>> FlatMapAsync<TA>(Func<T, Option<TA>> binder) where TA : notnull => this switch
     {
         Some<T>(var value) => Task.FromResult(binder(value)),
         _ => Task.FromResult(new Option<TA>(new None())),
     };
 
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public Task<Option<TA>> FlatMapAsync<TA>(Func<T, Task<Option<TA>>> binder) where TA : notnull => this switch
     {
         Some<T>(var value) => binder(value),
         _ => Task.FromResult(new Option<TA>(new None())),
     };
 
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    // public Task<Option<TA>> FlatMapAsync<TA>(Func<T, Task<TA>> binder) where TA : notnull =>
+    //     this switch
+    //     {
+    //         Some<T>(var value) => WrapAsync(binder(value)),
+    //         _ => Task.FromResult(Option<TA>.None),
+    //     };
+    //
+    // private static async Task<Option<TA>> WrapAsync<TA>(Task<TA> task) where TA : notnull
+    //     => Option<TA>.Some(await task);
+
     public TA Fold<TA>(TA ifEmpty, Func<T, TA> operation) where TA : notnull => this switch
     {
         Some<T>(var value) => operation(value),
         _ => ifEmpty,
     };
 
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public TA Fold<TA>(Func<TA> ifEmpty, Func<T, TA> operation) where TA : notnull => this switch
     {
         Some<T>(var value) => operation(value),
         _ => ifEmpty(),
     };
 
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public Task<TA> FoldAsync<TA>(Func<TA> ifEmpty, Func<T, TA> operation) where TA : notnull => this switch
     {
         Some<T>(var value) => Task.FromResult(operation(value)),
         _ => Task.FromResult(ifEmpty()),
     };
 
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public Task<TA> FoldAsync<TA>(Func<Task<TA>> ifEmpty, Func<T, TA> operation) where TA : notnull => this switch
     {
         Some<T>(var value) => Task.FromResult(operation(value)),
         _ => ifEmpty(),
     };
 
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public Task<TA> FoldAsync<TA>(Func<TA> ifEmpty, Func<T, Task<TA>> operation) where TA : notnull => this switch
     {
         Some<T>(var value) => operation(value),
         _ => Task.FromResult(ifEmpty()),
     };
 
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public Task<TA> FoldAsync<TA>(Func<Task<TA>> ifEmpty, Func<T, Task<TA>> operation) where TA : notnull => this switch
     {
         Some<T>(var value) => operation(value),
         _ => ifEmpty(),
     };
 
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ForEach(Action<T> action)
     {
         if (this is Some<T>(var value)) action(value);
     }
 
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public T GetOrElse(T defaultValue) => this switch
     {
         Some<T>(var value) => value,
         _ => defaultValue,
     };
 
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public TA GetOrElse<TA>(Func<TA> provider) where TA : T => this switch
     {
         Some<TA>(var value) => value,
         _ => provider(),
     };
 
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public async Task<T> GetOrElseAsync(Func<Task<T>> defaultValue) => this switch
     {
         Some<T>(var value) => value,
         _ => await defaultValue(),
     };
 
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public Task<T> GetOrElseAsync(Func<T> defaultValue) => this switch
     {
         Some<T>(var value) => Task.FromResult(value),
         _ => Task.FromResult(defaultValue()),
     };
 
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public Option<TA> Map<TA>(Func<T, TA> mapper) where TA : notnull => this switch
     {
         Some<T>(var value) => new Some<TA>(mapper(value)),
         _ => new None(),
     };
 
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public Task<Option<TA>> MapAsync<TA>(Func<T, TA> mapper) where TA : notnull => this switch
     {
         Some<T>(var value) => Task.FromResult<Option<TA>>(new Some<TA>(mapper(value))),
         _ => Task.FromResult<Option<TA>>(new None()),
     };
 
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public async Task<Option<TA>> MapAsync<TA>(Func<T, Task<TA>> mapper) where TA : notnull => this switch
     {
         Some<T>(var value) => await mapper(value),
         _ => new None(),
     };
 
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public Option<T> OrElse(Func<Option<T>> provider) => this switch
     {
         Some<T> => this,
@@ -179,7 +178,6 @@ public readonly struct Option<T> : IUnion where T : notnull
         _ => or,
     };
 
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public Option<T> Tap(Action<T> fn)
     {
         if (this is Some<T>(var value)) fn(value);
@@ -187,7 +185,6 @@ public readonly struct Option<T> : IUnion where T : notnull
         return this;
     }
 
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public Option<T> Tap<TA>(Func<T, TA> fn)
     {
         if (this is Some<T>(var value)) fn(value);
@@ -196,7 +193,6 @@ public readonly struct Option<T> : IUnion where T : notnull
     }
 
 
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public Option<T> TapEmpty(Action fn)
     {
         if (this is None) fn();
@@ -204,7 +200,6 @@ public readonly struct Option<T> : IUnion where T : notnull
         return this;
     }
 
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public Option<T> TapEmpty<TA>(Func<TA> fn)
     {
         if (this is None) fn();

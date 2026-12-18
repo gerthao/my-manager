@@ -14,6 +14,15 @@ import { Form } from "../../components/form.tsx"
 import { Xmark } from "iconoir-react"
 import { formOptions, useForm } from "@tanstack/react-form"
 import { isValidationProblem } from "../../common/functions.ts"
+import {
+  Card,
+  CardActions,
+  CardBody,
+  CardContent,
+  CardLink,
+  CardTitle,
+} from "../../components/card.tsx"
+import { Plus } from "iconoir-react/regular"
 
 export const Route = createFileRoute("/project-board/boards/$boardId/$slug")({
   component: ViewBoardBySlugComponent,
@@ -24,7 +33,11 @@ export const Route = createFileRoute("/project-board/boards/$boardId/$slug")({
   }),
 })
 
-interface AddColumnForm {
+type AddColumnForm = {
+  name: string
+}
+
+type AddCardForm = {
   name: string
 }
 
@@ -46,6 +59,21 @@ function useListColumnsByBoardIdQuery(projectBoardApi: Api<unknown>, boardId: st
       const { data } = await projectBoardApi.api.listColumns(boardId)
 
       return data
+    },
+  })
+}
+
+
+function useCreateColumnMutation(projectBoardApi: Api<unknown>) {
+  return useMutation<
+    CreateColumnResponse,
+    ProblemDetails | ValidationProblemDetails,
+    { boardId: string; body: CreateColumnBody }
+  >({
+    mutationFn: async ({ boardId, body }) => {
+      const response = await projectBoardApi.api.createColumn(boardId, body)
+      if (!response.ok) throw response.error
+      return response.data
     },
   })
 }
@@ -76,18 +104,7 @@ function ViewColumnsByBoardIdComponent() {
   const { projectBoardApi } = Route.useRouteContext()
   const { isPending, isError, data, error } = useListColumnsByBoardIdQuery(projectBoardApi, boardId)
   const queryClient = useQueryClient()
-
-  const createColumn = useMutation<
-    CreateColumnResponse,
-    ProblemDetails | ValidationProblemDetails,
-    { boardId: string; body: CreateColumnBody }
-  >({
-    mutationFn: async ({ boardId, body }) => {
-      const response = await projectBoardApi.api.createColumn(boardId, body)
-      if (!response.ok) throw response.error
-      return response.data
-    },
-  })
+  const createColumn = useCreateColumnMutation(projectBoardApi)
 
   const defaultNewColumnForm: AddColumnForm = {
     name: "",
@@ -128,13 +145,41 @@ function ViewColumnsByBoardIdComponent() {
     },
   })
 
+  const defaultAddCardForm: AddCardForm = {
+    name: "",
+  }
+
+  const addCardFormOpts = formOptions({
+    defaultValues: defaultAddCardForm,
+  })
+
+  const addCardForm = useForm({
+    ...addCardFormOpts,
+    onSubmit: async (data) => {
+      console.log(data)
+    },
+  })
+
   return (
     <div>
       <div style={{ marginBottom: "2rem" }}>
         {!isVisible && (
-          <div>
-            <Button onClick={() => setIsVisible(true)}>Add a column</Button>
-          </div>
+          <Button onClick={() => setIsVisible(true)}>Add a column</Button>
+
+          //           <Card style={{ width: "300px" }}>
+          //             <CardLink href="#">
+          //               <CardBody>
+          //                 <CardContent>
+          //                   <div style={{ display: "flex", alignItems: "center", gap: "0.5ch" }}>
+          //                     <Plus />
+          //                     Add a column
+          //                   </div>
+          //                 </CardContent>
+          //
+          //
+          //               </CardBody>
+          //             </CardLink>
+          //           </Card>
         )}
 
         {isVisible && (
@@ -232,21 +277,37 @@ function ViewColumnsByBoardIdComponent() {
       >
         {data &&
           data.map((boardColumn) => (
-            <div
+            <Card
               key={boardColumn.columnId}
-              style={{
-                display: "grid",
-                gap: "0.5rem",
-                padding: "0.5rem",
-                borderRadius: "2px",
-                boxShadow:
-                  "0 0 0 2px var(--color-neutral-100), 4px 4px 0 0 var(--color-neutral-100)",
-                minWidth: "280px",
-              }}
+              size="300px"
+              style={{ width: "300px", backgroundColor: "var(--color-neutral-10)" }}
             >
-              <h3 style={{ margin: 0 }}>{boardColumn.name}</h3>
-              <button>Add Task</button>
-            </div>
+              <CardBody>
+                <CardTitle>{boardColumn.name}</CardTitle>
+                <div style={{ display: "grid", gap: "0.75rem" }}>
+                  <a className="task-card" href="#">
+                    <p className="task-card-text">Do this task right now.</p>
+                  </a>
+                  <a className="task-card" href="#">
+                    <p className="task-card-text">Do this task right now or else.</p>
+                  </a>
+                  <a className="task-card" href="#">
+                    <p className="task-card-text">Do this task right now or go die in shit.</p>
+                  </a>
+                  <button
+                    type="button"
+                    style={{
+                      border: "none",
+                      padding: "0.5em 1em",
+                      backgroundColor: "var(--color-neutral-20)",
+                      borderRadius: "2px",
+                    }}
+                  >
+                    Add a task
+                  </button>
+                </div>
+              </CardBody>
+            </Card>
           ))}
       </div>
     </div>

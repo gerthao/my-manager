@@ -1,21 +1,32 @@
-import React, {
+import {
   createContext,
   useRef,
   useContext,
-  useEffect,
   useState,
   type ReactNode,
-  type RefObject,
+  type ButtonHTMLAttributes,
+  type HtmlHTMLAttributes,
+  type FC,
+  type AnchorHTMLAttributes,
 } from "react"
 import { useClickOutside } from "../hooks/useClickOutside"
+import { ArrowUp } from "iconoir-react"
 
+type DropdownContextProperties = {
+  open: boolean
+  toggle: () => void
+}
 // Context so the trigger can toggle state without prop-drilling
-const DropdownContext = createContext<{ open: boolean; toggle: () => void }>({
+const DropdownContext = createContext<DropdownContextProperties>({
   open: false,
   toggle: () => {},
 })
 
-export const GtDropdown = ({ children }: { children: ReactNode }) => {
+type DropdownProperties = HtmlHTMLAttributes<HTMLDivElement> & {
+  children: ReactNode
+}
+
+export const Dropdown: FC<DropdownProperties> = ({ children, ...props }) => {
   const [open, setOpen] = useState(false)
   const ref = useRef<HTMLDivElement>(null)
 
@@ -25,31 +36,60 @@ export const GtDropdown = ({ children }: { children: ReactNode }) => {
 
   return (
     <DropdownContext.Provider value={{ open, toggle }}>
-      <div ref={ref} className="dropdown">
+      <div ref={ref} className="dropdown" {...props}>
         {children}
       </div>
     </DropdownContext.Provider>
   )
 }
 
-export const GtDropdownTrigger = ({ children }: { children: ReactNode }) => {
+type DropdownTriggerProperties = ButtonHTMLAttributes<HTMLButtonElement> & {
+  children: ReactNode
+}
+
+export const DropdownTrigger: FC<DropdownTriggerProperties> = ({ children, ...props }) => {
   const { open, toggle } = useContext(DropdownContext)
   return (
-    <button type="button" className="dropdown-trigger" onClick={toggle}>
+    <button
+      type="button"
+      className="dropdown-trigger"
+      onClick={toggle}
+      aria-expanded={open}
+      aria-haspopup="listbox"
+      {...props}
+    >
       {children}
+      <ArrowUp className="dropdown-trigger-icon" aria-hidden={true}></ArrowUp>
     </button>
   )
 }
 
-export const GtDropdownContent = ({ children }: { children: ReactNode }) => {
+type DropdownMenuProperties = HtmlHTMLAttributes<HTMLUListElement> & {
+  children: ReactNode
+}
+
+export const DropdownMenu: FC<DropdownMenuProperties> = ({ children, ...props }) => {
   const { open } = useContext(DropdownContext)
   return (
-    <ul className="dropdown-content" data-dropdown-state={open ? "open" : "closed"}>
+    <ul role="listbox" aria-hidden={open} className="dropdown-menu" {...props}>
       {children}
     </ul>
   )
 }
 
-export const GtDropdownContentItem = ({ children }: { children: ReactNode }) => {
-  return <li className="dropdown-content-item">{children}</li>
+type DropdownMenuItemComponentProps = AnchorHTMLAttributes<HTMLAnchorElement> & {
+  href?: string
+  children: ReactNode
 }
+
+export const DropdownMenuItem: FC<DropdownMenuItemComponentProps> = ({
+  href,
+  children,
+  ...props
+}) => (
+  <li className="dropdown-menu-item">
+    <a className="dropdown-menu-item-action" href={href ?? "#"} {...props}>
+      {children}
+    </a>
+  </li>
+)

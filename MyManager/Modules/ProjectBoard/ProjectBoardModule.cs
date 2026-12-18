@@ -13,11 +13,11 @@ public sealed class ProjectBoardModule : IModule
 
     public void RegisterServices(WebApplicationBuilder builder)
     {
-        var services = builder.Services;
-
-        services.AddDbContext<ProjectBoardDbContext>(options =>
-            options.UseInMemoryDatabase("ProjectBoardDb")
-        );
+        // var services = builder.Services;
+        //
+        // services.AddDbContext<ProjectBoardDbContext>(options =>
+        //     options.UseInMemoryDatabase("ProjectBoardDb")
+        // );
     }
 
     public void UseMiddleware(IApplicationBuilder app)

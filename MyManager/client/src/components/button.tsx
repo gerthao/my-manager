@@ -1,12 +1,14 @@
 ﻿import React from "react"
 
+type ButtonVariant = "text" | "filled" | "outlined"
+
 interface ButtonProperties extends React.ButtonHTMLAttributes<HTMLButtonElement> {
-  variant?: "text" | "filled" | "outlined"
+  variant?: ButtonVariant
   isLoading?: boolean
 }
 
 const Button: React.FC<ButtonProperties> = ({
-  variant = "primary",
+  variant = "outlined",
   onClick,
   disabled,
   children,

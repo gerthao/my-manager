@@ -37,7 +37,7 @@ public static class CreateBoardEndpoint
                     Instance = "/api/project-board/boards",
                 }.Pipe(TypedResults.Conflict),
                 Right<CreateBoardResponse>(var response) => response
-                    .Tap(r => CreateBoardLogs.LogCreated(services.Logger, r.BoardId, r.Slug))
+                    .Tap(r => BoardLogs.LogCreated(services.Logger, r.BoardId, r.Slug))
                     .Pipe(r => TypedResults.Created($"/api/project-board/boards/{r.BoardId}-{r.Slug}", r)),
             },
         };

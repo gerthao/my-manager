@@ -35,7 +35,7 @@ public static class ResultExtensions
             );
 
         public static async Task<Result<T>> TryAsync<TException>(Func<Task<T>> action, Func<TException, bool> when,
-                                                                 Func<TException, Error> mapErr)
+            Func<TException, Error> mapErr)
             where TException : Exception
         {
             try
@@ -49,7 +49,7 @@ public static class ResultExtensions
         }
 
         public static async Task<Result<T>> TryAsync<TException>(Func<Task<T>> action,
-                                                                 Func<TException, Error> mapErr)
+            Func<TException, Error> mapErr)
             where TException : Exception
         {
             try
@@ -125,7 +125,7 @@ public static class ResultExtensions
             {
                 Failure<T>(var error) => new Failure<TA>(error),
                 Success<T>(var value) => await flatmap(value).ConfigureAwait(false),
-                _                     => throw new UnreachableException(),
+                _ => throw new UnreachableException(),
             };
         }
 
@@ -155,7 +155,7 @@ public static class ResultExtensions
             {
                 Failure<T>(var error) => new Failure<TA>(error),
                 Success<T>(var value) => new Success<TA>(await mapper(value).ConfigureAwait(false)),
-                _                     => throw new UnreachableException(),
+                _ => throw new UnreachableException(),
             };
         }
 

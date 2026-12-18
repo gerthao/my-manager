@@ -2,9 +2,14 @@
 
 public static class OptionExtensions
 {
-    extension<T>(T? value) where T : notnull
+    extension<T>(T? value) where T : class
     {
-        public Option<T> ToOption() => value;
+        public Option<T> ToOption() => value is not null ? Option<T>.Some(value) : Option<T>.None;
+    }
+
+    extension<T>(T? value) where T : struct
+    {
+        public Option<T> ToOption() => value.HasValue ? Option<T>.Some(value.Value) : Option<T>.None;
     }
 
     extension<TA, TB>(Option<(TA, TB)> option)
@@ -14,16 +19,16 @@ public static class OptionExtensions
         public (Option<TA>, Option<TB>) Unzip() => option switch
         {
             Some<(TA, TB)>(var (ta, tb)) => (new Some<TA>(ta), new Some<TB>(tb)),
-            _                            => (new None(), new None()),
+            _ => (new None(), new None()),
         };
     }
 
-    extension<T>(Option<T> opt) where T : class
+    extension<T>(Option<T> option) where T : class
     {
-        public T? OrNull() => opt switch
+        public T? OrNull() => option switch
         {
             Some<T>(var value) => value,
-            _                  => null,
+            _ => null,
         };
     }
 
@@ -32,13 +37,13 @@ public static class OptionExtensions
         public T? OrNullable() => opt switch
         {
             Some<T>(var value) => value,
-            _                  => null,
+            _ => null,
         };
 
         public T OrDefault() => opt switch
         {
             Some<T>(var value) => value,
-            _                  => default,
+            _ => default,
         };
     }
 
@@ -86,10 +91,11 @@ public static class OptionExtensions
 
     extension<T>(Option<Option<T>> option) where T : notnull
     {
-        public Option<T> Flatten() => option.Fold(
-            () => new None(),
-            innerOption => innerOption
-        );
+        public Option<T> Flatten() => option switch
+        {
+            Some<Option<T>>(var innerOption) => innerOption,
+            _ => Option<T>.None,
+        };
     }
 
     extension<T>(Task<Option<Option<T>>> t) where T : notnull
@@ -128,7 +134,7 @@ public static class OptionExtensions
             return option switch
             {
                 Some<T>(var val) => await binder(val).ConfigureAwait(false),
-                _                => new None(),
+                _ => new None(),
             };
         }
 
@@ -151,7 +157,7 @@ public static class OptionExtensions
             return option switch
             {
                 Some<T>(var val) => new Some<TA>(await mapper(val).ConfigureAwait(false)),
-                _                => new None(),
+                _ => new None(),
             };
         }
 

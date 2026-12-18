@@ -17,10 +17,21 @@ public readonly struct Validated<TE, TA> : IUnion
 {
     public object Value { get; }
 
-    public Validated(Valid<TA> value) => Value = value;
-    public Validated(Invalid<TE> value) => Value = value;
+    public Validated(Valid<TA> value)
+    {
+        Value = value;
+    }
 
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public Validated(Invalid<TE> value)
+    {
+        Value = value;
+    }
+
+    public static Validated<TE, TA> Valid(TA value) => new(new Valid<TA>(value));
+    public static Validated<TE, TA> Invalid(NonEmptyList<TE> value) => new(new Invalid<TE>(value));
+    public static Validated<TE, TA> Invalid(TE value, params List<TE> values) => new(new Invalid<TE>(new NonEmptyList<TE>(value, values)));
+    public static Validated<TE, TA> Invalid(TE value) => new(new Invalid<TE>(new NonEmptyList<TE>(value)));
+
     public Validated<TE, (TA, TB)> Combine<TB>(Validated<TE, TB> that)
         where TB : notnull => (this, that) switch
     {
@@ -30,7 +41,6 @@ public readonly struct Validated<TE, TA> : IUnion
         (_, Invalid<TE>(var e2)) => e2,
     };
 
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public Validated<TE, TC> Combine<TB, TC>(Validated<TE, TB> that, Func<TA, TB, TC> map)
         where TB : notnull
         where TC : notnull => (this, that) switch
@@ -41,7 +51,6 @@ public readonly struct Validated<TE, TA> : IUnion
         (_, Invalid<TE>(var e2)) => e2,
     };
 
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public Validated<TE, TC> Combine<TB, TC>(Validated<TE, TB> that, Func<TA, TB, TC> map,
         Func<NonEmptyList<TE>, NonEmptyList<TE>, NonEmptyList<TE>> combineErrors)
         where TB : notnull
@@ -53,15 +62,12 @@ public readonly struct Validated<TE, TA> : IUnion
         (_, Invalid<TE>(var e2)) => e2,
     };
 
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static Validated<TE, TA> Condition(bool test, Func<TA> valid, Func<TE> invalid) =>
         test ? valid() : NonEmptyList<TE>.One(invalid());
 
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static Validated<TE, TA> Ensure(TA value, Func<TA, bool> predicate, Func<TE> invalid) =>
         predicate(value) ? value : NonEmptyList<TE>.One(invalid());
 
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public T Fold<T>(Func<NonEmptyList<TE>, T> ifInvalid, Func<TA, T> ifValid) => this switch
     {
         Valid<TA>(var validValue) => ifValid(validValue),
@@ -92,13 +98,11 @@ public readonly struct Validated<TE, TA> : IUnion
         Invalid<TE>(var invalidValue) => Task.FromResult(ifInvalid(invalidValue)),
     };
 
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ForEach(Action<TA> action)
     {
         if (this is Valid<TA>(var validValue)) action(validValue);
     }
 
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public Validated<TE, TB> Map<TB>(Func<TA, TB> map) where TB : notnull => this switch
     {
         Valid<TA>(var validValue) => map(validValue),
@@ -111,7 +115,6 @@ public readonly struct Validated<TE, TA> : IUnion
 
     public static implicit operator Validated<TE, TA>(TE error) => new(new Invalid<TE>(new NonEmptyList<TE>(error)));
 
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public Validated<TE, TA> Tap(Action<TA> fn)
     {
         if (this is Valid<TA>(var value)) fn(value);
@@ -119,7 +122,6 @@ public readonly struct Validated<TE, TA> : IUnion
         return this;
     }
 
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public Validated<TE, TA> Tap<TB>(Func<TA, TB> fn)
     {
         if (this is Valid<TA>(var value)) fn(value);
@@ -127,7 +129,6 @@ public readonly struct Validated<TE, TA> : IUnion
         return this;
     }
 
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public Validated<TE, TA> TapInvalid<TB>(Func<NonEmptyList<TE>, TB> fn)
     {
         if (this is Invalid<TE>(var value)) fn(value);
@@ -135,7 +136,6 @@ public readonly struct Validated<TE, TA> : IUnion
         return this;
     }
 
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public Validated<TE, TA> TapInvalid(Action<NonEmptyList<TE>> fn)
     {
         if (this is Invalid<TE>(var value)) fn(value);
@@ -143,13 +143,12 @@ public readonly struct Validated<TE, TA> : IUnion
         return this;
     }
 
-    public override String ToString() => this switch
+    public override string ToString() => this switch
     {
         Valid<TA>(var value) => $"Valid({value})",
-        Invalid<TE>(var errors) => $"Invalid([{string.Join(", ", errors)}]"
+        Invalid<TE>(var errors) => $"Invalid([{string.Join(", ", errors)}]",
     };
 
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public Validated<TE, (TA, TB)> Zip<TB>(Validated<TE, TB> that) where TB : notnull => (this, that) switch
     {
         (Valid<TA>(var a), Valid<TB>(var b)) => (a, b),
@@ -158,10 +157,8 @@ public readonly struct Validated<TE, TA> : IUnion
         (_, Invalid<TE>(var e2)) => e2,
     };
 
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public Validated<TE, TA> ZipLeft<TB>(Validated<TE, TB> that) where TB : notnull => Combine(that, (a, _) => a);
 
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public Validated<TE, TB> ZipRight<TB>(Validated<TE, TB> that) where TB : notnull => Combine(that, (_, b) => b);
 
     public IEnumerator<TA> GetEnumerator()

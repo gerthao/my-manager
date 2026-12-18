@@ -9,28 +9,28 @@ public static class StringExtensions
         public Option<bool> ToBoolOption() =>
             bool.TryParse(str, out var result) ? new Some<bool>(result) : new None();
 
-        public Option<DateTimeOffset> ToDateTimeOffsetOption() =>
-            DateTimeOffset.TryParse(str, out var result)
+        public Option<DateTimeOffset> ToDateTimeOffsetOption(IFormatProvider? provider = null) =>
+            DateTimeOffset.TryParse(str, provider, out var result)
                 ? new Some<DateTimeOffset>(result)
                 : new None();
 
-        public Option<DateTime> ToDateTimeOption() =>
-            DateTime.TryParse(str, out var result) ? new Some<DateTime>(result) : new None();
+        public Option<DateTime> ToDateTimeOption(IFormatProvider? provider = null) =>
+            DateTime.TryParse(str, provider, out var result) ? new Some<DateTime>(result) : new None();
 
-        public Option<decimal> ToDecimalOption() =>
-            decimal.TryParse(str, out var result) ? new Some<decimal>(result) : new None();
+        public Option<decimal> ToDecimalOption(IFormatProvider? provider = null) =>
+            decimal.TryParse(str, provider, out var result) ? new Some<decimal>(result) : new None();
 
         public Option<decimal> ToDecimalOption(NumberStyles style, IFormatProvider? provider = null) =>
             decimal.TryParse(str, style, provider, out var result) ? new Some<decimal>(result) : new None();
 
-        public Option<double> ToDoubleOption() =>
-            double.TryParse(str, out var result) ? new Some<double>(result) : new None();
+        public Option<double> ToDoubleOption(IFormatProvider? provider = null) =>
+            double.TryParse(str, provider, out var result) ? new Some<double>(result) : new None();
 
         public Option<double> ToDoubleOption(NumberStyles style, IFormatProvider? provider = null) =>
             double.TryParse(str, style, provider, out var result) ? new Some<double>(result) : new None();
 
-        public Option<float> ToFloatOption() =>
-            float.TryParse(str, out var result) ? new Some<float>(result) : new None();
+        public Option<float> ToFloatOption(IFormatProvider? provider = null) =>
+            float.TryParse(str, provider, out var result) ? new Some<float>(result) : new None();
 
         public Option<float> ToFloatOption(NumberStyles style, IFormatProvider? provider = null) =>
             float.TryParse(str, style, provider, out var result) ? new Some<float>(result) : new None();
@@ -53,15 +53,13 @@ public static class StringExtensions
         public Option<string> ToNonEmpty(bool includesWhiteSpace = false)
         {
             if (includesWhiteSpace)
-            {
                 return string.IsNullOrWhiteSpace(str) ? new None() : new Some<string>(str);
-            }
 
             return string.IsNullOrEmpty(str) ? new None() : new Some<string>(str);
         }
 
-        public Option<TimeSpan> ToTimeSpanOption() =>
-            TimeSpan.TryParse(str, out var result) ? new Some<TimeSpan>(result) : new None();
+        public Option<TimeSpan> ToTimeSpanOption(IFormatProvider? provider = null) =>
+            TimeSpan.TryParse(str, provider, out var result) ? new Some<TimeSpan>(result) : new None();
 
         public Option<Uri> ToUriOption() => Uri.TryCreate(str, UriKind.Absolute, out var result)
             ? new Some<Uri>(result)

@@ -12,6 +12,8 @@ public sealed class Column : ICreateTimestampedEntity, IModifyTimestampedEntity
 
     public int BoardId { get; set; }
 
+    public int Position { get; set; }
+
     public ICollection<Card> Cards { get; set; } = [];
 
     public Board Board { get; set; } = null!;

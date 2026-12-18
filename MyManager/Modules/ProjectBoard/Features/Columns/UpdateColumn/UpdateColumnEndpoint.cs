@@ -37,18 +37,24 @@ public static class UpdateColumnEndpoint
                     detail:
                     $"Could not update column with id {request.ColumnId} with board id {request.BoardId}. Request is invalid.",
                     instance: $"/api/project-board/boards/{request.BoardId}/columns/{request.ColumnId}",
-                    extensions: new() { ["traceId"] = Activity.Current?.Id })
+                    extensions: new Dictionary<string, object?>
+                    {
+                        ["traceId"] = Activity.Current?.Id,
+                    })
                 .Pipe(TypedResults.BadRequest),
             Valid<UpdateColumnCommand>(var command) => await services.Handler.Handle(command, ct) switch
             {
                 Left<UpdateColumnError>(ColumnUnchanged unchanged) => TypedResults.NoContent(),
-                Left<UpdateColumnError>(ColumnNotFound notFound) => new ProblemDetails()
+                Left<UpdateColumnError>(ColumnNotFound notFound) => new ProblemDetails
                 {
                     Title = "Column could not be updated",
                     Detail =
                         $"Could not update column with id {request.ColumnId} with board id {request.BoardId}. Column does not exist.",
                     Instance = $"/api/project-board/boards/{request.BoardId}/columns/{request.ColumnId}",
-                    Extensions = { ["traceId"] = Activity.Current?.Id },
+                    Extensions =
+                    {
+                        ["traceId"] = Activity.Current?.Id,
+                    },
                 }.Pipe(TypedResults.NotFound),
                 Right<UpdateColumnResponse>(var response) => response.Pipe(TypedResults.Ok),
             },
@@ -80,7 +86,7 @@ public sealed record UpdateColumnResponse(
 
 public readonly record struct UpdateColumnServices(
     IValidator<UpdateColumnRequest, UpdateColumnCommand> Validator,
-    IRequestHandler<UpdateColumnCommand, Either<UpdateColumnError, UpdateColumnResponse>> Handler,
+    IRequestHandler<UpdateColumnCommand, UpdateColumnError, UpdateColumnResponse> Handler,
     ILogger<ProjectBoardModule> Logger
 );
 
@@ -89,13 +95,20 @@ public sealed record UpdateColumnError : IUnion
 {
     public object Value { get; }
 
-    public UpdateColumnError(ColumnNotFound value) => Value = value;
-    public UpdateColumnError(ColumnUnchanged value) => Value = value;
+    public UpdateColumnError(ColumnNotFound value)
+    {
+        Value = value;
+    }
+
+    public UpdateColumnError(ColumnUnchanged value)
+    {
+        Value = value;
+    }
 }
 
 [RegisterScoped]
 public sealed class UpdateColumnHandler(ProjectBoardDbContext db)
-    : IRequestHandler<UpdateColumnCommand, Either<UpdateColumnError, UpdateColumnResponse>>
+    : IRequestHandler<UpdateColumnCommand, UpdateColumnError, UpdateColumnResponse>
 {
     public async Task<Either<UpdateColumnError, UpdateColumnResponse>> Handle(UpdateColumnCommand command,
         CancellationToken ct = default)
@@ -111,9 +124,7 @@ public sealed class UpdateColumnHandler(ProjectBoardDbContext db)
             return new UpdateColumnError(new ColumnNotFound());
 
         if (command.Name is Some<string>(var n))
-        {
             column.Name = n;
-        }
 
         await db.SaveChangesAsync(ct);
 

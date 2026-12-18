@@ -106,6 +106,7 @@ function CreateBoardComponent() {
                   autoComplete={"false"}
                   autoCapitalize={"true"}
                   autoFocus={true}
+                  placeholder="Enter name"
                 />
               </FormGroup>
             )}
@@ -120,6 +121,7 @@ function CreateBoardComponent() {
                   id={field.name}
                   name={field.name}
                   onChange={(e) => field.handleChange(e.target.value)}
+                  placeholder="Enter description"
                 />
               </FormGroup>
             )}

@@ -24,7 +24,7 @@ public sealed record NonEmptyList<T>(T Head, IReadOnlyList<T> Tail) : IReadOnlyL
 
     public NonEmptyList<T> Concat(NonEmptyList<T> other)
     {
-        List<T> newTail = [..Tail, other.Head];
+        List<T> newTail = [.. Tail, other.Head];
         newTail.AddRange(other.Tail);
         return [with(Head, newTail)];
     }
@@ -52,7 +52,10 @@ public sealed record NonEmptyList<T>(T Head, IReadOnlyList<T> Tail) : IReadOnlyL
 
     public List<T> ToList()
     {
-        List<T> list = new(Count) { Head };
+        List<T> list = new(Count)
+        {
+            Head,
+        };
         list.AddRange(Tail);
         return list;
     }

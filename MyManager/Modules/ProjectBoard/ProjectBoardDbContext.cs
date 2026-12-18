@@ -1,14 +1,18 @@
 ﻿using Microsoft.EntityFrameworkCore;
+using MyManager.Attributes;
 using MyManager.Common.Domain.Entities;
 using MyManager.Modules.ProjectBoard.Domain.Entities;
 
 namespace MyManager.Modules.ProjectBoard;
 
+[RegisterDbContext]
 public sealed class ProjectBoardDbContext(DbContextOptions<ProjectBoardDbContext> options) : DbContext(options)
 {
     public DbSet<Board> Boards { get; set; }
     public DbSet<Column> Columns { get; set; }
     public DbSet<Card> Cards { get; set; }
+
+    public static void ConfigureOptions(DbContextOptionsBuilder optionsBuilder) => optionsBuilder.UseInMemoryDatabase("ProjectBoardDb");
 
     public override async Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
     {

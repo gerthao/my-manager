@@ -5,6 +5,6 @@ namespace MyManager.Modules.ProjectBoard.Features.Boards.UpdateBoard;
 
 public readonly record struct UpdateBoardServices(
     IValidator<UpdateBoardRequest, UpdateBoardCommand> Validator,
-    IRequestHandler<UpdateBoardCommand, Either<UpdateBoardError, UpdateBoardResponse>> Handler,
+    IRequestHandler<UpdateBoardCommand, UpdateBoardError, UpdateBoardResponse> Handler,
     ILogger<ProjectBoardModule> Logger
 );

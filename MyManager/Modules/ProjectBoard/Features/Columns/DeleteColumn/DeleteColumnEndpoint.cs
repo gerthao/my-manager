@@ -11,7 +11,7 @@ using MyManager.Routing.Attributes;
 
 namespace MyManager.Modules.ProjectBoard.Features.Columns.DeleteColumn;
 
-using DeleteColumnResult = Results<NotFound, Conflict, Ok<DeleteColumnResponse>>;
+using DeleteColumnResult = Results<NotFound<ProblemDetails>, Conflict<ProblemDetails>, NoContent>;
 
 public static class DeleteColumnEndpoint
 {
@@ -22,12 +22,26 @@ public static class DeleteColumnEndpoint
     public static async Task<DeleteColumnResult> HandleEndpoint(
         [AsParameters] DeleteColumnRequest request,
         [AsParameters] DeleteColumnServices services,
+        HttpContext httpContext,
         CancellationToken ct = default) =>
         await services.Handler.Handle(request, ct) switch
         {
-            Left<DeleteColumnError>(ColumnNotFound err) => TypedResults.NotFound(),
-            Left<DeleteColumnError>(ColumnToDeleteHasCards err) => TypedResults.Conflict(),
-            Right<DeleteColumnResponse>(var response) => TypedResults.Ok(response),
+            Left<DeleteColumnError>(ColumnNotFound columnNotFound) => TypedResults.NotFound(
+                new ProblemDetails
+                {
+                    Title = "Column not deleted",
+                    Detail = "Could not delete column. Column does not exist.",
+                    Instance = httpContext.Request.Path.Value,
+                }
+            ),
+            Left<DeleteColumnError>(ColumnToDeleteHasCards columnToDeleteHasCards) => TypedResults.Conflict(
+                new ProblemDetails
+                {
+                    Title = "Column not deleted",
+                    Detail = "Could not delete column.  Column must be empty to be deleted.",
+                    Instance = httpContext.Request.Path.Value,
+                }),
+            Right<Unit> => TypedResults.NoContent(),
         };
 }
 
@@ -46,27 +60,33 @@ public sealed record DeleteColumnResponse(
 [Union]
 public readonly record struct DeleteColumnError : IUnion
 {
-    public DeleteColumnError(ColumnNotFound value) => Value = value;
-    public DeleteColumnError(ColumnToDeleteHasCards value) => Value = value;
+    public DeleteColumnError(ColumnNotFound value)
+    {
+        Value = value;
+    }
+
+    public DeleteColumnError(ColumnToDeleteHasCards value)
+    {
+        Value = value;
+    }
 
     public object Value { get; }
 }
 
 public readonly record struct DeleteColumnServices(
-    IRequestHandler<DeleteColumnRequest, Either<DeleteColumnError, DeleteColumnResponse>> Handler,
+    IRequestHandler<DeleteColumnRequest, DeleteColumnError, Unit> Handler,
     ILogger<ProjectBoardModule> Logger
 );
 
 [RegisterScoped]
 public sealed class DeleteColumnHandler(ProjectBoardDbContext db)
-    : IRequestHandler<DeleteColumnRequest, Either<DeleteColumnError, DeleteColumnResponse>>
+    : IRequestHandler<DeleteColumnRequest, DeleteColumnError, Unit>
 {
-    public async Task<Either<DeleteColumnError, DeleteColumnResponse>> Handle(DeleteColumnRequest request,
+    public async Task<Either<DeleteColumnError, Unit>> Handle(DeleteColumnRequest request,
         CancellationToken ct = default)
     {
-        var column =
-            await db.Columns
-                .FirstOrDefaultAsync(c => c.BoardId == request.BoardId && c.ColumnId == request.ColumnId, ct);
+        var column = await db.Columns
+            .FirstOrDefaultAsync(c => c.BoardId == request.BoardId && c.ColumnId == request.ColumnId, ct);
 
         if (column is null)
             return new DeleteColumnError(new ColumnNotFound());
@@ -80,6 +100,7 @@ public sealed class DeleteColumnHandler(ProjectBoardDbContext db)
 
         await db.SaveChangesAsync(ct);
 
-        return new DeleteColumnResponse(column.BoardId, column.ColumnId, column.Name, column.ModifiedAt);
+        return Unit.Default;
+        // return new DeleteColumnResponse(column.BoardId, column.ColumnId, column.Name, column.ModifiedAt);
     }
 }

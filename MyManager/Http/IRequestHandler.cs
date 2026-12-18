@@ -1,8 +1,16 @@
-﻿namespace MyManager.Http;
+﻿using MyManager.Common;
+using MyManager.Modules.ProjectBoard.Features.Cards;
 
-public interface IRequestHandler<in TRequest, TResponse>
+namespace MyManager.Http;
+
+public interface IRequestHandler<in TRequest, TError, TSuccess> where TError : notnull where TSuccess : notnull
 {
-    Task<TResponse> Handle(TRequest request, CancellationToken ct = default);
+    Task<Either<TError, TSuccess>> Handle(TRequest request, CancellationToken ct = default);
+}
+
+public interface IRequestHandler<in TRequest, TResult>
+{
+    Task<TResult> Handle(TRequest request, CancellationToken ct = default);
 }
 
 public interface IRequestHandler<in TRequest>

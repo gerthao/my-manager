@@ -15,7 +15,7 @@ public static class GetColumnByIdEndpoint
     [MapGet("/api/project-board/boards/{boardId:int}/columns/{columnId:int}")]
     [WithName("GetColumnById")]
     [WithTags("Columns")]
-    [WithSummary("Get a column by its ID")]
+    [WithSummary("Get a column by its ID.")]
     public static async Task<GetColumnByIdResult> HandleEndpoint(
         [AsParameters] GetColumnByIdRequest request,
         [AsParameters] GetColumnByIdServices services,

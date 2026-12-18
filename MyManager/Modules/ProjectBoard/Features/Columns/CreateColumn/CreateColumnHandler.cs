@@ -9,7 +9,7 @@ namespace MyManager.Modules.ProjectBoard.Features.Columns.CreateColumn;
 
 [RegisterScoped]
 public sealed class CreateColumnHandler(ProjectBoardDbContext db)
-    : IRequestHandler<CreateColumnCommand, Either<CreateColumnError, CreateColumnResponse>>
+    : IRequestHandler<CreateColumnCommand, CreateColumnError, CreateColumnResponse>
 {
     public async Task<Either<CreateColumnError, CreateColumnResponse>> Handle(CreateColumnCommand command,
         CancellationToken ct = default)

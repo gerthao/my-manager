@@ -24,34 +24,35 @@ public static class UpdateBoardEndpoint
     public static async Task<UpdateBoardResult> HandleEndpoint(
         [AsParameters] UpdateBoardRequest request,
         [AsParameters] UpdateBoardServices services,
+        HttpContext httpContext,
         CancellationToken ct = default
     ) => services.Validator.Validate(request) switch
     {
-        Invalid<ValidationError>(var errors) => errors.AsValidationProblem(
+        Invalid<ValidationError>(var validationErrors) => validationErrors.AsValidationProblem(
             title: "Board could not be updated",
             detail: $"Could not update board with id {request.BoardId}. Request is invalid.",
-            instance: $"/api/project-board/boards/{request.BoardId}",
-            extensions: new()
+            instance: httpContext.Request.Path.Value,
+            extensions: new Dictionary<string, object?>
             {
-                ["traceId"] = Activity.Current?.Id
+                ["traceId"] = Activity.Current?.Id,
             }
         ).Pipe(TypedResults.BadRequest),
         Valid<UpdateBoardCommand>(var command) => await services.Handler.Handle(command, ct) switch
         {
-            Left<UpdateBoardError>(BoardNotFound error) => new ProblemDetails()
+            Left<UpdateBoardError>(BoardNotFound boardNotFound) => new ProblemDetails
             {
                 Title = "Board could not be updated",
                 Detail = $"Could not update board with id {request.BoardId}. Board does not exist.",
-                Instance = $"/api/project-board/boards/{request.BoardId}",
+                Instance = httpContext.Request.Path.Value,
                 Extensions =
                 {
-                    ["traceId"] = Activity.Current?.Id
-                }
+                    ["traceId"] = Activity.Current?.Id,
+                },
             }.Pipe(TypedResults.NotFound),
-            Left<UpdateBoardError>(BoardUnchanged error) => TypedResults.NoContent(),
+            Left<UpdateBoardError>(BoardUnchanged boardUnchanged) => TypedResults.NoContent(),
             Right<UpdateBoardResponse>(var updated) => updated
                 .Tap(u => UpdateBoardLogs.LogUpdated(services.Logger, u.BoardId, u.Slug))
-                .Pipe(TypedResults.Ok)
+                .Pipe(TypedResults.Ok),
         },
     };
 }

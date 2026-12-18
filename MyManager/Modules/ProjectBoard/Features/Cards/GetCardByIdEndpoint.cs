@@ -16,10 +16,11 @@ public static class GetCardByIdEndpoint
     [MapGet("/api/project-board/boards/{boardId:int}/cards/{cardId:int}")]
     [WithTags("Cards")]
     [WithName("GetCard")]
-    [WithSummary("Get a card from a board by ID")]
+    [WithSummary("Get a card from a board by ID.")]
     public static async Task<GetCardByIdResult> HandleEndpoint(
         [AsParameters] GetCardByIdRequest request,
         [AsParameters] GetCardByIdServices services,
+        HttpContext httpContext,
         CancellationToken ct = default) =>
         await services.Handler.Handle(request, ct) switch
         {
@@ -27,7 +28,7 @@ public static class GetCardByIdEndpoint
             {
                 Title = "Card not found",
                 Detail = "Could not find card.",
-                Status = StatusCodes.Status404NotFound
+                Instance = httpContext.Request.Path.Value,
             }.Pipe(TypedResults.NotFound),
             Some<GetCardByIdResponse>(var response) => TypedResults.Ok(response),
         };
@@ -35,6 +36,7 @@ public static class GetCardByIdEndpoint
 
 public sealed record GetCardByIdRequest(
     int BoardId,
+    int ColumnId,
     int CardId
 );
 
@@ -49,16 +51,11 @@ public sealed record GetCardByIdResponse(
 public sealed class GetCardByIdHandler(ProjectBoardDbContext db)
     : IRequestHandler<GetCardByIdRequest, Option<GetCardByIdResponse>>
 {
-    public async Task<Option<GetCardByIdResponse>> Handle(GetCardByIdRequest request,
-        CancellationToken ct = default)
-    {
-        var card = await db.Cards
-            .Where(c => c.CardId == request.CardId && c.BoardId == request.BoardId)
+    public async Task<Option<GetCardByIdResponse>> Handle(GetCardByIdRequest request, CancellationToken ct = default) =>
+        await db.Cards
+            .Where(c => c.CardId == request.CardId && request.ColumnId == c.ColumnId && c.BoardId == request.BoardId)
             .Select(c => new GetCardByIdResponse(c.Name, c.Description, c.CreatedAt, c.ModifiedAt))
-            .FirstOrDefaultAsync(ct);
-
-        return Option<GetCardByIdResponse>.Of(card);
-    }
+            .FirstOptionAsync(ct);
 }
 
 public readonly record struct GetCardByIdServices(

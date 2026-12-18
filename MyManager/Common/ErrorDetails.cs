@@ -8,7 +8,19 @@ public sealed record ErrorDetails(
 )
 {
     public static readonly ErrorDetails Empty = new();
-    public static ErrorDetails GlobalErrorOnly(Error error) => new() { GlobalError = error };
-    public static ErrorDetails FieldErrorOnly(IEnumerable<ValidationError> errors) => new() { FieldErrors = errors };
-    public static ErrorDetails FieldErrorOnly(params ValidationError[] errors) => new() { FieldErrors = errors };
+
+    public static ErrorDetails GlobalErrorOnly(Error error) => new()
+    {
+        GlobalError = error,
+    };
+
+    public static ErrorDetails FieldErrorOnly(IEnumerable<ValidationError> errors) => new()
+    {
+        FieldErrors = errors,
+    };
+
+    public static ErrorDetails FieldErrorOnly(params ValidationError[] errors) => new()
+    {
+        FieldErrors = errors,
+    };
 }

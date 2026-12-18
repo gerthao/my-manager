@@ -72,9 +72,9 @@ public static class EitherExtensions
 
             return either switch
             {
-                Left<TL>(var left)   => left,
+                Left<TL>(var left) => left,
                 Right<TR>(var right) => await binder(right).ConfigureAwait(false),
-                _                        => throw new UnreachableException(),
+                _ => throw new UnreachableException(),
             };
         }
 
@@ -105,9 +105,9 @@ public static class EitherExtensions
 
             return either switch
             {
-                Left<TL> (var leftValue)   => new Left<TL>(leftValue),
+                Left<TL> (var leftValue) => new Left<TL>(leftValue),
                 Right<TR> (var rightValue) => new Right<TR1>(await mapper(rightValue).ConfigureAwait(false)),
-                _                              => throw new UnreachableException(),
+                _ => throw new UnreachableException(),
             };
         }
 

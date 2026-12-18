@@ -9,3 +9,4 @@ public sealed record ColumnAlreadyExists(int? ColumnId = null, int? BoardId = nu
 public sealed record ColumnNotFound(int? ColumnId = null, int? BoardId = null, string? Description = null);
 public sealed record ColumnToDeleteHasCards(int? ColumnId = null, int? BoardId = null, string? Description = null);
 public sealed record ColumnUnchanged(int? ColumnId = null, int? BoardId = null, string? Description = null);
+public sealed record ColumnNotMoved(int BoardId, int ColumnId);

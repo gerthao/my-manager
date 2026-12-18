@@ -427,7 +427,7 @@ public static class ValidatedExtensions
                     Item6: Valid<T6> v6,
                     Item7: Valid<T7> v7,
                     Item8: Valid<T8> v8,
-                    Item9: Valid<T9> v9
+                    Item9: Valid<T9> v9,
                 })
                 return map(v1.Value, v2.Value, v3.Value, v4.Value, v5.Value, v6.Value, v7.Value, v8.Value, v9.Value);
 
@@ -485,7 +485,7 @@ public static class ValidatedExtensions
                     Item7: Valid<T7> v7,
                     Item8: Valid<T8> v8,
                     Item9: Valid<T9> v9,
-                    Item10: Valid<T10> v10
+                    Item10: Valid<T10> v10,
                 })
                 return map(v1.Value, v2.Value, v3.Value, v4.Value, v5.Value, v6.Value, v7.Value, v8.Value, v9.Value,
                     v10.Value);

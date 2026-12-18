@@ -10,7 +10,7 @@ namespace MyManager.Modules.ProjectBoard.Features.Boards.CreateBoard;
 
 [RegisterScoped]
 public sealed class CreateBoardHandler(ProjectBoardDbContext db)
-    : IRequestHandler<CreateBoardCommand, Either<BoardAlreadyExists, CreateBoardResponse>>
+    : IRequestHandler<CreateBoardCommand, BoardAlreadyExists, CreateBoardResponse>
 {
     public async Task<Either<BoardAlreadyExists, CreateBoardResponse>> Handle(CreateBoardCommand command,
         CancellationToken ct = default)

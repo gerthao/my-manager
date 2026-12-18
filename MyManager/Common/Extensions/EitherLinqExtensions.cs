@@ -16,10 +16,7 @@ public static class EitherLinqExtensions
             Func<TR, Either<TL, TBind>> binder,
             Func<TR, TBind, TResult> resultSelector)
             where TBind : notnull
-            where TResult : notnull
-        {
-            return either.FlatMap(val => binder(val).Map(bindVal => resultSelector(val, bindVal)));
-        }
+            where TResult : notnull => either.FlatMap(val => binder(val).Map(bindVal => resultSelector(val, bindVal)));
 
         public Either<TL, TR> Where(Func<TL> orElse, Func<TR, bool> predicate) => either.Fold<Either<TL, TR>>(
             left => new Left<TL>(left),

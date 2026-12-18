@@ -16,10 +16,7 @@ public static class OptionLinqExtensions
             Func<T, Option<TBind>> binder,
             Func<T, TBind, TResult> resultSelector)
             where TBind : notnull
-            where TResult : notnull
-        {
-            return option.FlatMap(val => binder(val).Map(bindVal => resultSelector(val, bindVal)));
-        }
+            where TResult : notnull => option.FlatMap(val => binder(val).Map(bindVal => resultSelector(val, bindVal)));
 
         public Option<T> Where(Func<T, bool> predicate) => option.Fold(
             () => new None(),

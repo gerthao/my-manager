@@ -21,31 +21,42 @@ public static class CreateColumnEndpoint
     public static async Task<CreateColumnResult> HandleEndpoint(
         [AsParameters] CreateColumnRequest request,
         [AsParameters] CreateColumnServices services,
+        HttpContext httpContext,
         CancellationToken ct = default
     ) => services.Validator.Validate(request) switch
     {
         Invalid<ValidationError>(var errors) => errors.AsValidationProblem(
             title: "Column could not be created",
             detail: "Unable to create column for board.  Request is invalid.",
-            instance: $"/api/project-board/boards/{request.BoardId}/columns",
-            extensions: new() { ["traceId"] = Activity.Current?.Id }
+            instance: httpContext.Request.Path.Value,
+            extensions: new Dictionary<string, object?>
+            {
+                ["traceId"] = Activity.Current?.Id,
+            }
         ).Pipe(TypedResults.BadRequest),
         Valid<CreateColumnCommand>(var command) => await services.Handler.Handle(command, ct) switch
         {
-            Left<CreateColumnError> (BoardNotFound error) => new ProblemDetails
+            Left<CreateColumnError>(BoardNotFound error) => new ProblemDetails
             {
                 Title = "Column could not be created",
                 Detail = "Unable to create column for board.  Board does not exist.",
-                Instance = $"/api/project-board/boards/{request.BoardId}/columns",
-                Extensions = new Dictionary<string, object?> { ["traceId"] = Activity.Current?.Id },
+                Instance = httpContext.Request.Path.Value,
+                Extensions = new Dictionary<string, object?>
+                {
+                    ["traceId"] = Activity.Current?.Id,
+                },
             }.Pipe(TypedResults.NotFound),
-            Left<CreateColumnError> (ColumnAlreadyExists error) => new ProblemDetails
-            {
-                Title = "Column could not be created",
-                Detail = "Unable to create column for board.  A column with the same name already exists.",
-                Instance = $"/api/project-board/boards/{request.BoardId}/columns",
-                Extensions = new Dictionary<string, object?> { ["traceId"] = Activity.Current?.Id },
-            }.Pipe(TypedResults.Conflict),
+            Left<CreateColumnError>(ColumnAlreadyExists error) => new ProblemDetails
+                {
+                    Title = "Column could not be created",
+                    Detail = "Unable to create column for board.  A column with the same name already exists.",
+                    Instance = httpContext.Request.Path.Value,
+                    Extensions = new Dictionary<string, object?>
+                    {
+                        ["traceId"] = Activity.Current?.Id,
+                    },
+                }
+                .Pipe(TypedResults.Conflict),
             Right<CreateColumnResponse> (var response) => response.Pipe(TypedResults.Ok),
         },
     };

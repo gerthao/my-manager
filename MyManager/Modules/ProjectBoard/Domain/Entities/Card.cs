@@ -10,11 +10,13 @@ public sealed class Card : ICreateTimestampedEntity, IModifyTimestampedEntity
     [MaxLength(100)]
     public required string Name { get; set; }
 
-    public required string? Description { get; set; }
+    public string? Description { get; set; }
 
     public int ColumnId { get; set; }
 
     public int BoardId { get; set; }
+
+    public double Position { get; set; }
 
     public Column Column { get; set; } = null!;
 
