@@ -11,7 +11,8 @@ namespace MyManager.Modules.ProjectBoard.Features.Columns.CreateColumn;
 public sealed class CreateColumnHandler(ProjectBoardDbContext db)
     : IRequestHandler<CreateColumnCommand, CreateColumnError, CreateColumnResponse>
 {
-    public async Task<Either<CreateColumnError, CreateColumnResponse>> Handle(CreateColumnCommand command,
+    public async Task<Either<CreateColumnError, CreateColumnResponse>> Handle(
+        CreateColumnCommand command,
         CancellationToken ct = default)
     {
         var board = await db.Boards.FirstOrDefaultAsync(b => b.BoardId == command.BoardId, ct);
@@ -24,22 +25,11 @@ public sealed class CreateColumnHandler(ProjectBoardDbContext db)
         if (columnExists)
             return new CreateColumnError(new ColumnAlreadyExists());
 
-        var column = new Column
-        {
-            BoardId = command.BoardId,
-            Board = board,
-            Name = command.Name,
-        };
+        var column = new Column { BoardId = command.BoardId, Board = board, Name = command.Name, };
 
         await db.Columns.AddAsync(column, ct);
         await db.SaveChangesAsync(ct);
 
-        return new CreateColumnResponse(
-            column.ColumnId,
-            board.BoardId,
-            board.Slug,
-            column.Name,
-            column.CreatedAt
-        );
+        return new CreateColumnResponse(column.ColumnId, board.BoardId, board.Slug, column.Name, column.CreatedAt);
     }
 }

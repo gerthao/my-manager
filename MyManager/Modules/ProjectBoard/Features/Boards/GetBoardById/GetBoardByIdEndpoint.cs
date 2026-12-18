@@ -16,21 +16,18 @@ public static class GetBoardByIdEndpoint
     [WithSummary("Get a board by ID")]
     [WithTags("Boards")]
     public static async Task<GetBoardByIdResult> HandleEndpoint(
-        [AsParameters] GetBoardByIdRequest request,
-        [AsParameters] GetBoardByIdServices services,
+        [AsParameters] GetBoardByIdRequest getBoardByIdRequest,
+        [AsParameters] GetBoardByIdServices getBoardByIdServices,
         HttpContext httpContext,
         CancellationToken ct = default) =>
-        await services.Handler.Handle(new GetBoardByIdQuery(request.BoardId), ct) switch
+        await getBoardByIdServices.Handler.Handle(new GetBoardByIdQuery(getBoardByIdRequest.BoardId), ct) switch
         {
             None => new ProblemDetails
             {
                 Title = "Board not found",
-                Detail = $"Could not find board with id {request.BoardId}",
+                Detail = $"Could not find board with id {getBoardByIdRequest.BoardId}",
                 Instance = httpContext.Request.Path.Value,
-                Extensions =
-                {
-                    ["traceId"] = Activity.Current?.Id,
-                },
+                Extensions = { ["traceId"] = Activity.Current?.Id, },
             }.Pipe(TypedResults.NotFound),
             Some<GetBoardByIdResponse>(var response) => response.Pipe(TypedResults.Ok),
         };

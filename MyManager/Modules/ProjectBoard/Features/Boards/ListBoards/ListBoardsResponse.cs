@@ -5,5 +5,4 @@ public sealed record ListBoardsResponse(
     string Name,
     string Slug,
     DateTimeOffset CreatedAt,
-    DateTimeOffset ModifiedAt
-);
+    DateTimeOffset ModifiedAt);

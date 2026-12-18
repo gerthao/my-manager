@@ -17,18 +17,16 @@ public static class CreateBoardEndpoint
     [WithSummary("Creates a new board")]
     [WithTags("Boards")]
     public static async Task<CreateBoardResult> HandleEndpoint(
-        [AsParameters] CreateBoardRequest request,
-        [AsParameters] CreateBoardServices services,
-        CancellationToken ct = default
-    ) =>
-        services.Validator.Validate(request) switch
+        [AsParameters] CreateBoardRequest createBoardRequest,
+        [AsParameters] CreateBoardServices createBoardServices,
+        CancellationToken ct = default) =>
+        createBoardServices.Validator.Validate(createBoardRequest) switch
         {
-            Invalid<ValidationError>(var errors) => errors
-                .AsValidationProblem(
+            Invalid<ValidationError>(var errors) => errors.AsValidationProblem(
                     title: "Board could not be created",
-                    instance: "/api/project-board/boards"
-                ).Pipe(TypedResults.BadRequest),
-            Valid<CreateBoardCommand>(var command) => await services.Handler.Handle(command, ct) switch
+                    instance: "/api/project-board/boards")
+                .Pipe(TypedResults.BadRequest),
+            Valid<CreateBoardCommand>(var command) => await createBoardServices.Handler.Handle(command, ct) switch
             {
                 Left<BoardAlreadyExists>(var error) => new ProblemDetails
                 {
@@ -37,7 +35,7 @@ public static class CreateBoardEndpoint
                     Instance = "/api/project-board/boards",
                 }.Pipe(TypedResults.Conflict),
                 Right<CreateBoardResponse>(var response) => response
-                    .Tap(r => BoardLogs.LogCreated(services.Logger, r.BoardId, r.Slug))
+                    .Tap(r => BoardLogs.LogCreated(createBoardServices.Logger, r.BoardId, r.Slug))
                     .Pipe(r => TypedResults.Created($"/api/project-board/boards/{r.BoardId}-{r.Slug}", r)),
             },
         };

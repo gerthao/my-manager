@@ -38,7 +38,7 @@
     </ItemGroup>
 
     <ItemGroup>
-      <Compile Remove="AppJsonContext.cs" />
+        <Compile Remove="AppJsonContext.cs"/>
     </ItemGroup>
 
 </Project>

@@ -11,15 +11,14 @@ namespace MyManager.Modules.ProjectBoard.Features.Boards.UpdateBoard;
 public sealed class UpdateBoardHandler(ProjectBoardDbContext db)
     : IRequestHandler<UpdateBoardCommand, UpdateBoardError, UpdateBoardResponse>
 {
-    public async Task<Either<UpdateBoardError, UpdateBoardResponse>> Handle(UpdateBoardCommand command,
+    public async Task<Either<UpdateBoardError, UpdateBoardResponse>> Handle(
+        UpdateBoardCommand command,
         CancellationToken ct = default)
     {
         if (command.Name is None && command.Description is None)
             return new UpdateBoardError(new BoardUnchanged());
 
-        var board = await db.Boards
-            .Where(b => b.BoardId == command.BoardId)
-            .FirstOrDefaultAsync(ct);
+        var board = await db.Boards.Where(b => b.BoardId == command.BoardId).FirstOrDefaultAsync(ct);
 
         if (board is null)
             return new UpdateBoardError(new BoardNotFound());

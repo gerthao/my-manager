@@ -8,10 +8,9 @@ namespace MyManager.Modules.ProjectBoard.Features.Boards.UpdateBoard;
 public sealed class UpdateBoardValidator : IValidator<UpdateBoardRequest, UpdateBoardCommand>
 {
     public Validated<ValidationError, UpdateBoardCommand> Validate(UpdateBoardRequest request) =>
-    (
-        ValidateName(request.Body.Name.ToOption()),
-        ValidateDescription(request.Body.Description.ToOption())
-    ).MapN((name, description) => new UpdateBoardCommand(request.BoardId, name, description));
+        (ValidateName(request.Body.Name.ToOption()), ValidateDescription(request.Body.Description.ToOption())).MapN((
+            name,
+            description) => new UpdateBoardCommand(request.BoardId, name, description));
 
     private static Validated<ValidationError, Option<string>> ValidateDescription(Option<string> description)
     {
@@ -19,7 +18,9 @@ public sealed class UpdateBoardValidator : IValidator<UpdateBoardRequest, Update
 
         return d switch
         {
-            Some<string>({ Length: > 255 }) => new ValidationError("description", "Board description cannot exceed 255 characters."),
+            Some<string>({ Length: > 255, }) => new ValidationError(
+                "description",
+                "Board description cannot exceed 255 characters."),
             _ => d,
         };
     }
@@ -30,8 +31,10 @@ public sealed class UpdateBoardValidator : IValidator<UpdateBoardRequest, Update
 
         return n switch
         {
-            Some<string>(var value) when string.IsNullOrEmpty(value) => new ValidationError("name", "Board name must be at least 1 character long."),
-            Some<string>({ Length: > 100 }) => new ValidationError("name", "Board name cannot exceed 100 characters."),
+            Some<string>(var value) when string.IsNullOrEmpty(value) => new ValidationError(
+                "name",
+                "Board name must be at least 1 character long."),
+            Some<string>({ Length: > 100, }) => new ValidationError("name", "Board name cannot exceed 100 characters."),
             _ => n,
         };
     }

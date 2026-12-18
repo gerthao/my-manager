@@ -7,8 +7,7 @@ public sealed class Card : ICreateTimestampedEntity, IModifyTimestampedEntity
 {
     public int CardId { get; init; }
 
-    [MaxLength(100)]
-    public required string Name { get; set; }
+    [MaxLength(100)] public required string Name { get; set; }
 
     public string? Description { get; set; }
 

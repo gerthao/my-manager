@@ -1,5 +1,3 @@
 ﻿namespace MyManager.Modules.ProjectBoard.Features.Boards.ListBoards;
 
-public sealed record ListBoardsQuery(
-    string? Name = null
-);
+public sealed record ListBoardsQuery(string? Name = null);

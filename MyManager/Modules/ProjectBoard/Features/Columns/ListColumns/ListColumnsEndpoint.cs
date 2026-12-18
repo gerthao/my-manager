@@ -13,12 +13,11 @@ public static class ListColumnsEndpoint
     [WithTags("Columns")]
     [WithSummary("List columns for a board")]
     public static async Task<ListColumnsResult> HandleEndpoint(
-        [AsParameters] ListColumnsRequest request,
+        [AsParameters] ListColumnsRequest listColumnsRequest,
         IRequestHandler<ListColumnsQuery, List<ListColumnsResponse>> handler,
-        CancellationToken ct = default
-    )
+        CancellationToken ct = default)
     {
-        var query = new ListColumnsQuery(request.BoardId);
+        var query = new ListColumnsQuery(listColumnsRequest.BoardId);
         var columnsResult = await handler.Handle(query, ct);
 
         return TypedResults.Ok(columnsResult);

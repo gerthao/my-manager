@@ -11,32 +11,23 @@ public static class ResultExtensions
 
     extension<T>(Result<T> result) where T : notnull
     {
-        public Either<Error, T> ToEither() => result.Fold<Either<Error, T>>(
-            error => new Left<Error>(error),
-            value => new Right<T>(value)
-        );
+        public Either<Error, T> ToEither() =>
+            result.Fold<Either<Error, T>>(error => new Left<Error>(error), value => new Right<T>(value));
 
-        public Option<T> ToOption() => result.Fold<Option<T>>(
-            _ => new None(),
-            value => new Some<T>(value)
-        );
+        public Option<T> ToOption() => result.Fold<Option<T>>(_ => new None(), value => new Some<T>(value));
 
         public Task<Result<T>> ToTask() => Task.FromResult(result);
 
-        public Validated<Error, T> ToValidated() => result.Fold<Validated<Error, T>>(
-            error => NonEmptyList<Error>.One(error),
-            value => value
-        );
+        public Validated<Error, T> ToValidated() =>
+            result.Fold<Validated<Error, T>>(error => NonEmptyList<Error>.One(error), value => value);
 
         public Validated<TE, T> ToValidated<TE>(Func<Error, TE> mapError) where TE : notnull =>
-            result.Fold<Validated<TE, T>>(
-                error => NonEmptyList<TE>.One(mapError(error)),
-                value => value
-            );
+            result.Fold<Validated<TE, T>>(error => NonEmptyList<TE>.One(mapError(error)), value => value);
 
-        public static async Task<Result<T>> TryAsync<TException>(Func<Task<T>> action, Func<TException, bool> when,
-            Func<TException, Error> mapErr)
-            where TException : Exception
+        public static async Task<Result<T>> TryAsync<TException>(
+            Func<Task<T>> action,
+            Func<TException, bool> when,
+            Func<TException, Error> mapErr) where TException : Exception
         {
             try
             {
@@ -48,8 +39,7 @@ public static class ResultExtensions
             }
         }
 
-        public static async Task<Result<T>> TryAsync<TException>(Func<Task<T>> action,
-            Func<TException, Error> mapErr)
+        public static async Task<Result<T>> TryAsync<TException>(Func<Task<T>> action, Func<TException, Error> mapErr)
             where TException : Exception
         {
             try
@@ -65,16 +55,12 @@ public static class ResultExtensions
 
     extension<T>(Result<Result<T>> result) where T : notnull
     {
-        public Result<T> Flatten() => result.Fold(
-            error => new Failure<T>(error),
-            innerResult => innerResult
-        );
+        public Result<T> Flatten() => result.Fold(error => new Failure<T>(error), innerResult => innerResult);
     }
 
     extension<T>(Task<Result<T>> taskResult) where T : notnull
     {
-        public async Task<Result<T>> CatchAsync<TException>(Func<TException, Error> mapErr)
-            where TException : Exception
+        public async Task<Result<T>> CatchAsync<TException>(Func<TException, Error> mapErr) where TException : Exception
         {
             try
             {

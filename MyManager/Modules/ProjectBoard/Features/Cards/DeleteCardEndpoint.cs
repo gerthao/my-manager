@@ -19,15 +19,14 @@ public static class DeleteCardEndpoint
     [WithName("DeleteCard")]
     [WithSummary("Delete a card from a board by ID.")]
     public static async Task<DeleteCardEndpointResult> HandleEndpoint(
-        [AsParameters] DeleteCardRequest request,
-        [AsParameters] DeleteCardServices services,
+        [AsParameters] DeleteCardRequest deleteCardRequest,
+        [AsParameters] DeleteCardServices deleteCardServices,
         HttpContext httpContext,
-        CancellationToken ct = default
-    )
+        CancellationToken ct = default)
     {
-        var command = new DeleteCardCommand(request.BoardId, request.CardId);
+        var command = new DeleteCardCommand(deleteCardRequest.BoardId, deleteCardRequest.CardId);
 
-        return await services.CommandHandler.Handle(command, ct) switch
+        return await deleteCardServices.CommandHandler.Handle(command, ct) switch
         {
             Left<CardNotFound>(var cardNotFound) => new ProblemDetails
             {
@@ -36,39 +35,31 @@ public static class DeleteCardEndpoint
                 Instance = httpContext.Request.Path.Value,
             }.Pipe(TypedResults.NotFound),
             Right<DeleteCardResponse>(var deleteCardResponse) => deleteCardResponse
-                .Tap(r => CardLogs.LogCardDeleted(services.Logger, r.BoardId, r.CardId, r.Name))
+                .Tap(r => CardLogs.LogCardDeleted(deleteCardServices.Logger, r.BoardId, r.CardId, r.Name))
                 .Pipe(_ => TypedResults.NoContent()),
         };
     }
 }
 
-public sealed record DeleteCardRequest(
-    int BoardId,
-    int CardId
-);
+public sealed record DeleteCardRequest(int BoardId, int CardId);
 
-public sealed record DeleteCardCommand(
-    int BoardId,
-    int CardId
-);
+public sealed record DeleteCardCommand(int BoardId, int CardId);
 
-public sealed record DeleteCardResponse(
-    int BoardId,
-    int CardId,
-    string Name
-);
+public sealed record DeleteCardResponse(int BoardId, int CardId, string Name);
 
 public readonly record struct DeleteCardServices(
     IRequestHandler<DeleteCardCommand, CardNotFound, DeleteCardResponse> CommandHandler,
-    ILogger<ProjectBoardModule> Logger
-);
+    ILogger<ProjectBoardModule> Logger);
 
 [RegisterScoped]
-public sealed class DeleteCardCommandHandler(ProjectBoardDbContext db) : IRequestHandler<DeleteCardCommand, CardNotFound, DeleteCardResponse>
+public sealed class DeleteCardCommandHandler(ProjectBoardDbContext db)
+    : IRequestHandler<DeleteCardCommand, CardNotFound, DeleteCardResponse>
 {
-    public async Task<Either<CardNotFound, DeleteCardResponse>> Handle(DeleteCardCommand request, CancellationToken ct = default)
+    public async Task<Either<CardNotFound, DeleteCardResponse>> Handle(
+        DeleteCardCommand request,
+        CancellationToken ct = default)
     {
-        var cardToDelete = (await db.Cards.FindOptionAsync([request.CardId], ct))
+        var cardToDelete = (await db.Cards.FindOptionAsync([request.CardId,], ct))
             .ToRight(() => new CardNotFound(request.BoardId, request.CardId))
             .Tap(db.Cards.Remove)
             .Map(card => new DeleteCardResponse(card.BoardId, card.CardId, card.Name));

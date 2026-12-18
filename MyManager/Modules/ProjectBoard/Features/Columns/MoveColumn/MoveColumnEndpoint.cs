@@ -9,23 +9,26 @@ using MyManager.Routing.Attributes;
 
 namespace MyManager.Modules.ProjectBoard.Features.Columns.MoveColumn;
 
-using MoveColumnResult = Results<NotFound<ProblemDetails>, NoContent>;
+using MoveColumnEndpointResult = Results<NotFound<ProblemDetails>, NoContent>;
 
 public static class MoveColumnEndpoint
 {
     [MapPost("/api/project-board/boards/{boardId:int}/columns/{columnId:int}/move")]
     [WithName("MoveColumn")]
-    [WithSummary("Move a column to a different position within a project board and returns an updated list of all columns.")]
-    public static async Task<MoveColumnResult> HandleEndpoint(
-        [AsParameters] MoveColumnRequest request,
-        [AsParameters] MoveColumnServices services,
+    [WithSummary("Move a column to a different position within a project board")]
+    [WithTags("Columns")]
+    public static async Task<MoveColumnEndpointResult> HandleEndpoint(
+        [AsParameters] MoveColumnRequest moveColumnRequest,
+        [AsParameters] MoveColumnServices moveColumnServices,
         HttpContext httpContext,
-        CancellationToken ct = default
-    )
+        CancellationToken ct = default)
     {
-        var command = new MoveColumnCommand(request.BoardId, request.ColumnId, request.Body.Position);
+        var command = new MoveColumnCommand(
+            moveColumnRequest.BoardId,
+            moveColumnRequest.ColumnId,
+            moveColumnRequest.Body.Position);
 
-        return await services.CommandHandler.Handle(command, ct) switch
+        return await moveColumnServices.CommandHandler.Handle(command, ct) switch
         {
             Left<ColumnNotFound>(var columnNotFound) => TypedResults.NotFound(
                 new ProblemDetails
@@ -33,8 +36,7 @@ public static class MoveColumnEndpoint
                     Title = "Card could not be moved.",
                     Detail = "Could not move card. Card does not exist.",
                     Instance = httpContext.Request.Path.Value,
-                }
-            ),
+                }),
             Right<Unit> => TypedResults.NoContent(),
         };
     }
@@ -42,34 +44,22 @@ public static class MoveColumnEndpoint
 
 public readonly record struct MoveColumnServices(
     IRequestHandler<MoveColumnCommand, ColumnNotFound, Unit> CommandHandler,
-    ILogger<ProjectBoardModule> Logger
-);
+    ILogger<ProjectBoardModule> Logger);
 
-public sealed record MoveColumnRequest(
-    int BoardId,
-    int ColumnId,
-    [FromBody] MoveColumnRequestBody Body
-);
+public sealed record MoveColumnRequest(int BoardId, int ColumnId, [FromBody] MoveColumnRequestBody Body);
 
-public sealed record MoveColumnRequestBody(
-    int Position
-);
+public sealed record MoveColumnRequestBody(int Position);
 
-public sealed record MoveColumnCommand(
-    int BoardId,
-    int ColumnId,
-    int TargetPosition
-) : ICommand;
-
+public sealed record MoveColumnCommand(int BoardId, int ColumnId, int TargetPosition);
 // public union MoveColumnError(ColumnNotFound, ColumnNotMoved);
 
 [RegisterScoped]
-public sealed class MoveColumnCommandHandler(ProjectBoardDbContext db) : IRequestHandler<MoveColumnCommand, ColumnNotFound, Unit>
+public sealed class MoveColumnCommandHandler(ProjectBoardDbContext db)
+    : IRequestHandler<MoveColumnCommand, ColumnNotFound, Unit>
 {
     public async Task<Either<ColumnNotFound, Unit>> Handle(MoveColumnCommand command, CancellationToken ct = default)
     {
-        var columns = await db.Columns
-            .Where(c => c.BoardId == command.BoardId)
+        var columns = await db.Columns.Where(c => c.BoardId == command.BoardId)
             .OrderBy(c => c.Position)
             .ToListAsync(ct);
 

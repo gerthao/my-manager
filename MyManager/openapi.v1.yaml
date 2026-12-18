@@ -195,11 +195,20 @@ paths:
     get:
       tags:
         - Cards
-      summary: Get a card from a board by ID
+      summary: Get a card from a board by ID.
       operationId: GetCard
       parameters:
         - name: boardId
           in: path
+          required: true
+          schema:
+            pattern: '^-?(?:0|[1-9]\d*)$'
+            type:
+              - integer
+              - string
+            format: int32
+        - name: ColumnId
+          in: query
           required: true
           schema:
             pattern: '^-?(?:0|[1-9]\d*)$'
@@ -258,7 +267,7 @@ paths:
     get:
       tags:
         - Columns
-      summary: Get a column by its ID
+      summary: Get a column by its ID.
       operationId: GetColumnById
       parameters:
         - name: boardId
@@ -317,16 +326,20 @@ paths:
               - string
             format: int32
       responses:
-        '200':
-          description: OK
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/DeleteColumnResponse'
+        '204':
+          description: No Content
         '404':
           description: Not Found
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
         '409':
           description: Conflict
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
     patch:
       tags:
         - Columns
@@ -449,6 +462,229 @@ paths:
             application/problem+json:
               schema:
                 $ref: '#/components/schemas/ProblemDetails'
+  '/api/project-board/boards/{boardId}/columns/{columnId}/cards':
+    post:
+      tags:
+        - Cards
+      summary: Create a card for a project board.
+      operationId: CreateCard
+      parameters:
+        - name: boardId
+          in: path
+          required: true
+          schema:
+            pattern: '^-?(?:0|[1-9]\d*)$'
+            type:
+              - integer
+              - string
+            format: int32
+        - name: columnId
+          in: path
+          required: true
+          schema:
+            pattern: '^-?(?:0|[1-9]\d*)$'
+            type:
+              - integer
+              - string
+            format: int32
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateCardRequestBody'
+        required: true
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CreateCardResponse'
+        '400':
+          description: Bad Request
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ValidationProblemDetails'
+        '404':
+          description: Not Found
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
+  '/api/project-board/boards/{boardId}/cards/move':
+    post:
+      tags:
+        - Cards
+      summary: Move a card for a project board.
+      operationId: MoveCard
+      parameters:
+        - name: boardId
+          in: path
+          required: true
+          schema:
+            pattern: '^-?(?:0|[1-9]\d*)$'
+            type:
+              - integer
+              - string
+            format: int32
+        - name: CardId
+          in: query
+          required: true
+          schema:
+            pattern: '^-?(?:0|[1-9]\d*)$'
+            type:
+              - integer
+              - string
+            format: int32
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MoveCardRequestBody'
+        required: true
+      responses:
+        '204':
+          description: No Content
+        '404':
+          description: Not Found
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
+  '/api/project-board/boards/{boardId}/columns/{columnId}/move':
+    post:
+      tags:
+        - Columns
+      summary: Move a column to a different position within a project board
+      operationId: MoveColumn
+      parameters:
+        - name: boardId
+          in: path
+          required: true
+          schema:
+            pattern: '^-?(?:0|[1-9]\d*)$'
+            type:
+              - integer
+              - string
+            format: int32
+        - name: columnId
+          in: path
+          required: true
+          schema:
+            pattern: '^-?(?:0|[1-9]\d*)$'
+            type:
+              - integer
+              - string
+            format: int32
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MoveColumnRequestBody'
+        required: true
+      responses:
+        '204':
+          description: No Content
+        '404':
+          description: Not Found
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
+  '/api/project-board/boards/{BoardId}/cards/{CardId}':
+    delete:
+      tags:
+        - Cards
+      summary: Delete a card from a board by ID.
+      operationId: DeleteCard
+      parameters:
+        - name: BoardId
+          in: path
+          required: true
+          schema:
+            pattern: '^-?(?:0|[1-9]\d*)$'
+            type:
+              - integer
+              - string
+            format: int32
+        - name: CardId
+          in: path
+          required: true
+          schema:
+            pattern: '^-?(?:0|[1-9]\d*)$'
+            type:
+              - integer
+              - string
+            format: int32
+      responses:
+        '204':
+          description: No Content
+        '404':
+          description: Not Found
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
+  '/api/project-board/boards/{boardId}/columns/{columnId}/cards/{cardId}':
+    patch:
+      tags:
+        - Cards
+      summary: Update a card for a project board.
+      operationId: UpdateCard
+      parameters:
+        - name: boardId
+          in: path
+          required: true
+          schema:
+            pattern: '^-?(?:0|[1-9]\d*)$'
+            type:
+              - integer
+              - string
+            format: int32
+        - name: columnId
+          in: path
+          required: true
+          schema:
+            pattern: '^-?(?:0|[1-9]\d*)$'
+            type:
+              - integer
+              - string
+            format: int32
+        - name: cardId
+          in: path
+          required: true
+          schema:
+            pattern: '^-?(?:0|[1-9]\d*)$'
+            type:
+              - integer
+              - string
+            format: int32
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateCardRequestBody'
+        required: true
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UpdateCardResponse'
+        '400':
+          description: Bad Request
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ValidationProblemDetails'
+        '404':
+          description: Not Found
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
 components:
   schemas:
     CreateBoardRequestBody:
@@ -488,6 +724,42 @@ components:
         createdAt:
           type: string
           format: date-time
+    CreateCardRequestBody:
+      required:
+        - name
+      type: object
+      properties:
+        name:
+          type: string
+    CreateCardResponse:
+      required:
+        - boardId
+        - columnId
+        - name
+        - createdAt
+        - modifiedAt
+      type: object
+      properties:
+        boardId:
+          pattern: '^-?(?:0|[1-9]\d*)$'
+          type:
+            - integer
+            - string
+          format: int32
+        columnId:
+          pattern: '^-?(?:0|[1-9]\d*)$'
+          type:
+            - integer
+            - string
+          format: int32
+        name:
+          type: string
+        createdAt:
+          type: string
+          format: date-time
+        modifiedAt:
+          type: string
+          format: date-time
     CreateColumnBody:
       required:
         - name
@@ -521,31 +793,6 @@ components:
         name:
           type: string
         createdAt:
-          type: string
-          format: date-time
-    DeleteColumnResponse:
-      required:
-        - boardId
-        - columnId
-        - name
-        - modifiedAt
-      type: object
-      properties:
-        boardId:
-          pattern: '^-?(?:0|[1-9]\d*)$'
-          type:
-            - integer
-            - string
-          format: int32
-        columnId:
-          pattern: '^-?(?:0|[1-9]\d*)$'
-          type:
-            - integer
-            - string
-          format: int32
-        name:
-          type: string
-        modifiedAt:
           type: string
           format: date-time
     GetBoardByIdResponse:
@@ -714,10 +961,18 @@ components:
           format: date-time
     ListColumnsResponse:
       required:
+        - boardId
         - columnId
         - name
+        - position
       type: object
       properties:
+        boardId:
+          pattern: '^-?(?:0|[1-9]\d*)$'
+          type:
+            - integer
+            - string
+          format: int32
         columnId:
           pattern: '^-?(?:0|[1-9]\d*)$'
           type:
@@ -726,6 +981,57 @@ components:
           format: int32
         name:
           type: string
+        position:
+          pattern: '^-?(?:0|[1-9]\d*)$'
+          type:
+            - integer
+            - string
+          format: int32
+    MoveCardRequestBody:
+      required:
+        - sourceColumnId
+        - targetColumnId
+        - beforeCardId
+        - afterCardId
+      type: object
+      properties:
+        sourceColumnId:
+          pattern: '^-?(?:0|[1-9]\d*)$'
+          type:
+            - integer
+            - string
+          format: int32
+        targetColumnId:
+          pattern: '^-?(?:0|[1-9]\d*)$'
+          type:
+            - integer
+            - string
+          format: int32
+        beforeCardId:
+          pattern: '^-?(?:0|[1-9]\d*)$'
+          type:
+            - 'null'
+            - integer
+            - string
+          format: int32
+        afterCardId:
+          pattern: '^-?(?:0|[1-9]\d*)$'
+          type:
+            - 'null'
+            - integer
+            - string
+          format: int32
+    MoveColumnRequestBody:
+      required:
+        - position
+      type: object
+      properties:
+        position:
+          pattern: '^-?(?:0|[1-9]\d*)$'
+          type:
+            - integer
+            - string
+          format: int32
     ProblemDetails:
       type: object
       properties:
@@ -781,6 +1087,57 @@ components:
           type: string
         slug:
           type: string
+        modifiedAt:
+          type: string
+          format: date-time
+    UpdateCardRequestBody:
+      required:
+        - name
+        - description
+      type: object
+      properties:
+        name:
+          type:
+            - 'null'
+            - string
+        description:
+          type:
+            - 'null'
+            - string
+    UpdateCardResponse:
+      required:
+        - boardId
+        - columnId
+        - cardId
+        - name
+        - description
+        - modifiedAt
+      type: object
+      properties:
+        boardId:
+          pattern: '^-?(?:0|[1-9]\d*)$'
+          type:
+            - integer
+            - string
+          format: int32
+        columnId:
+          pattern: '^-?(?:0|[1-9]\d*)$'
+          type:
+            - integer
+            - string
+          format: int32
+        cardId:
+          pattern: '^-?(?:0|[1-9]\d*)$'
+          type:
+            - integer
+            - string
+          format: int32
+        name:
+          type: string
+        description:
+          type:
+            - 'null'
+            - string
         modifiedAt:
           type: string
           format: date-time

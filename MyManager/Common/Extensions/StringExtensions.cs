@@ -6,13 +6,10 @@ public static class StringExtensions
 {
     extension(string str)
     {
-        public Option<bool> ToBoolOption() =>
-            bool.TryParse(str, out var result) ? new Some<bool>(result) : new None();
+        public Option<bool> ToBoolOption() => bool.TryParse(str, out var result) ? new Some<bool>(result) : new None();
 
         public Option<DateTimeOffset> ToDateTimeOffsetOption(IFormatProvider? provider = null) =>
-            DateTimeOffset.TryParse(str, provider, out var result)
-                ? new Some<DateTimeOffset>(result)
-                : new None();
+            DateTimeOffset.TryParse(str, provider, out var result) ? new Some<DateTimeOffset>(result) : new None();
 
         public Option<DateTime> ToDateTimeOption(IFormatProvider? provider = null) =>
             DateTime.TryParse(str, provider, out var result) ? new Some<DateTime>(result) : new None();
@@ -35,17 +32,14 @@ public static class StringExtensions
         public Option<float> ToFloatOption(NumberStyles style, IFormatProvider? provider = null) =>
             float.TryParse(str, style, provider, out var result) ? new Some<float>(result) : new None();
 
-        public Option<Guid> ToGuidOption() =>
-            Guid.TryParse(str, out var result) ? new Some<Guid>(result) : new None();
+        public Option<Guid> ToGuidOption() => Guid.TryParse(str, out var result) ? new Some<Guid>(result) : new None();
 
-        public Option<int> ToIntOption() =>
-            int.TryParse(str, out var result) ? new Some<int>(result) : new None();
+        public Option<int> ToIntOption() => int.TryParse(str, out var result) ? new Some<int>(result) : new None();
 
         public Option<int> ToIntOption(NumberStyles style, IFormatProvider? provider = null) =>
             int.TryParse(str, style, provider, out var result) ? new Some<int>(result) : new None();
 
-        public Option<long> ToLongOption() =>
-            long.TryParse(str, out var result) ? new Some<long>(result) : new None();
+        public Option<long> ToLongOption() => long.TryParse(str, out var result) ? new Some<long>(result) : new None();
 
         public Option<long> ToLongOption(NumberStyles style, IFormatProvider? provider = null) =>
             long.TryParse(str, style, provider, out var result) ? new Some<long>(result) : new None();
@@ -61,9 +55,8 @@ public static class StringExtensions
         public Option<TimeSpan> ToTimeSpanOption(IFormatProvider? provider = null) =>
             TimeSpan.TryParse(str, provider, out var result) ? new Some<TimeSpan>(result) : new None();
 
-        public Option<Uri> ToUriOption() => Uri.TryCreate(str, UriKind.Absolute, out var result)
-            ? new Some<Uri>(result)
-            : new None();
+        public Option<Uri> ToUriOption() =>
+            Uri.TryCreate(str, UriKind.Absolute, out var result) ? new Some<Uri>(result) : new None();
 
         public Option<Version> ToVersionOption() =>
             Version.TryParse(str, out var result) ? new Some<Version>(result) : new None();

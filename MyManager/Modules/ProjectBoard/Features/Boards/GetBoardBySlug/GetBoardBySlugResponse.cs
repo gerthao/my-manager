@@ -6,5 +6,4 @@ public sealed record GetBoardBySlugResponse(
     string Slug,
     string? Description,
     DateTimeOffset CreatedAt,
-    DateTimeOffset ModifiedAt
-);
+    DateTimeOffset ModifiedAt);

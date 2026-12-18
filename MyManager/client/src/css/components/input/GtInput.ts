@@ -1,9 +1,9 @@
-import { css, html, LitElement } from "lit"
-import { customElement, property } from "lit/decorators.js"
+import {css, html, LitElement} from "lit"
+import {customElement, property} from "lit/decorators.js"
 
 @customElement("gt-input")
 export class GtInput extends LitElement {
-  static styles = css`
+    static styles = css`
     :host {
       --label-color: var(--color-neutral-90);
       --label-font-size: 0.875rem;
@@ -55,49 +55,49 @@ export class GtInput extends LitElement {
       }
     }
   `
-  @property({ type: Boolean, reflect: true }) disabled: boolean = false
-  @property({ type: Boolean, reflect: true }) required: boolean = false
-  @property({ type: Boolean, reflect: true }) readonly: boolean = false
-  @property() id: string = ""
-  @property() name: string = ""
-  @property() label: string = ""
-  @property() type:
-    | "text"
-    | "password"
-    | "email"
-    | "date"
-    | "datetime-local"
-    | "month"
-    | "time"
-    | "week"
-    | "number"
-    | "range"
-    | "color"
-    | "tel"
-    | "url"
-    | "search"
-    | "file" = "text"
-  @property() minlength: number = 0
-  @property() maxlength: number = Infinity
-  @property() autocomplete: string = "off"
-  @property() autofocus: boolean = false
-  @property() spellcheck: boolean = false
-  @property() autocapitalize: string = "off"
+    @property({type: Boolean, reflect: true}) disabled: boolean = false
+    @property({type: Boolean, reflect: true}) required: boolean = false
+    @property({type: Boolean, reflect: true}) readonly: boolean = false
+    @property() id: string = ""
+    @property() name: string = ""
+    @property() label: string = ""
+    @property() type:
+        | "text"
+        | "password"
+        | "email"
+        | "date"
+        | "datetime-local"
+        | "month"
+        | "time"
+        | "week"
+        | "number"
+        | "range"
+        | "color"
+        | "tel"
+        | "url"
+        | "search"
+        | "file" = "text"
+    @property() minlength: number = 0
+    @property() maxlength: number = Infinity
+    @property() autocomplete: string = "off"
+    @property() autofocus: boolean = false
+    @property() spellcheck: boolean = false
+    @property() autocapitalize: string = "off"
 
-  render() {
-    return html`
+    render() {
+        return html`
       <div class="input-container">
         ${this.label !== "" ? this.renderLabel() : ""} ${this.renderInput()}
       </div>
     `
-  }
+    }
 
-  private renderLabel() {
-    return html` <label for="${this.id}">${this.label}</label> `
-  }
+    private renderLabel() {
+        return html` <label for="${this.id}">${this.label}</label> `
+    }
 
-  private renderInput() {
-    return html`
+    private renderInput() {
+        return html`
       <input
         type="${this.type}"
         name="${this.name}"
@@ -113,5 +113,5 @@ export class GtInput extends LitElement {
         aria-readonly="${this.readonly}"
       />
     `
-  }
+    }
 }

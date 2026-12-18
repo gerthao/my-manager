@@ -1,9 +1,9 @@
-﻿import { css, html, LitElement } from "lit"
-import { customElement, property } from "lit/decorators.js"
+﻿import {css, html, LitElement} from "lit"
+import {customElement, property} from "lit/decorators.js"
 
 @customElement("gt-dropdown-item")
 export class GtDropdownItem extends LitElement {
-  static styles = css`
+    static styles = css`
     :host([disabled]) .item {
       color: var(--color-neutral-50);
       pointer-events: none;
@@ -26,11 +26,11 @@ export class GtDropdownItem extends LitElement {
       }
     }
   `
-  @property({ type: Boolean, reflect: true }) disabled: boolean = false
-  @property({ type: String }) href?: string
+    @property({type: Boolean, reflect: true}) disabled: boolean = false
+    @property({type: String}) href?: string
 
-  render() {
-    return html`
+    render() {
+        return html`
       <li role="presentation">
         <a
           role="menuitem"
@@ -44,18 +44,18 @@ export class GtDropdownItem extends LitElement {
         </a>
       </li>
     `
-  }
-
-  private _handleClick(event: Event) {
-    if (this.disabled) {
-      event.preventDefault()
-      return
     }
 
-    if (!this.href) {
-      event.preventDefault()
-    }
+    private _handleClick(event: Event) {
+        if (this.disabled) {
+            event.preventDefault()
+            return
+        }
 
-    this.dispatchEvent(new CustomEvent("select", { bubbles: true, composed: true }))
-  }
+        if (!this.href) {
+            event.preventDefault()
+        }
+
+        this.dispatchEvent(new CustomEvent("select", {bubbles: true, composed: true}))
+    }
 }

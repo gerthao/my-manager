@@ -18,11 +18,11 @@ public static class GetCardByIdEndpoint
     [WithName("GetCard")]
     [WithSummary("Get a card from a board by ID.")]
     public static async Task<GetCardByIdResult> HandleEndpoint(
-        [AsParameters] GetCardByIdRequest request,
-        [AsParameters] GetCardByIdServices services,
+        [AsParameters] GetCardByIdRequest getCardByIdRequest,
+        [AsParameters] GetCardByIdServices getCardByIdServices,
         HttpContext httpContext,
         CancellationToken ct = default) =>
-        await services.Handler.Handle(request, ct) switch
+        await getCardByIdServices.Handler.Handle(getCardByIdRequest, ct) switch
         {
             None => new ProblemDetails
             {
@@ -34,18 +34,13 @@ public static class GetCardByIdEndpoint
         };
 }
 
-public sealed record GetCardByIdRequest(
-    int BoardId,
-    int ColumnId,
-    int CardId
-);
+public sealed record GetCardByIdRequest(int BoardId, int ColumnId, int CardId);
 
 public sealed record GetCardByIdResponse(
     string Name,
     string? Description,
     DateTimeOffset CreatedAt,
-    DateTimeOffset ModifiedAt
-);
+    DateTimeOffset ModifiedAt);
 
 [RegisterScoped]
 public sealed class GetCardByIdHandler(ProjectBoardDbContext db)
@@ -60,5 +55,4 @@ public sealed class GetCardByIdHandler(ProjectBoardDbContext db)
 
 public readonly record struct GetCardByIdServices(
     [FromServices] IRequestHandler<GetCardByIdRequest, Option<GetCardByIdResponse>> Handler,
-    [FromServices] ILogger<ProjectBoardModule> Logger
-);
+    [FromServices] ILogger<ProjectBoardModule> Logger);

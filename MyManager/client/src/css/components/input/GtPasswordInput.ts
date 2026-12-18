@@ -1,9 +1,9 @@
-import { css, html, LitElement } from "lit"
-import { customElement, property, state } from "lit/decorators.js"
+import {css, html, LitElement} from "lit"
+import {customElement, property, state} from "lit/decorators.js"
 
 @customElement("gt-password-input")
 export class GtPasswordInput extends LitElement {
-  static styles = css`
+    static styles = css`
     :host {
       --label-color: var(--color-neutral-90);
       --label-font-size: 0.875rem;
@@ -78,20 +78,20 @@ export class GtPasswordInput extends LitElement {
       }
     }
   `
-  @property({ type: Boolean, reflect: true }) disabled: boolean = false
-  @property({ type: Boolean, reflect: true }) required: boolean = false
-  @property({ type: Boolean, reflect: true }) readonly: boolean = false
-  @property() id: string = ""
-  @property() name: string = ""
-  @property() label: string = ""
-  @property() minlength: number = 0
-  @property() maxlength: number = Infinity
-  @state() type: "password" | "text" = "password"
-  @property() pattern: string = ""
+    @property({type: Boolean, reflect: true}) disabled: boolean = false
+    @property({type: Boolean, reflect: true}) required: boolean = false
+    @property({type: Boolean, reflect: true}) readonly: boolean = false
+    @property() id: string = ""
+    @property() name: string = ""
+    @property() label: string = ""
+    @property() minlength: number = 0
+    @property() maxlength: number = Infinity
+    @state() type: "password" | "text" = "password"
+    @property() pattern: string = ""
 
-  protected render(): unknown {
-    if (this.label !== "") {
-      return html`
+    protected render(): unknown {
+        if (this.label !== "") {
+            return html`
         <div class="input-container">
           <label for="${this.id}">${this.label}</label>
           <div class="password-container">
@@ -108,9 +108,9 @@ export class GtPasswordInput extends LitElement {
           </div>
         </div>
       `
-    }
+        }
 
-    return html`
+        return html`
       <div class="input-container">
         <input
           type="password"
@@ -121,9 +121,9 @@ export class GtPasswordInput extends LitElement {
         />
       </div>
     `
-  }
+    }
 
-  private togglePassword() {
-    this.type = this.type !== "password" ? "password" : "text"
-  }
+    private togglePassword() {
+        this.type = this.type !== "password" ? "password" : "text"
+    }
 }

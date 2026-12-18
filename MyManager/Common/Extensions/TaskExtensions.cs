@@ -24,19 +24,21 @@ public static class TaskExtensions
 
     extension<TResult>(Action<TResult> action)
     {
-        public Func<TResult, Unit> ToUnitFunc() => result =>
-        {
-            action(result);
-            return Unit.Default;
-        };
+        public Func<TResult, Unit> ToUnitFunc() =>
+            result =>
+            {
+                action(result);
+                return Unit.Default;
+            };
     }
 
     extension(Action action)
     {
-        public Func<Unit, Unit> ToUnitFunc() => _ =>
-        {
-            action();
-            return Unit.Default;
-        };
+        public Func<Unit, Unit> ToUnitFunc() =>
+            _ =>
+            {
+                action();
+                return Unit.Default;
+            };
     }
 }

@@ -12,12 +12,8 @@ using MyManager.Routing.Attributes;
 
 namespace MyManager.Modules.ProjectBoard.Features.Columns.UpdateColumn;
 
-using UpdateColumnResult = Results<
-    BadRequest<ValidationProblemDetails>,
-    NotFound<ProblemDetails>,
-    NoContent,
-    Ok<UpdateColumnResponse>
->;
+using UpdateColumnResult =
+    Results<BadRequest<ValidationProblemDetails>, NotFound<ProblemDetails>, NoContent, Ok<UpdateColumnResponse>>;
 
 public static class UpdateColumnEndpoint
 {
@@ -26,35 +22,30 @@ public static class UpdateColumnEndpoint
     [WithName("UpdateColumn")]
     [WithSummary("Updates an existing column for a board")]
     public static async Task<UpdateColumnResult> HandleEndpoint(
-        [AsParameters] UpdateColumnRequest request,
-        [AsParameters] UpdateColumnServices services,
+        [AsParameters] UpdateColumnRequest updateColumnRequest,
+        [AsParameters] UpdateColumnServices updateColumnServices,
         CancellationToken ct = default) =>
-        services.Validator.Validate(request) switch
+        updateColumnServices.Validator.Validate(updateColumnRequest) switch
         {
-            Invalid<ValidationError>(var errors) => errors
-                .AsValidationProblem(
+            Invalid<ValidationError>(var errors) => errors.AsValidationProblem(
                     title: "Column could not be updated",
                     detail:
-                    $"Could not update column with id {request.ColumnId} with board id {request.BoardId}. Request is invalid.",
-                    instance: $"/api/project-board/boards/{request.BoardId}/columns/{request.ColumnId}",
-                    extensions: new Dictionary<string, object?>
-                    {
-                        ["traceId"] = Activity.Current?.Id,
-                    })
+                    $"Could not update column with id {updateColumnRequest.ColumnId} with board id {updateColumnRequest.BoardId}. Request is invalid.",
+                    instance:
+                    $"/api/project-board/boards/{updateColumnRequest.BoardId}/columns/{updateColumnRequest.ColumnId}",
+                    extensions: new Dictionary<string, object?> { ["traceId"] = Activity.Current?.Id, })
                 .Pipe(TypedResults.BadRequest),
-            Valid<UpdateColumnCommand>(var command) => await services.Handler.Handle(command, ct) switch
+            Valid<UpdateColumnCommand>(var command) => await updateColumnServices.Handler.Handle(command, ct) switch
             {
                 Left<UpdateColumnError>(ColumnUnchanged unchanged) => TypedResults.NoContent(),
                 Left<UpdateColumnError>(ColumnNotFound notFound) => new ProblemDetails
                 {
                     Title = "Column could not be updated",
                     Detail =
-                        $"Could not update column with id {request.ColumnId} with board id {request.BoardId}. Column does not exist.",
-                    Instance = $"/api/project-board/boards/{request.BoardId}/columns/{request.ColumnId}",
-                    Extensions =
-                    {
-                        ["traceId"] = Activity.Current?.Id,
-                    },
+                        $"Could not update column with id {updateColumnRequest.ColumnId} with board id {updateColumnRequest.BoardId}. Column does not exist.",
+                    Instance =
+                        $"/api/project-board/boards/{updateColumnRequest.BoardId}/columns/{updateColumnRequest.ColumnId}",
+                    Extensions = { ["traceId"] = Activity.Current?.Id, },
                 }.Pipe(TypedResults.NotFound),
                 Right<UpdateColumnResponse>(var response) => response.Pipe(TypedResults.Ok),
             },
@@ -64,61 +55,43 @@ public static class UpdateColumnEndpoint
 public sealed record UpdateColumnRequest(
     [FromRoute] int BoardId,
     [FromRoute] int ColumnId,
-    [FromBody] UpdateColumnRequestBody Body
-);
+    [FromBody] UpdateColumnRequestBody Body);
 
-public sealed record UpdateColumnRequestBody(
-    string? Name
-);
+public sealed record UpdateColumnRequestBody(string? Name);
 
-public sealed record UpdateColumnCommand(
-    int BoardId,
-    int ColumnId,
-    Option<string> Name
-);
+public sealed record UpdateColumnCommand(int BoardId, int ColumnId, Option<string> Name);
 
-public sealed record UpdateColumnResponse(
-    int BoardId,
-    int ColumnId,
-    string Name,
-    DateTimeOffset ModifiedAt
-);
+public sealed record UpdateColumnResponse(int BoardId, int ColumnId, string Name, DateTimeOffset ModifiedAt);
 
 public readonly record struct UpdateColumnServices(
     IValidator<UpdateColumnRequest, UpdateColumnCommand> Validator,
     IRequestHandler<UpdateColumnCommand, UpdateColumnError, UpdateColumnResponse> Handler,
-    ILogger<ProjectBoardModule> Logger
-);
+    ILogger<ProjectBoardModule> Logger);
 
 [Union]
 public sealed record UpdateColumnError : IUnion
 {
     public object Value { get; }
 
-    public UpdateColumnError(ColumnNotFound value)
-    {
-        Value = value;
-    }
+    public UpdateColumnError(ColumnNotFound value) => Value = value;
 
-    public UpdateColumnError(ColumnUnchanged value)
-    {
-        Value = value;
-    }
+    public UpdateColumnError(ColumnUnchanged value) => Value = value;
 }
 
 [RegisterScoped]
 public sealed class UpdateColumnHandler(ProjectBoardDbContext db)
     : IRequestHandler<UpdateColumnCommand, UpdateColumnError, UpdateColumnResponse>
 {
-    public async Task<Either<UpdateColumnError, UpdateColumnResponse>> Handle(UpdateColumnCommand command,
+    public async Task<Either<UpdateColumnError, UpdateColumnResponse>> Handle(
+        UpdateColumnCommand command,
         CancellationToken ct = default)
     {
         if (command.Name is None)
             return new UpdateColumnError(new ColumnUnchanged());
 
-        var column =
-            await db.Columns.FirstOrDefaultAsync(c => c.BoardId == command.BoardId && c.ColumnId == command.ColumnId,
-                ct);
+        var column = await db.Columns.FirstOrDefaultAsync(
+            c => c.BoardId == command.BoardId && c.ColumnId == command.ColumnId,
+            ct);
 
         if (column is null)
             return new UpdateColumnError(new ColumnNotFound());
@@ -142,7 +115,8 @@ public sealed class UpdateColumnValidator : IValidator<UpdateColumnRequest, Upda
     private static Validated<ValidationError, Option<string>> ValidateDescription(Option<string> description) =>
         description.Map(static d => d.Trim()) switch
         {
-            Some<string>({ Length: > 255 }) => new ValidationError("description",
+            Some<string>({ Length: > 255, }) => new ValidationError(
+                "description",
                 "Board description cannot exceed 255 characters."),
             var d => d,
         };
@@ -150,10 +124,10 @@ public sealed class UpdateColumnValidator : IValidator<UpdateColumnRequest, Upda
     private static Validated<ValidationError, Option<string>> ValidateName(Option<string> name) =>
         name.Map(static n => n.Trim()) switch
         {
-            Some<string>({ Length: > 100 }) => new ValidationError("Name",
+            Some<string>({ Length: > 100, }) => new ValidationError(
+                "Name",
                 "Column name cannot be longer than 100 characters."),
-            Some<string>({ Length: 0 }) => new ValidationError("Name",
-                "Column name cannot be left blank."),
+            Some<string>({ Length: 0, }) => new ValidationError("Name", "Column name cannot be left blank."),
             var n => n,
         };
 }

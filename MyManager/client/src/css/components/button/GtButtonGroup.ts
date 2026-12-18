@@ -1,9 +1,9 @@
-﻿import { css, html, LitElement } from "lit"
-import { customElement, property } from "lit/decorators.js"
+﻿import {css, html, LitElement} from "lit"
+import {customElement, property} from "lit/decorators.js"
 
 @customElement("gt-button-group")
 export class GtButtonGroup extends LitElement {
-  static styles = css`
+    static styles = css`
     :host {
       --gap: 0.5rem;
     }
@@ -20,13 +20,13 @@ export class GtButtonGroup extends LitElement {
       flex-wrap: nowrap;
     }
   `
-  @property({ type: Boolean, reflect: true }) vertical: boolean = false
+    @property({type: Boolean, reflect: true}) vertical: boolean = false
 
-  render() {
-    return html`
+    render() {
+        return html`
       <div class="button-group">
         <slot></slot>
       </div>
     `
-  }
+    }
 }

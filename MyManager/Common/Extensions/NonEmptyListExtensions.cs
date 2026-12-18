@@ -9,13 +9,11 @@ public static class NonEmptyListExtensions
 
     extension<T>(List<T> list) where T : notnull
     {
-        public Option<NonEmptyList<T>> ToNonEmptyList() =>
-            NonEmptyList<T>.FromList(list);
+        public Option<NonEmptyList<T>> ToNonEmptyList() => NonEmptyList<T>.FromList(list);
     }
 
     extension<T>(T[] array) where T : notnull
     {
-        public Option<NonEmptyList<T>> ToNonEmptyList() =>
-            NonEmptyList<T>.FromArray(array);
+        public Option<NonEmptyList<T>> ToNonEmptyList() => NonEmptyList<T>.FromArray(array);
     }
 }

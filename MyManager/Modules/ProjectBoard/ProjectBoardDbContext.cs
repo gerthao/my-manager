@@ -12,7 +12,8 @@ public sealed class ProjectBoardDbContext(DbContextOptions<ProjectBoardDbContext
     public DbSet<Column> Columns { get; set; }
     public DbSet<Card> Cards { get; set; }
 
-    public static void ConfigureOptions(DbContextOptionsBuilder optionsBuilder) => optionsBuilder.UseInMemoryDatabase("ProjectBoardDb");
+    public static void ConfigureOptions(DbContextOptionsBuilder optionsBuilder) =>
+        optionsBuilder.UseInMemoryDatabase("ProjectBoardDb");
 
     public override async Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
     {

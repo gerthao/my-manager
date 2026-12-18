@@ -10,47 +10,27 @@ public static class EitherExtensions
         public Either<TL, T> ToRight<TL>() where TL : notnull => new Right<T>(value);
     }
 
-    extension<TL, TR>(Either<TL, TR> either)
-        where TL : notnull
-        where TR : notnull
+    extension<TL, TR>(Either<TL, TR> either) where TL : notnull where TR : notnull
     {
-        public Option<TR> ToOption() => either.Fold<Option<TR>>(
-            _ => new None(),
-            right => new Some<TR>(right)
-        );
+        public Option<TR> ToOption() => either.Fold<Option<TR>>(_ => new None(), right => new Some<TR>(right));
 
-        public Option<TL> ToOptionLeft() => either.Fold<Option<TL>>(
-            left => new Some<TL>(left),
-            _ => new None()
-        );
+        public Option<TL> ToOptionLeft() => either.Fold<Option<TL>>(left => new Some<TL>(left), _ => new None());
 
         public Task<Either<TL, TR>> ToTask() => Task.FromResult(either);
 
-        public Validated<TL, TR> ToValidated() => either.Fold<Validated<TL, TR>>(
-            left => NonEmptyList<TL>.One(left),
-            right => right
-        );
+        public Validated<TL, TR> ToValidated() =>
+            either.Fold<Validated<TL, TR>>(left => NonEmptyList<TL>.One(left), right => right);
 
         public Validated<TE, TR> ToValidated<TE>(Func<TL, TE> mapLeft) where TE : notnull =>
-            either.Fold<Validated<TE, TR>>(
-                left => NonEmptyList<TE>.One(mapLeft(left)),
-                right => right
-            );
+            either.Fold<Validated<TE, TR>>(left => NonEmptyList<TE>.One(mapLeft(left)), right => right);
     }
 
-    extension<TL, TR>(Either<TL, Either<TL, TR>> nestedEither)
-        where TL : notnull
-        where TR : notnull
+    extension<TL, TR>(Either<TL, Either<TL, TR>> nestedEither) where TL : notnull where TR : notnull
     {
-        public Either<TL, TR> Flatten() => nestedEither.Fold(
-            left => left,
-            right => right
-        );
+        public Either<TL, TR> Flatten() => nestedEither.Fold(left => left, right => right);
     }
 
-    extension<TL, TR>(Task<Either<TL, TR>> taskEither)
-        where TL : notnull
-        where TR : notnull
+    extension<TL, TR>(Task<Either<TL, TR>> taskEither) where TL : notnull where TR : notnull
     {
         public async Task<Either<TL, TR>> FilterOrElseAsync(Func<TR, bool> predicate, Func<TL> orElse)
         {

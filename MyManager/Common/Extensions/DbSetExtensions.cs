@@ -13,7 +13,9 @@ public static class DbSetExtensions
             return Option<TEntity>.Of(entity);
         }
 
-        public async ValueTask<Option<TEntity>> FindOptionAsync(object?[]? keyValues, CancellationToken cancellationToken = default)
+        public async ValueTask<Option<TEntity>> FindOptionAsync(
+            object?[]? keyValues,
+            CancellationToken cancellationToken = default)
         {
             var entity = await dbSet.FindAsync(keyValues, cancellationToken);
 

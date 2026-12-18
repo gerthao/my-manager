@@ -2,33 +2,27 @@
 
 namespace MyManager.Routing.Attributes;
 
-
 [AttributeUsage(AttributeTargets.Method)]
-public abstract class MapRouteAttribute(string verb, [StringSyntax("Route")] string pattern): Attribute
+public abstract class MapRouteAttribute(string verb, [StringSyntax("Route")] string pattern) : Attribute
 {
     public string Verb { get; } = verb;
     public string Pattern { get; } = pattern;
 }
 
 [AttributeUsage(AttributeTargets.Method)]
-public sealed class MapGetAttribute([StringSyntax("Route")] string pattern)
-    : MapRouteAttribute("GET", pattern);
+public sealed class MapGetAttribute([StringSyntax("Route")] string pattern) : MapRouteAttribute("GET", pattern);
 
 [AttributeUsage(AttributeTargets.Method)]
-public sealed class MapDeleteAttribute([StringSyntax("Route")] string pattern)
-    : MapRouteAttribute("DELETE", pattern);
+public sealed class MapDeleteAttribute([StringSyntax("Route")] string pattern) : MapRouteAttribute("DELETE", pattern);
 
 [AttributeUsage(AttributeTargets.Method)]
-public sealed class MapPostAttribute([StringSyntax("Route")] string pattern)
-    : MapRouteAttribute("POST", pattern);
+public sealed class MapPostAttribute([StringSyntax("Route")] string pattern) : MapRouteAttribute("POST", pattern);
 
 [AttributeUsage(AttributeTargets.Method)]
-public sealed class MapPutAttribute([StringSyntax("Route")] string pattern)
-    : MapRouteAttribute("PUT", pattern);
+public sealed class MapPutAttribute([StringSyntax("Route")] string pattern) : MapRouteAttribute("PUT", pattern);
 
 [AttributeUsage(AttributeTargets.Method)]
-public sealed class MapPatchAttribute([StringSyntax("Route")] string pattern)
-    : MapRouteAttribute("PATCH", pattern);
+public sealed class MapPatchAttribute([StringSyntax("Route")] string pattern) : MapRouteAttribute("PATCH", pattern);
 
 [AttributeUsage(AttributeTargets.Method)]
 public sealed class WithDescriptionAttribute(string description) : Attribute
@@ -55,7 +49,7 @@ public sealed class WithNameAttribute(string name) : Attribute
 }
 
 [AttributeUsage(AttributeTargets.Method)]
-public sealed class WithOrderAttribute(int order): Attribute
+public sealed class WithOrderAttribute(int order) : Attribute
 {
     public int Order { get; } = order;
 }
@@ -73,19 +67,19 @@ public sealed class WithSummaryAttribute(string summary) : Attribute
 }
 
 [AttributeUsage(AttributeTargets.Method, AllowMultiple = true)]
-public sealed class AddEndpointFilterAttribute<T>() : Attribute where T: IEndpointFilter;
+public sealed class AddEndpointFilterAttribute<T>() : Attribute where T : IEndpointFilter;
 
 [AttributeUsage(AttributeTargets.Method)]
-public sealed class AllowAnonymousAttribute(): Attribute;
+public sealed class AllowAnonymousAttribute() : Attribute;
 
 [AttributeUsage(AttributeTargets.Method, AllowMultiple = true)]
-public sealed class ProducesAttribute(int statusCode): Attribute
+public sealed class ProducesAttribute(int statusCode) : Attribute
 {
     public int StatusCode { get; } = statusCode;
 }
 
 [AttributeUsage(AttributeTargets.Method, AllowMultiple = true)]
-public sealed class ProducesAttribute<T>(int statusCode): Attribute
+public sealed class ProducesAttribute<T>(int statusCode) : Attribute
 {
     public int StatusCode { get; } = statusCode;
 }

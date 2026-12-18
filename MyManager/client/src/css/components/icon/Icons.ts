@@ -1,4 +1,4 @@
-import { html, type TemplateResult } from "lit"
+import {html, type TemplateResult} from "lit"
 
 const arrowLeft = html`
   <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
@@ -165,16 +165,16 @@ const x = html`
 `
 
 export const Icons: Record<string, TemplateResult> = {
-  arrowLeft: arrowLeft,
-  arrowRight: arrowRight,
-  arrowBigLeft: arrowBigLeft,
-  arrowBigRight: arrowBigRight,
-  alertCircle: alertCircle,
-  alertTriangle: alertTriangle,
-  circleCheck: circleCheck,
-  circleX: circleX,
-  eye: eye,
-  eyeOff: eyeOff,
-  plus: plus,
-  x: x,
+    arrowLeft: arrowLeft,
+    arrowRight: arrowRight,
+    arrowBigLeft: arrowBigLeft,
+    arrowBigRight: arrowBigRight,
+    alertCircle: alertCircle,
+    alertTriangle: alertTriangle,
+    circleCheck: circleCheck,
+    circleX: circleX,
+    eye: eye,
+    eyeOff: eyeOff,
+    plus: plus,
+    x: x,
 }

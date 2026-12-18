@@ -12,8 +12,8 @@ public static class ListBoardsEndpoint
     [WithSummary("List boards")]
     [WithTags("Boards")]
     public static async Task<ListBoardsResult> HandleEndpoint(
-        [AsParameters] ListBoardsRequest request,
-        [AsParameters] ListBoardsServices services,
+        [AsParameters] ListBoardsRequest listBoardsRequest,
+        [AsParameters] ListBoardsServices listBoardsServices,
         CancellationToken ct = default) =>
-        TypedResults.Ok(await services.Handler.Handle(new ListBoardsQuery(request.Name), ct));
+        TypedResults.Ok(await listBoardsServices.Handler.Handle(new ListBoardsQuery(listBoardsRequest.Name), ct));
 }

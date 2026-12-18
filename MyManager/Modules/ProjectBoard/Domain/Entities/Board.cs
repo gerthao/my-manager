@@ -9,16 +9,11 @@ public sealed class Board : ICreateTimestampedEntity, IModifyTimestampedEntity
 {
     public int BoardId { get; init; }
 
-    [MinLength(1)]
-    [MaxLength(100)]
-    public required string Name { get; set; }
+    [MinLength(1)] [MaxLength(100)] public required string Name { get; set; }
 
-    [MaxLength(255)]
-    public string? Description { get; set; }
+    [MaxLength(255)] public string? Description { get; set; }
 
-    [MinLength(1)]
-    [MaxLength(100)]
-    public required string Slug { get; set; }
+    [MinLength(1)] [MaxLength(100)] public required string Slug { get; set; }
 
     public ICollection<Column> Columns { get; set; } = [];
 

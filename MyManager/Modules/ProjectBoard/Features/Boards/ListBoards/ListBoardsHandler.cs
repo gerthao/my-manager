@@ -16,8 +16,12 @@ public sealed class ListBoardsHandler(ProjectBoardDbContext db)
 {
     public async Task<List<ListBoardsResponse>> Handle(ListBoardsQuery query, CancellationToken ct = default)
     {
-        var boards = db.Boards
-            .Select(b => new ListBoardsResponse(b.BoardId, b.Name, b.Slug, b.CreatedAt, b.ModifiedAt));
+        var boards = db.Boards.Select(b => new ListBoardsResponse(
+            b.BoardId,
+            b.Name,
+            b.Slug,
+            b.CreatedAt,
+            b.ModifiedAt));
 
         if (query.Name is not null)
             boards = boards.Where(b => b.Name.Contains(query.Name, StringComparison.InvariantCultureIgnoreCase));

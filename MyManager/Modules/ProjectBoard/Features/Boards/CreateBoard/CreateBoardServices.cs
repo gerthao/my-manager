@@ -8,5 +8,4 @@ namespace MyManager.Modules.ProjectBoard.Features.Boards.CreateBoard;
 public readonly record struct CreateBoardServices(
     [FromServices] IValidator<CreateBoardRequest, CreateBoardCommand> Validator,
     [FromServices] IRequestHandler<CreateBoardCommand, BoardAlreadyExists, CreateBoardResponse> Handler,
-    [FromServices] ILogger<ProjectBoardModule> Logger
-);
+    [FromServices] ILogger<ProjectBoardModule> Logger);

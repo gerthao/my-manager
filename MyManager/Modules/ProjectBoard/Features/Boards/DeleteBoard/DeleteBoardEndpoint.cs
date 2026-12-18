@@ -15,18 +15,18 @@ public static class DeleteBoardEndpoint
     [WithSummary("Deletes an existing board")]
     [WithTags("Boards")]
     public static async Task<DeleteBoardResult> HandleEndpoint(
-        [AsParameters] DeleteBoardRequest request,
-        [AsParameters] DeleteBoardServices services,
+        [AsParameters] DeleteBoardRequest deleteBoardRequest,
+        [AsParameters] DeleteBoardServices deleteBoardServices,
         HttpContext httpContext,
-        CancellationToken ct = default
-    ) => await services.Handler.Handle(new DeleteBoardCommand(request.BoardId), ct) switch
-    {
-        None => new ProblemDetails
+        CancellationToken ct = default) =>
+        await deleteBoardServices.Handler.Handle(new DeleteBoardCommand(deleteBoardRequest.BoardId), ct) switch
         {
-            Type = "Board cannot be deleted",
-            Detail = $"No board to be deleted.",
-            Instance = httpContext.Request.Path.Value,
-        }.Pipe(TypedResults.NotFound),
-        Some<DeleteBoardResponse>(var cmd) => TypedResults.NoContent(),
-    };
+            None => new ProblemDetails
+            {
+                Type = "Board cannot be deleted",
+                Detail = $"No board to be deleted.",
+                Instance = httpContext.Request.Path.Value,
+            }.Pipe(TypedResults.NotFound),
+            Some<DeleteBoardResponse>(var cmd) => TypedResults.NoContent(),
+        };
 }

@@ -17,21 +17,18 @@ public static class GetColumnByIdEndpoint
     [WithTags("Columns")]
     [WithSummary("Get a column by its ID.")]
     public static async Task<GetColumnByIdResult> HandleEndpoint(
-        [AsParameters] GetColumnByIdRequest request,
-        [AsParameters] GetColumnByIdServices services,
-        CancellationToken ct = default
-    ) =>
-        await services.Handler.Handle(request, ct) switch
+        [AsParameters] GetColumnByIdRequest getColumnByIdRequest,
+        [AsParameters] GetColumnByIdServices getColumnByIdServices,
+        CancellationToken ct = default) =>
+        await getColumnByIdServices.Handler.Handle(getColumnByIdRequest, ct) switch
         {
-            Left<ColumnNotFound>(var nf) => new ProblemDetails
+            Left<ColumnNotFound>(var columnNotFound) => new ProblemDetails
             {
                 Title = "Column not found",
-                Detail = nf.Description,
-                Instance = $"/api/project-board/boards/{request.BoardId}/columns/{request.ColumnId}",
-                Extensions = new Dictionary<string, object?>
-                {
-                    ["traceId"] = Activity.Current?.Id,
-                },
+                Detail = columnNotFound.Description,
+                Instance =
+                    $"/api/project-board/boards/{getColumnByIdRequest.BoardId}/columns/{getColumnByIdRequest.ColumnId}",
+                Extensions = new Dictionary<string, object?> { ["traceId"] = Activity.Current?.Id, },
             }.Pipe(TypedResults.NotFound),
             Right<GetColumnByIdResponse> (var response) => response.Pipe(TypedResults.Ok),
         };
