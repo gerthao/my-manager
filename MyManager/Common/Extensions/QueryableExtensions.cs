@@ -9,25 +9,41 @@ public static class QueryableExtensions
         public Option<T> FirstOption()
         {
             var value = query.FirstOrDefault();
-            return value is null ? Option<T>.None : Option<T>.Some(value);
+            return value.ToOption();
         }
 
         public async Task<Option<T>> FirstOptionAsync(CancellationToken ct = default)
         {
             var value = await query.FirstOrDefaultAsync(ct);
-            return value is null ? Option<T>.None : Option<T>.Some(value);
+            return value.ToOption();
+        }
+
+        public async Task<Option<T>> FirstOptionAsync(
+            System.Linq.Expressions.Expression<Func<T, bool>> predicate,
+            CancellationToken ct = default)
+        {
+            var value = await query.FirstOrDefaultAsync(predicate, ct);
+            return value.ToOption();
         }
 
         public Option<T> LastOption()
         {
             var value = query.LastOrDefault();
-            return value is null ? Option<T>.None : Option<T>.Some(value);
+            return value.ToOption();
         }
 
         public async Task<Option<T>> LastOptionAsync(CancellationToken ct = default)
         {
             var value = await query.LastOrDefaultAsync(ct);
-            return value is null ? Option<T>.None : Option<T>.Some(value);
+            return value.ToOption();
+        }
+
+        public async Task<Option<T>> LastOptionAsync(
+            System.Linq.Expressions.Expression<Func<T, bool>> predicate,
+            CancellationToken ct = default)
+        {
+            var value = await query.LastOrDefaultAsync(predicate, ct);
+            return value.ToOption();
         }
     }
 
@@ -36,25 +52,41 @@ public static class QueryableExtensions
         public Option<T> FirstOption()
         {
             var value = query.FirstOrDefault();
-            return value.HasValue ? Option<T>.Some(value.Value) : Option<T>.None;
+            return value.ToOption();
         }
 
         public async Task<Option<T>> FirstOptionAsync(CancellationToken ct = default)
         {
             var value = await query.FirstOrDefaultAsync(ct);
-            return value.HasValue ? Option<T>.Some(value.Value) : Option<T>.None;
+            return value.ToOption();
+        }
+
+        public async Task<Option<T>> FirstOptionAsync(
+            System.Linq.Expressions.Expression<Func<T?, bool>> predicate,
+            CancellationToken ct = default)
+        {
+            var value = await query.FirstOrDefaultAsync(predicate, ct);
+            return value.ToOption();
         }
 
         public Option<T> LastOption()
         {
             var value = query.LastOrDefault();
-            return value.HasValue ? Option<T>.Some(value.Value) : Option<T>.None;
+            return value.ToOption();
         }
 
         public async Task<Option<T>> LastOptionAsync(CancellationToken ct = default)
         {
             var value = await query.LastOrDefaultAsync(ct);
-            return value.HasValue ? Option<T>.Some(value.Value) : Option<T>.None;
+            return value.ToOption();
+        }
+
+        public async Task<Option<T>> LastOptionAsync(
+            System.Linq.Expressions.Expression<Func<T?, bool>> predicate,
+            CancellationToken ct = default)
+        {
+            var value = await query.LastOrDefaultAsync(predicate, ct);
+            return value.ToOption();
         }
     }
 }

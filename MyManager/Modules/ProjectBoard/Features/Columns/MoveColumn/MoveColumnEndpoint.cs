@@ -51,7 +51,6 @@ public sealed record MoveColumnRequest(int BoardId, int ColumnId, [FromBody] Mov
 public sealed record MoveColumnRequestBody(int Position);
 
 public sealed record MoveColumnCommand(int BoardId, int ColumnId, int TargetPosition);
-// public union MoveColumnError(ColumnNotFound, ColumnNotMoved);
 
 [RegisterScoped]
 public sealed class MoveColumnCommandHandler(ProjectBoardDbContext db)
@@ -70,8 +69,8 @@ public sealed class MoveColumnCommandHandler(ProjectBoardDbContext db)
 
         var target = Math.Clamp(command.TargetPosition, 0, columns.Count - 1);
 
-        // if (target == command.TargetPosition)
-        //     return new MoveColumnError(new ColumnNotMoved(command.ColumnId, command.BoardId));
+        if (target == command.TargetPosition)
+            return Unit.Default;
 
         columns.Remove(columnToMove);
         columns.Insert(target, columnToMove);
