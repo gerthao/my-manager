@@ -6,8 +6,7 @@ using MyManager.Http;
 namespace MyManager.Modules.ProjectBoard.Features.Boards.DeleteBoard;
 
 [RegisterScoped]
-public sealed class DeleteBoardHandler(ProjectBoardDbContext db)
-    : IRequestHandler<DeleteBoardCommand, Option<DeleteBoardResponse>>
+public sealed class DeleteBoardHandler(ProjectBoardDbContext db) : IRequestHandler<DeleteBoardCommand, Option<DeleteBoardResponse>>
 {
     public async Task<Option<DeleteBoardResponse>> Handle(DeleteBoardCommand command, CancellationToken ct = default)
     {

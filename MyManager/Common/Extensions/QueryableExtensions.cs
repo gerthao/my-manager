@@ -18,9 +18,7 @@ public static class QueryableExtensions
             return value.ToOption();
         }
 
-        public async Task<Option<T>> FirstOptionAsync(
-            System.Linq.Expressions.Expression<Func<T, bool>> predicate,
-            CancellationToken ct = default)
+        public async Task<Option<T>> FirstOptionAsync(System.Linq.Expressions.Expression<Func<T, bool>> predicate, CancellationToken ct = default)
         {
             var value = await query.FirstOrDefaultAsync(predicate, ct);
             return value.ToOption();
@@ -38,9 +36,7 @@ public static class QueryableExtensions
             return value.ToOption();
         }
 
-        public async Task<Option<T>> LastOptionAsync(
-            System.Linq.Expressions.Expression<Func<T, bool>> predicate,
-            CancellationToken ct = default)
+        public async Task<Option<T>> LastOptionAsync(System.Linq.Expressions.Expression<Func<T, bool>> predicate, CancellationToken ct = default)
         {
             var value = await query.LastOrDefaultAsync(predicate, ct);
             return value.ToOption();
@@ -61,9 +57,7 @@ public static class QueryableExtensions
             return value.ToOption();
         }
 
-        public async Task<Option<T>> FirstOptionAsync(
-            System.Linq.Expressions.Expression<Func<T?, bool>> predicate,
-            CancellationToken ct = default)
+        public async Task<Option<T>> FirstOptionAsync(System.Linq.Expressions.Expression<Func<T?, bool>> predicate, CancellationToken ct = default)
         {
             var value = await query.FirstOrDefaultAsync(predicate, ct);
             return value.ToOption();
@@ -81,9 +75,7 @@ public static class QueryableExtensions
             return value.ToOption();
         }
 
-        public async Task<Option<T>> LastOptionAsync(
-            System.Linq.Expressions.Expression<Func<T?, bool>> predicate,
-            CancellationToken ct = default)
+        public async Task<Option<T>> LastOptionAsync(System.Linq.Expressions.Expression<Func<T?, bool>> predicate, CancellationToken ct = default)
         {
             var value = await query.LastOrDefaultAsync(predicate, ct);
             return value.ToOption();

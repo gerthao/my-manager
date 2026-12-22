@@ -19,18 +19,18 @@ public static class GetBoardBySlugEndpoint
         [AsParameters] GetBoardBySlugRequest getBoardBySlugRequest,
         [AsParameters] GetBoardBySlugServices getBoardBySlugServices,
         CancellationToken ct = default) =>
-        await getBoardBySlugServices.Handler.Handle(
-                new GetBoardBySlugQuery(getBoardBySlugRequest.BoardId, getBoardBySlugRequest.Slug),
-                ct) switch
+        await getBoardBySlugServices.Handler.Handle(new GetBoardBySlugQuery(getBoardBySlugRequest.BoardId, getBoardBySlugRequest.Slug), ct) switch
+        {
+            None => new ProblemDetails
             {
-                None => new ProblemDetails
+                Title = "Board not found",
+                Detail = $"Could not find board with slug {getBoardBySlugRequest.Slug}",
+                Instance = $"/api/project-board/boards/{getBoardBySlugRequest.Slug}-{getBoardBySlugRequest.BoardId}",
+                Extensions =
                 {
-                    Title = "Board not found",
-                    Detail = $"Could not find board with slug {getBoardBySlugRequest.Slug}",
-                    Instance =
-                        $"/api/project-board/boards/{getBoardBySlugRequest.Slug}-{getBoardBySlugRequest.BoardId}",
-                    Extensions = { ["traceId"] = Activity.Current?.Id, },
-                }.Pipe(TypedResults.NotFound),
-                Some<GetBoardBySlugResponse>(var r) => r.Pipe(TypedResults.Ok),
-            };
+                    ["traceId"] = Activity.Current?.Id,
+                },
+            }.Pipe(TypedResults.NotFound),
+            Some<GetBoardBySlugResponse>(var r) => r.Pipe(TypedResults.Ok),
+        };
 }

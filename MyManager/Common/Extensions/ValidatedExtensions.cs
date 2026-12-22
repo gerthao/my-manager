@@ -50,8 +50,7 @@ public static class ValidatedExtensions
             };
         }
 
-        public Dictionary<string, string[]> AsDictionary() =>
-            errors.GroupBy(e => e.Field).ToDictionary(g => g.Key, g => g.Select(e => e.Message).ToArray());
+        public Dictionary<string, string[]> AsDictionary() => errors.GroupBy(e => e.Field).ToDictionary(g => g.Key, g => g.Select(e => e.Message).ToArray());
     }
 
     extension<TE, TA>(Validated<TE, TA> validated) where TE : notnull where TA : notnull
@@ -74,8 +73,7 @@ public static class ValidatedExtensions
 
     extension<TE, TA>(Task<Validated<TE, TA>> validated) where TE : notnull where TA : notnull
     {
-        public async Task<TB> FoldAsync<TB>(Func<NonEmptyList<TE>, TB> ifInvalid, Func<TA, TB> ifValid)
-            where TB : notnull
+        public async Task<TB> FoldAsync<TB>(Func<NonEmptyList<TE>, TB> ifInvalid, Func<TA, TB> ifValid) where TB : notnull
         {
             var result = await validated.ConfigureAwait(false);
             return result.Fold(ifInvalid, ifValid);
@@ -118,12 +116,11 @@ public static class ValidatedExtensions
         }
     }
 
-    extension<TE, T1, T2>((Validated<TE, T1>, Validated<TE, T2>) @this)
-        where TE : notnull where T1 : notnull where T2 : notnull
+    extension<TE, T1, T2>((Validated<TE, T1>, Validated<TE, T2>) @this) where TE : notnull where T1 : notnull where T2 : notnull
     {
         public Validated<TE, TB> MapN<TB>(Func<T1, T2, TB> map) where TB : notnull
         {
-            if (@this is { Item1: Valid<T1> v1, Item2: Valid<T2> v2, })
+            if (@this is { Item1: Valid<T1> v1, Item2: Valid<T2> v2 })
                 return map(v1.Value, v2.Value);
 
             List<TE> errors = [];
@@ -133,18 +130,15 @@ public static class ValidatedExtensions
             if (@this.Item2 is Invalid<TE> i2)
                 errors.AddRange(i2.Errors);
 
-            return NonEmptyList<TE>.Of(errors[0], [.. errors.Skip(1),]);
+            return NonEmptyList<TE>.Of(errors[0], [.. errors.Skip(1)]);
         }
     }
 
-    extension<TE, T1, T2, T3>((Validated<TE, T1>, Validated<TE, T2>, Validated<TE, T3>) @this) where TE : notnull
-        where T1 : notnull
-        where T2 : notnull
-        where T3 : notnull
+    extension<TE, T1, T2, T3>((Validated<TE, T1>, Validated<TE, T2>, Validated<TE, T3>) @this) where TE : notnull where T1 : notnull where T2 : notnull where T3 : notnull
     {
         public Validated<TE, TB> MapN<TB>(Func<T1, T2, T3, TB> map) where TB : notnull
         {
-            if (@this is { Item1: Valid<T1> v1, Item2: Valid<T2> v2, Item3: Valid<T3> v3, })
+            if (@this is { Item1: Valid<T1> v1, Item2: Valid<T2> v2, Item3: Valid<T3> v3 })
                 return map(v1.Value, v2.Value, v3.Value);
 
 
@@ -166,7 +160,7 @@ public static class ValidatedExtensions
     {
         public Validated<TE, TB> MapN<TB>(Func<T1, T2, T3, T4, TB> map) where TB : notnull
         {
-            if (@this is { Item1: Valid<T1> v1, Item2: Valid<T2> v2, Item3: Valid<T3> v3, Item4: Valid<T4> v4, })
+            if (@this is { Item1: Valid<T1> v1, Item2: Valid<T2> v2, Item3: Valid<T3> v3, Item4: Valid<T4> v4 })
                 return map(v1.Value, v2.Value, v3.Value, v4.Value);
 
 
@@ -181,13 +175,11 @@ public static class ValidatedExtensions
             if (@this.Item4 is Invalid<TE> i4)
                 errors.AddRange(i4.Errors);
 
-            return NonEmptyList<TE>.Of(errors[0], [.. errors.Skip(1),]);
+            return NonEmptyList<TE>.Of(errors[0], [.. errors.Skip(1)]);
         }
     }
 
-    extension<TE, T1, T2, T3, T4, T5>(
-        ( Validated<TE, T1>, Validated<TE, T2>, Validated<TE, T3>, Validated<TE, T4>, Validated<TE, T5> ) @this)
-        where TE : notnull
+    extension<TE, T1, T2, T3, T4, T5>(( Validated<TE, T1>, Validated<TE, T2>, Validated<TE, T3>, Validated<TE, T4>, Validated<TE, T5> ) @this) where TE : notnull
         where T1 : notnull
         where T2 : notnull
         where T3 : notnull
@@ -196,14 +188,7 @@ public static class ValidatedExtensions
     {
         public Validated<TE, TB> MapN<TB>(Func<T1, T2, T3, T4, T5, TB> map) where TB : notnull
         {
-            if (@this is
-                {
-                    Item1: Valid<T1> v1,
-                    Item2: Valid<T2> v2,
-                    Item3: Valid<T3> v3,
-                    Item4: Valid<T4> v4,
-                    Item5: Valid<T5> v5,
-                })
+            if (@this is { Item1: Valid<T1> v1, Item2: Valid<T2> v2, Item3: Valid<T3> v3, Item4: Valid<T4> v4, Item5: Valid<T5> v5 })
                 return map(v1.Value, v2.Value, v3.Value, v4.Value, v5.Value);
 
 
@@ -220,31 +205,16 @@ public static class ValidatedExtensions
             if (@this.Item5 is Invalid<TE> i5)
                 errors.AddRange(i5.Errors);
 
-            return NonEmptyList<TE>.Of(errors[0], [.. errors.Skip(1),]);
+            return NonEmptyList<TE>.Of(errors[0], [.. errors.Skip(1)]);
         }
     }
 
-    extension<TE, T1, T2, T3, T4, T5, T6>(
-        ( Validated<TE, T1>, Validated<TE, T2>, Validated<TE, T3>, Validated<TE, T4>, Validated<TE, T5>,
-            Validated<TE, T6> ) @this) where TE : notnull
-        where T1 : notnull
-        where T2 : notnull
-        where T3 : notnull
-        where T4 : notnull
-        where T5 : notnull
-        where T6 : notnull
+    extension<TE, T1, T2, T3, T4, T5, T6>(( Validated<TE, T1>, Validated<TE, T2>, Validated<TE, T3>, Validated<TE, T4>, Validated<TE, T5>, Validated<TE, T6> ) @this)
+        where TE : notnull where T1 : notnull where T2 : notnull where T3 : notnull where T4 : notnull where T5 : notnull where T6 : notnull
     {
         public Validated<TE, TB> MapN<TB>(Func<T1, T2, T3, T4, T5, T6, TB> map) where TB : notnull
         {
-            if (@this is
-                {
-                    Item1: Valid<T1> v1,
-                    Item2: Valid<T2> v2,
-                    Item3: Valid<T3> v3,
-                    Item4: Valid<T4> v4,
-                    Item5: Valid<T5> v5,
-                    Item6: Valid<T6> v6,
-                })
+            if (@this is { Item1: Valid<T1> v1, Item2: Valid<T2> v2, Item3: Valid<T3> v3, Item4: Valid<T4> v4, Item5: Valid<T5> v5, Item6: Valid<T6> v6 })
                 return map(v1.Value, v2.Value, v3.Value, v4.Value, v5.Value, v6.Value);
 
 
@@ -263,13 +233,12 @@ public static class ValidatedExtensions
             if (@this.Item6 is Invalid<TE> i6)
                 errors.AddRange(i6.Errors);
 
-            return NonEmptyList<TE>.Of(errors[0], [.. errors.Skip(1),]);
+            return NonEmptyList<TE>.Of(errors[0], [.. errors.Skip(1)]);
         }
     }
 
     extension<TE, T1, T2, T3, T4, T5, T6, T7>(
-        ( Validated<TE, T1>, Validated<TE, T2>, Validated<TE, T3>, Validated<TE, T4>, Validated<TE, T5>,
-            Validated<TE, T6>, Validated<TE, T7> ) @this) where TE : notnull
+        ( Validated<TE, T1>, Validated<TE, T2>, Validated<TE, T3>, Validated<TE, T4>, Validated<TE, T5>, Validated<TE, T6>, Validated<TE, T7> ) @this) where TE : notnull
         where T1 : notnull
         where T2 : notnull
         where T3 : notnull
@@ -282,13 +251,7 @@ public static class ValidatedExtensions
         {
             if (@this is
                 {
-                    Item1: Valid<T1> v1,
-                    Item2: Valid<T2> v2,
-                    Item3: Valid<T3> v3,
-                    Item4: Valid<T4> v4,
-                    Item5: Valid<T5> v5,
-                    Item6: Valid<T6> v6,
-                    Item7: Valid<T7> v7,
+                    Item1: Valid<T1> v1, Item2: Valid<T2> v2, Item3: Valid<T3> v3, Item4: Valid<T4> v4, Item5: Valid<T5> v5, Item6: Valid<T6> v6, Item7: Valid<T7> v7,
                 })
                 return map(v1.Value, v2.Value, v3.Value, v4.Value, v5.Value, v6.Value, v7.Value);
 
@@ -310,13 +273,13 @@ public static class ValidatedExtensions
             if (@this.Item7 is Invalid<TE> i7)
                 errors.AddRange(i7.Errors);
 
-            return NonEmptyList<TE>.Of(errors[0], [.. errors.Skip(1),]);
+            return NonEmptyList<TE>.Of(errors[0], [.. errors.Skip(1)]);
         }
     }
 
     extension<TE, T1, T2, T3, T4, T5, T6, T7, T8>(
-        ( Validated<TE, T1>, Validated<TE, T2>, Validated<TE, T3>, Validated<TE, T4>, Validated<TE, T5>,
-            Validated<TE, T6>, Validated<TE, T7>, Validated<TE, T8> ) @this) where TE : notnull
+        ( Validated<TE, T1>, Validated<TE, T2>, Validated<TE, T3>, Validated<TE, T4>, Validated<TE, T5>, Validated<TE, T6>, Validated<TE, T7>, Validated<TE, T8> ) @this)
+        where TE : notnull
         where T1 : notnull
         where T2 : notnull
         where T3 : notnull
@@ -361,13 +324,13 @@ public static class ValidatedExtensions
             if (@this.Item8 is Invalid<TE> i8)
                 errors.AddRange(i8.Errors);
 
-            return NonEmptyList<TE>.Of(errors[0], [.. errors.Skip(1),]);
+            return NonEmptyList<TE>.Of(errors[0], [.. errors.Skip(1)]);
         }
     }
 
     extension<TE, T1, T2, T3, T4, T5, T6, T7, T8, T9>(
-        ( Validated<TE, T1>, Validated<TE, T2>, Validated<TE, T3>, Validated<TE, T4>, Validated<TE, T5>,
-            Validated<TE, T6>, Validated<TE, T7>, Validated<TE, T8>, Validated<TE, T9> ) @this) where TE : notnull
+        ( Validated<TE, T1>, Validated<TE, T2>, Validated<TE, T3>, Validated<TE, T4>, Validated<TE, T5>, Validated<TE, T6>, Validated<TE, T7>, Validated<TE, T8>,
+            Validated<TE, T9> ) @this) where TE : notnull
         where T1 : notnull
         where T2 : notnull
         where T3 : notnull
@@ -416,14 +379,13 @@ public static class ValidatedExtensions
             if (@this.Item9 is Invalid<TE> i9)
                 errors.AddRange(i9.Errors);
 
-            return NonEmptyList<TE>.Of(errors[0], [.. errors.Skip(1),]);
+            return NonEmptyList<TE>.Of(errors[0], [.. errors.Skip(1)]);
         }
     }
 
     extension<TE, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10>(
-        ( Validated<TE, T1>, Validated<TE, T2>, Validated<TE, T3>, Validated<TE, T4>, Validated<TE, T5>,
-            Validated<TE, T6>, Validated<TE, T7>, Validated<TE, T8>, Validated<TE, T9>, Validated<TE, T10> ) @this)
-        where TE : notnull
+        ( Validated<TE, T1>, Validated<TE, T2>, Validated<TE, T3>, Validated<TE, T4>, Validated<TE, T5>, Validated<TE, T6>, Validated<TE, T7>, Validated<TE, T8>,
+            Validated<TE, T9>, Validated<TE, T10> ) @this) where TE : notnull
         where T1 : notnull
         where T2 : notnull
         where T3 : notnull
@@ -450,17 +412,7 @@ public static class ValidatedExtensions
                     Item9: Valid<T9> v9,
                     Item10: Valid<T10> v10,
                 })
-                return map(
-                    v1.Value,
-                    v2.Value,
-                    v3.Value,
-                    v4.Value,
-                    v5.Value,
-                    v6.Value,
-                    v7.Value,
-                    v8.Value,
-                    v9.Value,
-                    v10.Value);
+                return map(v1.Value, v2.Value, v3.Value, v4.Value, v5.Value, v6.Value, v7.Value, v8.Value, v9.Value, v10.Value);
 
 
             List<TE> errors = [];
@@ -486,14 +438,13 @@ public static class ValidatedExtensions
             if (@this.Item10 is Invalid<TE> i10)
                 errors.AddRange(i10.Errors);
 
-            return NonEmptyList<TE>.Of(errors[0], [.. errors.Skip(1),]);
+            return NonEmptyList<TE>.Of(errors[0], [.. errors.Skip(1)]);
         }
     }
 
     extension<TE, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11>(
-        ( Validated<TE, T1>, Validated<TE, T2>, Validated<TE, T3>, Validated<TE, T4>, Validated<TE, T5>,
-            Validated<TE, T6>, Validated<TE, T7>, Validated<TE, T8>, Validated<TE, T9>, Validated<TE, T10>,
-            Validated<TE, T11> ) @this) where TE : notnull
+        ( Validated<TE, T1>, Validated<TE, T2>, Validated<TE, T3>, Validated<TE, T4>, Validated<TE, T5>, Validated<TE, T6>, Validated<TE, T7>, Validated<TE, T8>,
+            Validated<TE, T9>, Validated<TE, T10>, Validated<TE, T11> ) @this) where TE : notnull
         where T1 : notnull
         where T2 : notnull
         where T3 : notnull
@@ -522,18 +473,7 @@ public static class ValidatedExtensions
                     Item10: Valid<T10> v10,
                     Item11: Valid<T11> v11,
                 })
-                return map(
-                    v1.Value,
-                    v2.Value,
-                    v3.Value,
-                    v4.Value,
-                    v5.Value,
-                    v6.Value,
-                    v7.Value,
-                    v8.Value,
-                    v9.Value,
-                    v10.Value,
-                    v11.Value);
+                return map(v1.Value, v2.Value, v3.Value, v4.Value, v5.Value, v6.Value, v7.Value, v8.Value, v9.Value, v10.Value, v11.Value);
 
 
             List<TE> errors = [];
@@ -561,14 +501,13 @@ public static class ValidatedExtensions
             if (@this.Item11 is Invalid<TE> i11)
                 errors.AddRange(i11.Errors);
 
-            return NonEmptyList<TE>.Of(errors[0], [.. errors.Skip(1),]);
+            return NonEmptyList<TE>.Of(errors[0], [.. errors.Skip(1)]);
         }
     }
 
     extension<TE, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12>(
-        ( Validated<TE, T1>, Validated<TE, T2>, Validated<TE, T3>, Validated<TE, T4>, Validated<TE, T5>,
-            Validated<TE, T6>, Validated<TE, T7>, Validated<TE, T8>, Validated<TE, T9>, Validated<TE, T10>,
-            Validated<TE, T11>, Validated<TE, T12> ) @this) where TE : notnull
+        ( Validated<TE, T1>, Validated<TE, T2>, Validated<TE, T3>, Validated<TE, T4>, Validated<TE, T5>, Validated<TE, T6>, Validated<TE, T7>, Validated<TE, T8>,
+            Validated<TE, T9>, Validated<TE, T10>, Validated<TE, T11>, Validated<TE, T12> ) @this) where TE : notnull
         where T1 : notnull
         where T2 : notnull
         where T3 : notnull
@@ -582,8 +521,7 @@ public static class ValidatedExtensions
         where T11 : notnull
         where T12 : notnull
     {
-        public Validated<TE, TB> MapN<TB>(Func<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, TB> map)
-            where TB : notnull
+        public Validated<TE, TB> MapN<TB>(Func<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, TB> map) where TB : notnull
         {
             if (@this is
                 {
@@ -600,19 +538,7 @@ public static class ValidatedExtensions
                     Item11: Valid<T11> v11,
                     Item12: Valid<T12> v12,
                 })
-                return map(
-                    v1.Value,
-                    v2.Value,
-                    v3.Value,
-                    v4.Value,
-                    v5.Value,
-                    v6.Value,
-                    v7.Value,
-                    v8.Value,
-                    v9.Value,
-                    v10.Value,
-                    v11.Value,
-                    v12.Value);
+                return map(v1.Value, v2.Value, v3.Value, v4.Value, v5.Value, v6.Value, v7.Value, v8.Value, v9.Value, v10.Value, v11.Value, v12.Value);
 
 
             List<TE> errors = [];
@@ -642,7 +568,7 @@ public static class ValidatedExtensions
             if (@this.Item12 is Invalid<TE> i12)
                 errors.AddRange(i12.Errors);
 
-            return NonEmptyList<TE>.Of(errors[0], [.. errors.Skip(1),]);
+            return NonEmptyList<TE>.Of(errors[0], [.. errors.Skip(1)]);
         }
     }
 }

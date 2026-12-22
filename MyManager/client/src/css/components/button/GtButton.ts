@@ -1,9 +1,9 @@
-﻿import {css, html, LitElement} from "lit"
-import {customElement, property} from "lit/decorators.js"
+﻿import { css, html, LitElement } from "lit"
+import { customElement, property } from "lit/decorators.js"
 
 @customElement("gt-button")
 export class GtButton extends LitElement {
-    static styles = css`
+  static styles = css`
     .button {
       font-family: inherit;
       cursor: pointer;
@@ -132,16 +132,16 @@ export class GtButton extends LitElement {
       cursor: not-allowed;
     }
   `
-    @property({type: Boolean, reflect: true}) disabled: boolean = false
-    @property({reflect: true}) size: "sm" | "md" | "lg" = "md"
-    @property({reflect: true}) color: "primary" | "secondary" = "primary"
-    @property({reflect: true}) variant: "filled" | "outlined" | "text" = "filled"
+  @property({ type: Boolean, reflect: true }) disabled: boolean = false
+  @property({ reflect: true }) size: "sm" | "md" | "lg" = "md"
+  @property({ reflect: true }) color: "primary" | "secondary" = "primary"
+  @property({ reflect: true }) variant: "filled" | "outlined" | "text" = "filled"
 
-    render() {
-        return html`
+  render() {
+    return html`
       <button class="button" ?disabled=${this.disabled}>
         <slot></slot>
       </button>
     `
-    }
+  }
 }

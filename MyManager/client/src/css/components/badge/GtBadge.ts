@@ -1,9 +1,9 @@
-import {css, html, LitElement} from "lit"
-import {customElement} from "lit/decorators.js"
+import { css, html, LitElement } from "lit"
+import { customElement } from "lit/decorators.js"
 
 @customElement("gt-badge")
 export class GtBadge extends LitElement {
-    static styles = css`
+  static styles = css`
     :host {
       display: inline-block;
     }
@@ -18,11 +18,11 @@ export class GtBadge extends LitElement {
     }
   `
 
-    render() {
-        return html`
+  render() {
+    return html`
       <div>
         <slot></slot>
       </div>
     `
-    }
+  }
 }

@@ -36,19 +36,13 @@ public static class GetCardByIdEndpoint
 
 public sealed record GetCardByIdRequest(int BoardId, int ColumnId, int CardId);
 
-public sealed record GetCardByIdResponse(
-    string Name,
-    string? Description,
-    DateTimeOffset CreatedAt,
-    DateTimeOffset ModifiedAt);
+public sealed record GetCardByIdResponse(string Name, string? Description, DateTimeOffset CreatedAt, DateTimeOffset ModifiedAt);
 
 [RegisterScoped]
-public sealed class GetCardByIdHandler(ProjectBoardDbContext db)
-    : IRequestHandler<GetCardByIdRequest, Option<GetCardByIdResponse>>
+public sealed class GetCardByIdHandler(ProjectBoardDbContext db) : IRequestHandler<GetCardByIdRequest, Option<GetCardByIdResponse>>
 {
     public async Task<Option<GetCardByIdResponse>> Handle(GetCardByIdRequest request, CancellationToken ct = default) =>
-        await db.Cards
-            .Where(c => c.CardId == request.CardId && request.ColumnId == c.ColumnId && c.BoardId == request.BoardId)
+        await db.Cards.Where(c => c.CardId == request.CardId && request.ColumnId == c.ColumnId && c.BoardId == request.BoardId)
             .Select(c => new GetCardByIdResponse(c.Name, c.Description, c.CreatedAt, c.ModifiedAt))
             .FirstOptionAsync(ct);
 }

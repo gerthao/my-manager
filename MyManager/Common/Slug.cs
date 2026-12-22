@@ -4,14 +4,11 @@ namespace MyManager.Common;
 
 public static partial class Slug
 {
-    [GeneratedRegex(@"[^a-z0-9\s-]")]
-    private static partial Regex InvalidCharsRegex();
+    [GeneratedRegex(@"[^a-z0-9\s-]")] private static partial Regex InvalidCharsRegex();
 
-    [GeneratedRegex(@"\s+")]
-    private static partial Regex WhitespaceRegex();
+    [GeneratedRegex(@"\s+")] private static partial Regex WhitespaceRegex();
 
-    [GeneratedRegex(@"-+")]
-    private static partial Regex MultipleDashesRegex();
+    [GeneratedRegex(@"-+")] private static partial Regex MultipleDashesRegex();
 
     public static string Slugify(string input)
     {

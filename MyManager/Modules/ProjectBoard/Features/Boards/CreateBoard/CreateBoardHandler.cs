@@ -9,12 +9,9 @@ using MyManager.Modules.ProjectBoard.Domain.Errors;
 namespace MyManager.Modules.ProjectBoard.Features.Boards.CreateBoard;
 
 [RegisterScoped]
-public sealed class CreateBoardHandler(ProjectBoardDbContext db)
-    : IRequestHandler<CreateBoardCommand, BoardAlreadyExists, CreateBoardResponse>
+public sealed class CreateBoardHandler(ProjectBoardDbContext db) : IRequestHandler<CreateBoardCommand, BoardAlreadyExists, CreateBoardResponse>
 {
-    public async Task<Either<BoardAlreadyExists, CreateBoardResponse>> Handle(
-        CreateBoardCommand command,
-        CancellationToken ct = default)
+    public async Task<Either<BoardAlreadyExists, CreateBoardResponse>> Handle(CreateBoardCommand command, CancellationToken ct = default)
     {
         var boardExists = await db.Boards.Where(b => b.Name == command.Name).AnyAsync(ct);
 
@@ -23,7 +20,9 @@ public sealed class CreateBoardHandler(ProjectBoardDbContext db)
 
         var board = new Board
         {
-            Name = command.Name, Description = command.Description.OrNull(), Slug = Slug.Slugify(command.Name),
+            Name = command.Name,
+            Description = command.Description.OrNull(),
+            Slug = Slug.Slugify(command.Name),
         };
 
         await db.Boards.AddAsync(board, ct);

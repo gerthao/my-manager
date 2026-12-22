@@ -1,9 +1,9 @@
-import {css, html, LitElement} from "lit"
-import {customElement, state} from "lit/decorators.js"
+import { css, html, LitElement } from "lit"
+import { customElement, state } from "lit/decorators.js"
 
 @customElement("gt-dropdown")
 export class GtDropdown extends LitElement {
-    static styles = css`
+  static styles = css`
     :host {
       position: relative;
     }
@@ -40,38 +40,38 @@ export class GtDropdown extends LitElement {
       }
     }
   `
-    @state() open: boolean = false
+  @state() open: boolean = false
 
-    connectedCallback() {
-        super.connectedCallback()
-        document.addEventListener("click", this._handleOutsideClick.bind(this))
-        document.addEventListener("keydown", this._handleKeydown.bind(this))
-    }
+  connectedCallback() {
+    super.connectedCallback()
+    document.addEventListener("click", this._handleOutsideClick.bind(this))
+    document.addEventListener("keydown", this._handleKeydown.bind(this))
+  }
 
-    disconnectedCallback() {
-        super.disconnectedCallback()
-        document.removeEventListener("click", this._handleOutsideClick.bind(this))
-        document.removeEventListener("keydown", this._handleKeydown.bind(this))
-    }
+  disconnectedCallback() {
+    super.disconnectedCallback()
+    document.removeEventListener("click", this._handleOutsideClick.bind(this))
+    document.removeEventListener("keydown", this._handleKeydown.bind(this))
+  }
 
-    updated(changedProperties: Map<string | number | symbol, unknown>) {
-        if (!changedProperties.has("open")) return
+  updated(changedProperties: Map<string | number | symbol, unknown>) {
+    if (!changedProperties.has("open")) return
 
-        const trigger = this.querySelector('[slot="trigger"]')
+    const trigger = this.querySelector('[slot="trigger"]')
 
-        trigger?.setAttribute("aria-expanded", this.open.toString())
-        trigger?.toggleAttribute("active", this.open)
+    trigger?.setAttribute("aria-expanded", this.open.toString())
+    trigger?.toggleAttribute("active", this.open)
 
-        this.dispatchEvent(
-            new CustomEvent(this.open ? "open" : "close", {
-                bubbles: true,
-                composed: true,
-            }),
-        )
-    }
+    this.dispatchEvent(
+      new CustomEvent(this.open ? "open" : "close", {
+        bubbles: true,
+        composed: true,
+      }),
+    )
+  }
 
-    render() {
-        return html`
+  render() {
+    return html`
       <div class="dropdown-trigger" @click="${this._toggle}">
         <slot name="trigger"></slot>
       </div>
@@ -79,20 +79,20 @@ export class GtDropdown extends LitElement {
         <slot name="menu"></slot>
       </div>
     `
-    }
+  }
 
-    private _handleOutsideClick(event: MouseEvent) {
-        if (this.contains(event.target as Node)) return
+  private _handleOutsideClick(event: MouseEvent) {
+    if (this.contains(event.target as Node)) return
 
-        this.open = false
-    }
+    this.open = false
+  }
 
-    private _handleKeydown(event: KeyboardEvent) {
-        if (event.key === "Enter") this._toggle()
-        if (event.key === "Escape") this.open = false
-    }
+  private _handleKeydown(event: KeyboardEvent) {
+    if (event.key === "Enter") this._toggle()
+    if (event.key === "Escape") this.open = false
+  }
 
-    private _toggle() {
-        this.open = !this.open
-    }
+  private _toggle() {
+    this.open = !this.open
+  }
 }

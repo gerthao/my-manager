@@ -6,9 +6,21 @@ public sealed record ErrorDetails(IEnumerable<ValidationError>? FieldErrors = nu
 {
     public static readonly ErrorDetails Empty = new();
 
-    public static ErrorDetails GlobalErrorOnly(Error error) => new() { GlobalError = error, };
+    public static ErrorDetails GlobalErrorOnly(Error error) =>
+        new()
+        {
+            GlobalError = error,
+        };
 
-    public static ErrorDetails FieldErrorOnly(IEnumerable<ValidationError> errors) => new() { FieldErrors = errors, };
+    public static ErrorDetails FieldErrorOnly(IEnumerable<ValidationError> errors) =>
+        new()
+        {
+            FieldErrors = errors,
+        };
 
-    public static ErrorDetails FieldErrorOnly(params ValidationError[] errors) => new() { FieldErrors = errors, };
+    public static ErrorDetails FieldErrorOnly(params ValidationError[] errors) =>
+        new()
+        {
+            FieldErrors = errors,
+        };
 }

@@ -1,9 +1,9 @@
-﻿import {css, html, LitElement} from "lit"
-import {customElement} from "lit/decorators.js"
+﻿import { css, html, LitElement } from "lit"
+import { customElement } from "lit/decorators.js"
 
 @customElement("gt-dropdown-menu")
 export class GtDropdownMenu extends LitElement {
-    static styles = css`
+  static styles = css`
     .dropdown-menu {
       padding: 0.5rem;
       background-color: #fff;
@@ -16,11 +16,11 @@ export class GtDropdownMenu extends LitElement {
     }
   `
 
-    render() {
-        return html`
+  render() {
+    return html`
       <ul class="dropdown-menu" role="menu">
         <slot></slot>
       </ul>
     `
-    }
+  }
 }

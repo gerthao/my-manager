@@ -26,9 +26,11 @@ public static class GetColumnByIdEndpoint
             {
                 Title = "Column not found",
                 Detail = columnNotFound.Description,
-                Instance =
-                    $"/api/project-board/boards/{getColumnByIdRequest.BoardId}/columns/{getColumnByIdRequest.ColumnId}",
-                Extensions = new Dictionary<string, object?> { ["traceId"] = Activity.Current?.Id, },
+                Instance = $"/api/project-board/boards/{getColumnByIdRequest.BoardId}/columns/{getColumnByIdRequest.ColumnId}",
+                Extensions = new Dictionary<string, object?>
+                {
+                    ["traceId"] = Activity.Current?.Id,
+                },
             }.Pipe(TypedResults.NotFound),
             Right<GetColumnByIdResponse> (var response) => response.Pipe(TypedResults.Ok),
         };

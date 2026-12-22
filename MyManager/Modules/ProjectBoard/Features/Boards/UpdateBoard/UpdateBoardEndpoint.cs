@@ -8,8 +8,7 @@ using MyManager.Routing.Attributes;
 
 namespace MyManager.Modules.ProjectBoard.Features.Boards.UpdateBoard;
 
-using UpdateBoardResult =
-    Results<BadRequest<ValidationProblemDetails>, NotFound<ProblemDetails>, NoContent, Ok<UpdateBoardResponse>>;
+using UpdateBoardResult = Results<BadRequest<ValidationProblemDetails>, NotFound<ProblemDetails>, NoContent, Ok<UpdateBoardResponse>>;
 
 public static class UpdateBoardEndpoint
 {
@@ -28,7 +27,10 @@ public static class UpdateBoardEndpoint
                     title: "Board could not be updated",
                     detail: $"Could not update board with id {updateBoardRequest.BoardId}. Request is invalid.",
                     instance: httpContext.Request.Path.Value,
-                    extensions: new Dictionary<string, object?> { ["traceId"] = Activity.Current?.Id, })
+                    extensions: new Dictionary<string, object?>
+                    {
+                        ["traceId"] = Activity.Current?.Id,
+                    })
                 .Pipe(TypedResults.BadRequest),
             Valid<UpdateBoardCommand>(var command) => await updateBoardServices.Handler.Handle(command, ct) switch
             {
@@ -37,11 +39,13 @@ public static class UpdateBoardEndpoint
                     Title = "Board could not be updated",
                     Detail = $"Could not update board with id {updateBoardRequest.BoardId}. Board does not exist.",
                     Instance = httpContext.Request.Path.Value,
-                    Extensions = { ["traceId"] = Activity.Current?.Id, },
+                    Extensions =
+                    {
+                        ["traceId"] = Activity.Current?.Id,
+                    },
                 }.Pipe(TypedResults.NotFound),
                 Left<UpdateBoardError>(BoardUnchanged boardUnchanged) => TypedResults.NoContent(),
-                Right<UpdateBoardResponse>(var updated) => updated
-                    .Tap(u => UpdateBoardLogs.LogUpdated(updateBoardServices.Logger, u.BoardId, u.Slug))
+                Right<UpdateBoardResponse>(var updated) => updated.Tap(u => UpdateBoardLogs.LogUpdated(updateBoardServices.Logger, u.BoardId, u.Slug))
                     .Pipe(TypedResults.Ok),
             },
         };

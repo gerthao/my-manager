@@ -1,9 +1,9 @@
-﻿import {css, html, LitElement} from "lit"
-import {customElement} from "lit/decorators.js"
+﻿import { css, html, LitElement } from "lit"
+import { customElement } from "lit/decorators.js"
 
 @customElement("gt-dropdown-header")
 export class GtDropdownHeader extends LitElement {
-    static styles = css`
+  static styles = css`
     .dropdown-header {
       font-weight: 600;
       font-size: 0.875rem;
@@ -13,11 +13,11 @@ export class GtDropdownHeader extends LitElement {
     }
   `
 
-    render() {
-        return html`
+  render() {
+    return html`
       <h6 class="dropdown-header">
         <slot></slot>
       </h6>
     `
-    }
+  }
 }

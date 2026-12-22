@@ -35,6 +35,7 @@
         <Folder Include="client\src\css\components\dialog\"/>
         <Folder Include="client\src\css\components\form\"/>
         <Folder Include="client\src\css\components\popover\"/>
+        <Folder Include="client\src\queries\project-board\boards\"/>
     </ItemGroup>
 
     <ItemGroup>

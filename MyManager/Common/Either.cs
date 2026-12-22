@@ -27,8 +27,7 @@ public readonly struct Either<TL, TR> : IUnion where TL : notnull where TR : not
             Right<TR>(var rightValue) => new Left<TR>(rightValue),
         };
 
-    public Either<TL1, TR1> BiMap<TL1, TR1>(Func<TL, TL1> mapLeft, Func<TR, TR1> mapRight)
-        where TL1 : notnull where TR1 : notnull =>
+    public Either<TL1, TR1> BiMap<TL1, TR1>(Func<TL, TL1> mapLeft, Func<TR, TR1> mapRight) where TL1 : notnull where TR1 : notnull =>
         this switch
         {
             Left<TL>(var leftValue) => new Left<TL1>(mapLeft(leftValue)),

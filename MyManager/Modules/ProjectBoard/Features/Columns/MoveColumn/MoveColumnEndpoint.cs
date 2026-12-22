@@ -23,10 +23,7 @@ public static class MoveColumnEndpoint
         HttpContext httpContext,
         CancellationToken ct = default)
     {
-        var command = new MoveColumnCommand(
-            moveColumnRequest.BoardId,
-            moveColumnRequest.ColumnId,
-            moveColumnRequest.Body.Position);
+        var command = new MoveColumnCommand(moveColumnRequest.BoardId, moveColumnRequest.ColumnId, moveColumnRequest.Body.Position);
 
         return await moveColumnServices.CommandHandler.Handle(command, ct) switch
         {
@@ -42,9 +39,7 @@ public static class MoveColumnEndpoint
     }
 }
 
-public readonly record struct MoveColumnServices(
-    IRequestHandler<MoveColumnCommand, ColumnNotFound, Unit> CommandHandler,
-    ILogger<ProjectBoardModule> Logger);
+public readonly record struct MoveColumnServices(IRequestHandler<MoveColumnCommand, ColumnNotFound, Unit> CommandHandler, ILogger<ProjectBoardModule> Logger);
 
 public sealed record MoveColumnRequest(int BoardId, int ColumnId, [FromBody] MoveColumnRequestBody Body);
 
@@ -53,14 +48,11 @@ public sealed record MoveColumnRequestBody(int Position);
 public sealed record MoveColumnCommand(int BoardId, int ColumnId, int TargetPosition);
 
 [RegisterScoped]
-public sealed class MoveColumnCommandHandler(ProjectBoardDbContext db)
-    : IRequestHandler<MoveColumnCommand, ColumnNotFound, Unit>
+public sealed class MoveColumnCommandHandler(ProjectBoardDbContext db) : IRequestHandler<MoveColumnCommand, ColumnNotFound, Unit>
 {
     public async Task<Either<ColumnNotFound, Unit>> Handle(MoveColumnCommand command, CancellationToken ct = default)
     {
-        var columns = await db.Columns.Where(c => c.BoardId == command.BoardId)
-            .OrderBy(c => c.Position)
-            .ToListAsync(ct);
+        var columns = await db.Columns.Where(c => c.BoardId == command.BoardId).OrderBy(c => c.Position).ToListAsync(ct);
 
         var columnToMove = columns.FirstOrDefault(c => c.ColumnId == command.ColumnId);
 

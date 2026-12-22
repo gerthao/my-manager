@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as ExampleRouteImport } from './routes/example'
+import { Route as TestIndexRouteImport } from './routes/test/index'
 import { Route as ProjectBoardBoardsIndexRouteImport } from './routes/project-board/boards.index'
 import { Route as ProjectBoardBoardsNewRouteImport } from './routes/project-board/boards.new'
 import { Route as ProjectBoardBoardsBoardIdSlugRouteImport } from './routes/project-board/boards.$boardId.$slug'
@@ -29,6 +30,11 @@ const AboutRoute = AboutRouteImport.update({
 const ExampleRoute = ExampleRouteImport.update({
   id: '/example',
   path: '/example',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TestIndexRoute = TestIndexRouteImport.update({
+  id: '/test/',
+  path: '/test/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ProjectBoardBoardsIndexRoute = ProjectBoardBoardsIndexRouteImport.update({
@@ -52,6 +58,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/example': typeof ExampleRoute
+  '/test/': typeof TestIndexRoute
   '/project-board/boards/new': typeof ProjectBoardBoardsNewRoute
   '/project-board/boards/': typeof ProjectBoardBoardsIndexRoute
   '/project-board/boards/$boardId/$slug': typeof ProjectBoardBoardsBoardIdSlugRoute
@@ -60,6 +67,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/example': typeof ExampleRoute
+  '/test': typeof TestIndexRoute
   '/project-board/boards/new': typeof ProjectBoardBoardsNewRoute
   '/project-board/boards': typeof ProjectBoardBoardsIndexRoute
   '/project-board/boards/$boardId/$slug': typeof ProjectBoardBoardsBoardIdSlugRoute
@@ -69,6 +77,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/example': typeof ExampleRoute
+  '/test/': typeof TestIndexRoute
   '/project-board/boards/new': typeof ProjectBoardBoardsNewRoute
   '/project-board/boards/': typeof ProjectBoardBoardsIndexRoute
   '/project-board/boards/$boardId/$slug': typeof ProjectBoardBoardsBoardIdSlugRoute
@@ -79,6 +88,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/example'
+    | '/test/'
     | '/project-board/boards/new'
     | '/project-board/boards/'
     | '/project-board/boards/$boardId/$slug'
@@ -87,6 +97,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/example'
+    | '/test'
     | '/project-board/boards/new'
     | '/project-board/boards'
     | '/project-board/boards/$boardId/$slug'
@@ -95,6 +106,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/example'
+    | '/test/'
     | '/project-board/boards/new'
     | '/project-board/boards/'
     | '/project-board/boards/$boardId/$slug'
@@ -104,6 +116,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
   ExampleRoute: typeof ExampleRoute
+  TestIndexRoute: typeof TestIndexRoute
   ProjectBoardBoardsNewRoute: typeof ProjectBoardBoardsNewRoute
   ProjectBoardBoardsIndexRoute: typeof ProjectBoardBoardsIndexRoute
   ProjectBoardBoardsBoardIdSlugRoute: typeof ProjectBoardBoardsBoardIdSlugRoute
@@ -130,6 +143,13 @@ declare module '@tanstack/react-router' {
       path: '/example'
       fullPath: '/example'
       preLoaderRoute: typeof ExampleRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/test/': {
+      id: '/test/'
+      path: '/test'
+      fullPath: '/test/'
+      preLoaderRoute: typeof TestIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/project-board/boards/': {
@@ -160,6 +180,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
   ExampleRoute: ExampleRoute,
+  TestIndexRoute: TestIndexRoute,
   ProjectBoardBoardsNewRoute: ProjectBoardBoardsNewRoute,
   ProjectBoardBoardsIndexRoute: ProjectBoardBoardsIndexRoute,
   ProjectBoardBoardsBoardIdSlugRoute: ProjectBoardBoardsBoardIdSlugRoute,

@@ -8,9 +8,7 @@ using MyManager.Routing.Attributes;
 
 namespace MyManager.Modules.ProjectBoard.Features.Columns.CreateColumn;
 
-using CreateColumnResult =
-    Results<BadRequest<ValidationProblemDetails>, NotFound<ProblemDetails>, Conflict<ProblemDetails>,
-        Ok<CreateColumnResponse>>;
+using CreateColumnResult = Results<BadRequest<ValidationProblemDetails>, NotFound<ProblemDetails>, Conflict<ProblemDetails>, Ok<CreateColumnResponse>>;
 
 public static class CreateColumnEndpoint
 {
@@ -22,15 +20,17 @@ public static class CreateColumnEndpoint
         [AsParameters] CreateColumnRequest createColumnRequest,
         [AsParameters] CreateColumnServices createColumnServices,
         HttpContext httpContext,
-        CancellationToken ct = default)
-    {
-        return createColumnServices.Validator.Validate(createColumnRequest) switch
+        CancellationToken ct = default) =>
+        createColumnServices.Validator.Validate(createColumnRequest) switch
         {
             Invalid<ValidationError>(var errors) => errors.AsValidationProblem(
                     title: "Column could not be created",
                     detail: "Unable to create column for board.  Request is invalid.",
                     instance: httpContext.Request.Path.Value,
-                    extensions: new Dictionary<string, object?> { ["traceId"] = Activity.Current?.Id, })
+                    extensions: new Dictionary<string, object?>
+                    {
+                        ["traceId"] = Activity.Current?.Id,
+                    })
                 .Pipe(TypedResults.BadRequest),
             Valid<CreateColumnCommand>(var command) => await createColumnServices.Handler.Handle(command, ct) switch
             {
@@ -39,17 +39,22 @@ public static class CreateColumnEndpoint
                     Title = "Column could not be created",
                     Detail = "Unable to create column for board.  Board does not exist.",
                     Instance = httpContext.Request.Path.Value,
-                    Extensions = new Dictionary<string, object?> { ["traceId"] = Activity.Current?.Id, },
+                    Extensions = new Dictionary<string, object?>
+                    {
+                        ["traceId"] = Activity.Current?.Id,
+                    },
                 }.Pipe(TypedResults.NotFound),
                 Left<CreateColumnError>(ColumnAlreadyExists error) => new ProblemDetails
                 {
                     Title = "Column could not be created",
                     Detail = "Unable to create column for board.  A column with the same name already exists.",
                     Instance = httpContext.Request.Path.Value,
-                    Extensions = new Dictionary<string, object?> { ["traceId"] = Activity.Current?.Id, },
+                    Extensions = new Dictionary<string, object?>
+                    {
+                        ["traceId"] = Activity.Current?.Id,
+                    },
                 }.Pipe(TypedResults.Conflict),
                 Right<CreateColumnResponse> (var response) => response.Pipe(TypedResults.Ok),
             },
         };
-    }
 }

@@ -20,8 +20,7 @@ public readonly struct Validated<TE, TA> : IUnion where TE : notnull where TA : 
     public static Validated<TE, TA> Valid(TA value) => new(new Valid<TA>(value));
     public static Validated<TE, TA> Invalid(NonEmptyList<TE> value) => new(new Invalid<TE>(value));
 
-    public static Validated<TE, TA> Invalid(TE value, params List<TE> values) =>
-        new(new Invalid<TE>(new NonEmptyList<TE>(value, values)));
+    public static Validated<TE, TA> Invalid(TE value, params List<TE> values) => new(new Invalid<TE>(new NonEmptyList<TE>(value, values)));
 
     public static Validated<TE, TA> Invalid(TE value) => new(new Invalid<TE>(new NonEmptyList<TE>(value)));
 
@@ -34,8 +33,7 @@ public readonly struct Validated<TE, TA> : IUnion where TE : notnull where TA : 
             (_, Invalid<TE>(var e2)) => e2,
         };
 
-    public Validated<TE, TC> Combine<TB, TC>(Validated<TE, TB> that, Func<TA, TB, TC> map)
-        where TB : notnull where TC : notnull =>
+    public Validated<TE, TC> Combine<TB, TC>(Validated<TE, TB> that, Func<TA, TB, TC> map) where TB : notnull where TC : notnull =>
         (this, that) switch
         {
             (Valid<TA>(var a), Valid<TB>(var b)) => map(a, b),
@@ -44,10 +42,7 @@ public readonly struct Validated<TE, TA> : IUnion where TE : notnull where TA : 
             (_, Invalid<TE>(var e2)) => e2,
         };
 
-    public Validated<TE, TC> Combine<TB, TC>(
-        Validated<TE, TB> that,
-        Func<TA, TB, TC> map,
-        Func<NonEmptyList<TE>, NonEmptyList<TE>, NonEmptyList<TE>> combineErrors)
+    public Validated<TE, TC> Combine<TB, TC>(Validated<TE, TB> that, Func<TA, TB, TC> map, Func<NonEmptyList<TE>, NonEmptyList<TE>, NonEmptyList<TE>> combineErrors)
         where TB : notnull where TC : notnull =>
         (this, that) switch
         {
@@ -57,11 +52,9 @@ public readonly struct Validated<TE, TA> : IUnion where TE : notnull where TA : 
             (_, Invalid<TE>(var e2)) => e2,
         };
 
-    public static Validated<TE, TA> Condition(bool test, Func<TA> valid, Func<TE> invalid) =>
-        test ? valid() : NonEmptyList<TE>.One(invalid());
+    public static Validated<TE, TA> Condition(bool test, Func<TA> valid, Func<TE> invalid) => test ? valid() : NonEmptyList<TE>.One(invalid());
 
-    public static Validated<TE, TA> Ensure(TA value, Func<TA, bool> predicate, Func<TE> invalid) =>
-        predicate(value) ? value : NonEmptyList<TE>.One(invalid());
+    public static Validated<TE, TA> Ensure(TA value, Func<TA, bool> predicate, Func<TE> invalid) => predicate(value) ? value : NonEmptyList<TE>.One(invalid());
 
     public T Fold<T>(Func<NonEmptyList<TE>, T> ifInvalid, Func<TA, T> ifValid) =>
         this switch

@@ -33,21 +33,14 @@ public sealed record ListCardsRequest([FromRoute(Name = "boardId")] int BoardId)
 
 public sealed record ListCardsQuery(int BoardId);
 
-public sealed record ListCardsResponse(
-    int CardId,
-    int BoardId,
-    string Name,
-    string? Description,
-    DateTimeOffset CreatedAt,
-    DateTimeOffset ModifiedAt);
+public sealed record ListCardsResponse(int CardId, int BoardId, string Name, string? Description, DateTimeOffset CreatedAt, DateTimeOffset ModifiedAt);
 
 public readonly record struct ListCardsServices(
     [FromServices] IRequestHandler<ListCardsQuery, List<ListCardsResponse>> Handler,
     [FromServices] ILogger<ProjectBoardModule> Logger);
 
 [RegisterScoped]
-public sealed class ListCardsHandler(ProjectBoardDbContext db)
-    : IRequestHandler<ListCardsQuery, List<ListCardsResponse>>
+public sealed class ListCardsHandler(ProjectBoardDbContext db) : IRequestHandler<ListCardsQuery, List<ListCardsResponse>>
 {
     public async Task<List<ListCardsResponse>> Handle(ListCardsQuery query, CancellationToken ct = default)
     {

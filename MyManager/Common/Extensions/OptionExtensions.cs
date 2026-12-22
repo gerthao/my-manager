@@ -51,27 +51,22 @@ public static class OptionExtensions
 
     extension<T>(Option<T> option) where T : notnull
     {
-        public Either<T, TR> ToLeft<TR>(Func<TR> rightFn) where TR : notnull =>
-            option.Fold<Either<T, TR>>(() => rightFn(), value => value);
+        public Either<T, TR> ToLeft<TR>(Func<TR> rightFn) where TR : notnull => option.Fold<Either<T, TR>>(() => rightFn(), value => value);
 
-        public Either<T, TR> ToLeft<TR>(TR right) where TR : notnull =>
-            option.Fold<Either<T, TR>>(() => right, value => value);
+        public Either<T, TR> ToLeft<TR>(TR right) where TR : notnull => option.Fold<Either<T, TR>>(() => right, value => value);
 
-        public List<T> ToList() => option.Fold<List<T>>(() => [], value => [value,]);
+        public List<T> ToList() => option.Fold<List<T>>(() => [], value => [value]);
 
-        public Either<TL, T> ToRight<TL>(Func<TL> leftFn) where TL : notnull =>
-            option.Fold<Either<TL, T>>(() => leftFn(), value => value);
+        public Either<TL, T> ToRight<TL>(Func<TL> leftFn) where TL : notnull => option.Fold<Either<TL, T>>(() => leftFn(), value => value);
 
-        public Either<TL, T> ToRight<TL>(TL left) where TL : notnull =>
-            option.Fold<Either<TL, T>>(() => left, value => value);
+        public Either<TL, T> ToRight<TL>(TL left) where TL : notnull => option.Fold<Either<TL, T>>(() => left, value => value);
 
         public Task<Option<T>> ToTask() => Task.FromResult(option);
 
         public Validated<TE, T> ToValidated<TE>(Func<TE> mapNone) where TE : notnull =>
             option.Fold<Validated<TE, T>>(() => NonEmptyList<TE>.One(mapNone()), value => value);
 
-        public Validated<TE, T> ToValidated<TE>(TE error) where TE : notnull =>
-            option.Fold<Validated<TE, T>>(() => NonEmptyList<TE>.One(error), value => value);
+        public Validated<TE, T> ToValidated<TE>(TE error) where TE : notnull => option.Fold<Validated<TE, T>>(() => NonEmptyList<TE>.One(error), value => value);
     }
 
     extension<T>(Option<Option<T>> option) where T : notnull

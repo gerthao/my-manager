@@ -17,16 +17,13 @@ public readonly struct Option<T> : IUnion where T : notnull
 
     public Option(None value) => Value = value;
 
-    [Pure]
-    public static Option<T> Some(T value) => new(new Some<T>(value));
+    [Pure] public static Option<T> Some(T value) => new(new Some<T>(value));
 
     [Pure] public static Option<T> None => new(new None());
 
-    public static Option<T> Of(T? value) =>
-        value is null ? new Option<T>(new None()) : new Option<T>(new Some<T>(value));
+    public static Option<T> Of(T? value) => value is null ? new Option<T>(new None()) : new Option<T>(new Some<T>(value));
 
-    public static implicit operator Option<T>(T? value) =>
-        value is null ? new Option<T>(new None()) : new Option<T>(new Some<T>(value));
+    public static implicit operator Option<T>(T? value) => value is null ? new Option<T>(new None()) : new Option<T>(new Some<T>(value));
 
     public static Option<T> Condition(bool test, Func<T> provider) => test ? provider() : new None();
 
@@ -75,16 +72,6 @@ public readonly struct Option<T> : IUnion where T : notnull
             Some<T>(var value) => binder(value),
             _ => Task.FromResult(new Option<TA>(new None())),
         };
-
-    // public Task<Option<TA>> FlatMapAsync<TA>(Func<T, Task<TA>> binder) where TA : notnull =>
-    //     this switch
-    //     {
-    //         Some<T>(var value) => WrapAsync(binder(value)),
-    //         _ => Task.FromResult(Option<TA>.None),
-    //     };
-    //
-    // private static async Task<Option<TA>> WrapAsync<TA>(Task<TA> task) where TA : notnull
-    //     => Option<TA>.Some(await task);
 
     public TA Fold<TA>(TA ifEmpty, Func<T, TA> operation) where TA : notnull =>
         this switch
@@ -257,37 +244,26 @@ public readonly struct Option<T> : IUnion where T : notnull
             _ => new None(),
         };
 
-    public Option<(T, T1, T2, T3)> Zip<T1, T2, T3>(Option<T1> that1, Option<T2> that2, Option<T3> that3)
-        where T1 : notnull where T2 : notnull where T3 : notnull =>
+    public Option<(T, T1, T2, T3)> Zip<T1, T2, T3>(Option<T1> that1, Option<T2> that2, Option<T3> that3) where T1 : notnull where T2 : notnull where T3 : notnull =>
         (this, that1, that2, that3) switch
         {
             (Some<T> (var t0), Some<T1>(var t1), Some<T2>(var t2), Some<T3>(var t3)) => (t0, t1, t2, t3),
             _ => new None(),
         };
 
-    public Option<(T, T1, T2, T3, T4)> Zip<T1, T2, T3, T4>(
-        Option<T1> that1,
-        Option<T2> that2,
-        Option<T3> that3,
-        Option<T4> that4) where T1 : notnull where T2 : notnull where T3 : notnull where T4 : notnull =>
+    public Option<(T, T1, T2, T3, T4)> Zip<T1, T2, T3, T4>(Option<T1> that1, Option<T2> that2, Option<T3> that3, Option<T4> that4)
+        where T1 : notnull where T2 : notnull where T3 : notnull where T4 : notnull =>
         (this, that1, that2, that3, that4) switch
         {
-            (Some<T> (var t0), Some<T1>(var t1), Some<T2>(var t2), Some<T3>(var t3), Some<T4>(var t4)) => (t0, t1, t2,
-                t3, t4),
+            (Some<T> (var t0), Some<T1>(var t1), Some<T2>(var t2), Some<T3>(var t3), Some<T4>(var t4)) => (t0, t1, t2, t3, t4),
             _ => new None(),
         };
 
-    public Option<(T, T1, T2, T3, T4, T5)> Zip<T1, T2, T3, T4, T5>(
-        Option<T1> that1,
-        Option<T2> that2,
-        Option<T3> that3,
-        Option<T4> that4,
-        Option<T5> that5)
+    public Option<(T, T1, T2, T3, T4, T5)> Zip<T1, T2, T3, T4, T5>(Option<T1> that1, Option<T2> that2, Option<T3> that3, Option<T4> that4, Option<T5> that5)
         where T1 : notnull where T2 : notnull where T3 : notnull where T4 : notnull where T5 : notnull =>
         (this, that1, that2, that3, that4, that5) switch
         {
-            (Some<T> (var t0), Some<T1>(var t1), Some<T2>(var t2), Some<T3>(var t3), Some<T4>(var t4), Some<T5>(var t5))
-                => (t0, t1, t2, t3, t4, t5),
+            (Some<T> (var t0), Some<T1>(var t1), Some<T2>(var t2), Some<T3>(var t3), Some<T4>(var t4), Some<T5>(var t5)) => (t0, t1, t2, t3, t4, t5),
             _ => new None(),
         };
 
@@ -297,17 +273,10 @@ public readonly struct Option<T> : IUnion where T : notnull
         Option<T3> that3,
         Option<T4> that4,
         Option<T5> that5,
-        Option<T6> that6)
-        where T1 : notnull
-        where T2 : notnull
-        where T3 : notnull
-        where T4 : notnull
-        where T5 : notnull
-        where T6 : notnull =>
+        Option<T6> that6) where T1 : notnull where T2 : notnull where T3 : notnull where T4 : notnull where T5 : notnull where T6 : notnull =>
         (this, that1, that2, that3, that4, that5, that6) switch
         {
-            (Some<T> (var t0), Some<T1>(var t1), Some<T2>(var t2), Some<T3>(var t3), Some<T4>(var t4), Some<T5>(var t5),
-                Some<T6>(var t6)) => (t0, t1, t2, t3, t4, t5, t6),
+            (Some<T> (var t0), Some<T1>(var t1), Some<T2>(var t2), Some<T3>(var t3), Some<T4>(var t4), Some<T5>(var t5), Some<T6>(var t6)) => (t0, t1, t2, t3, t4, t5, t6),
             _ => new None(),
         };
 
@@ -318,18 +287,11 @@ public readonly struct Option<T> : IUnion where T : notnull
         Option<T4> that4,
         Option<T5> that5,
         Option<T6> that6,
-        Option<T7> that7)
-        where T1 : notnull
-        where T2 : notnull
-        where T3 : notnull
-        where T4 : notnull
-        where T5 : notnull
-        where T6 : notnull
-        where T7 : notnull =>
+        Option<T7> that7) where T1 : notnull where T2 : notnull where T3 : notnull where T4 : notnull where T5 : notnull where T6 : notnull where T7 : notnull =>
         (this, that1, that2, that3, that4, that5, that6, that7) switch
         {
-            (Some<T> (var t0), Some<T1>(var t1), Some<T2>(var t2), Some<T3>(var t3), Some<T4>(var t4), Some<T5>(var t5),
-                Some<T6>(var t6), Some<T7>(var t7)) => (t0, t1, t2, t3, t4, t5, t6, t7),
+            (Some<T> (var t0), Some<T1>(var t1), Some<T2>(var t2), Some<T3>(var t3), Some<T4>(var t4), Some<T5>(var t5), Some<T6>(var t6), Some<T7>(var t7)) => (t0, t1,
+                t2, t3, t4, t5, t6, t7),
             _ => new None(),
         };
 }

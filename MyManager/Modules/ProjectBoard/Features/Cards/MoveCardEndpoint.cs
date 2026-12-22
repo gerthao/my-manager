@@ -45,50 +45,31 @@ public static class MoveCardEndpoint
     }
 }
 
-public readonly record struct MoveCardServices(
-    IRequestHandler<MoveCardCommand, CardNotFound, Unit> CommandHandler,
-    ILogger<ProjectBoardModule> Logger);
+public readonly record struct MoveCardServices(IRequestHandler<MoveCardCommand, CardNotFound, Unit> CommandHandler, ILogger<ProjectBoardModule> Logger);
 
 public sealed record MoveCardRequest(int BoardId, int CardId, [FromBody] MoveCardRequestBody Body);
 
 public sealed record MoveCardRequestBody(int SourceColumnId, int TargetColumnId, int? BeforeCardId, int? AfterCardId);
 
-public sealed record MoveCardResponse(
-    int BoardId,
-    int ColumnId,
-    int CardId,
-    string Name,
-    string? Description,
-    int Position);
+public sealed record MoveCardResponse(int BoardId, int ColumnId, int CardId, string Name, string? Description, int Position);
 
-public sealed record MoveCardCommand(
-    int BoardId,
-    int CardId,
-    int SourceColumnId,
-    int TargetColumnId,
-    Option<int> BeforeCardId,
-    Option<int> AfterCardId);
+public sealed record MoveCardCommand(int BoardId, int CardId, int SourceColumnId, int TargetColumnId, Option<int> BeforeCardId, Option<int> AfterCardId);
 
 [RegisterScoped]
-public sealed class MoveCardToColumnCommandHandler(ProjectBoardDbContext db)
-    : IRequestHandler<MoveCardCommand, CardNotFound, Unit>
+public sealed class MoveCardToColumnCommandHandler(ProjectBoardDbContext db) : IRequestHandler<MoveCardCommand, CardNotFound, Unit>
 {
     public async Task<Either<CardNotFound, Unit>> Handle(MoveCardCommand command, CancellationToken ct = default)
     {
-        var cardToMove = await db.Cards.FindAsync([command.CardId,], ct);
+        var cardToMove = await db.Cards.FindAsync([command.CardId], ct);
 
         if (cardToMove is null)
             return new CardNotFound(command.BoardId, command.CardId);
 
         var beforePosition = await command.BeforeCardId.FlatMapAsync(id =>
-            db.Cards.Where(c => c.CardId == id && c.ColumnId == command.TargetColumnId)
-                .Select(c => (double?)c.Position)
-                .FirstOptionAsync(ct));
+            db.Cards.Where(c => c.CardId == id && c.ColumnId == command.TargetColumnId).Select(c => (double?)c.Position).FirstOptionAsync(ct));
 
         var afterPosition = await command.AfterCardId.FlatMapAsync(id =>
-            db.Cards.Where(c => c.CardId == id && c.ColumnId == command.TargetColumnId)
-                .Select(c => (double?)c.Position)
-                .FirstOptionAsync(ct));
+            db.Cards.Where(c => c.CardId == id && c.ColumnId == command.TargetColumnId).Select(c => (double?)c.Position).FirstOptionAsync(ct));
 
         cardToMove.Position = FractionalPosition.ComputePosition(beforePosition, afterPosition);
         cardToMove.ColumnId = command.TargetColumnId;

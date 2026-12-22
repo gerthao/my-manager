@@ -8,12 +8,9 @@ using MyManager.Modules.ProjectBoard.Domain.Errors;
 namespace MyManager.Modules.ProjectBoard.Features.Columns.CreateColumn;
 
 [RegisterScoped]
-public sealed class CreateColumnHandler(ProjectBoardDbContext db)
-    : IRequestHandler<CreateColumnCommand, CreateColumnError, CreateColumnResponse>
+public sealed class CreateColumnHandler(ProjectBoardDbContext db) : IRequestHandler<CreateColumnCommand, CreateColumnError, CreateColumnResponse>
 {
-    public async Task<Either<CreateColumnError, CreateColumnResponse>> Handle(
-        CreateColumnCommand command,
-        CancellationToken ct = default)
+    public async Task<Either<CreateColumnError, CreateColumnResponse>> Handle(CreateColumnCommand command, CancellationToken ct = default)
     {
         var board = await db.Boards.FirstOrDefaultAsync(b => b.BoardId == command.BoardId, ct);
 
@@ -25,7 +22,12 @@ public sealed class CreateColumnHandler(ProjectBoardDbContext db)
         if (columnExists)
             return new CreateColumnError(new ColumnAlreadyExists());
 
-        var column = new Column { BoardId = command.BoardId, Board = board, Name = command.Name, };
+        var column = new Column
+        {
+            BoardId = command.BoardId,
+            Board = board,
+            Name = command.Name,
+        };
 
         await db.Columns.AddAsync(column, ct);
         await db.SaveChangesAsync(ct);

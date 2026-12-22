@@ -1,9 +1,9 @@
-﻿import {css, html, LitElement} from "lit"
-import {customElement} from "lit/decorators.js"
+﻿import { css, html, LitElement } from "lit"
+import { customElement } from "lit/decorators.js"
 
 @customElement("gt-card")
 export class GtCard extends LitElement {
-    static styles = css`
+  static styles = css`
     :host {
       --width: initial;
     }
@@ -18,11 +18,11 @@ export class GtCard extends LitElement {
     }
   `
 
-    render() {
-        return html`
+  render() {
+    return html`
       <div class="card">
         <slot></slot>
       </div>
     `
-    }
+  }
 }

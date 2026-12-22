@@ -21,38 +21,79 @@ public sealed record NonEmptyList<T>(T Head, IReadOnlyList<T> Tail) : IReadOnlyL
 
     IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
 
-    public NonEmptyList<T> Append(T item) => [with(Head, [.. Tail, item,]),];
+    public NonEmptyList<T> Append(T item) => new(Head, [.. Tail, item]);
 
     public NonEmptyList<T> Concat(NonEmptyList<T> other)
     {
-        List<T> newTail = [.. Tail, other.Head,];
-        newTail.AddRange(other.Tail);
-        return [with(Head, newTail),];
+        List<T> newTail = [.. Tail, other.Head, .. other.Tail];
+        return new NonEmptyList<T>(Head, newTail);
     }
 
-    public static Option<NonEmptyList<T>> FromArray(T[] array) =>
-        array.Length != 0 ? new NonEmptyList<T>(array[0], [.. array.Skip(1),]) : new None();
+    public Option<NonEmptyList<T>> Filter(Func<T, bool> fn)
+    {
+        var list = new List<T>(Count);
 
-    public static Option<NonEmptyList<T>> FromList(List<T> list) =>
-        list.Count != 0 ? new NonEmptyList<T>(list[0], [.. list.Skip(1),]) : new None();
+        if (fn(Head))
+            list.Add(Head);
 
-    public static NonEmptyList<T> Of(T head, params T[] tail) => [with(head, tail),];
+        list.AddRange(Tail.Where(fn));
 
-    public static NonEmptyList<T> OfInitLast(List<T> list, T lastItem) =>
-    [
-        with(list[0], [.. list.Skip(1), lastItem,]),
-    ];
+        if (list.Count == 0)
+            return new None();
 
-    public static NonEmptyList<T> One(T item) => [with(item),];
+        return new Some<NonEmptyList<T>>(new NonEmptyList<T>(list[0], list[1..]));
+    }
 
-    public NonEmptyList<T> Prepend(T item) => [with(item, [Head, .. Tail,]),];
+    public NonEmptyList<TA> Map<TA>(Func<T, TA> fn) where TA : notnull
+    {
+        var array = new TA[Count];
+        array[0] = fn(Head);
+
+        for (var i = 1; i < Count; i++)
+            array[i] = fn(Tail[i]);
+
+        return new NonEmptyList<TA>(array[0], array[1..]);
+    }
+
+    public NonEmptyList<TA> FlatMap<TA>(Func<T, NonEmptyList<TA>> fn) where TA : notnull
+    {
+        var list = new List<TA>(Count);
+        var first = fn(Head);
+
+        list.Add(first.Head);
+        list.AddRange(first.Tail);
+
+        foreach (var element in Tail)
+        {
+            var next = fn(element);
+
+            list.Add(next.Head);
+            list.AddRange(next.Tail);
+        }
+
+        return new NonEmptyList<TA>(list[0], list[1..]);
+    }
+
+    public static Option<NonEmptyList<T>> FromArray(T[] array) => array.Length != 0 ? new NonEmptyList<T>(array[0], [.. array.Skip(1)]) : new None();
+
+
+    public static Option<NonEmptyList<T>> FromList(IList<T> list) => list.Count != 0 ? new NonEmptyList<T>(list[0], [.. list.Skip(1)]) : new None();
+
+    public static Option<NonEmptyList<T>> FromReadOnlyList(IReadOnlyList<T> list) => list.Count != 0 ? new NonEmptyList<T>(list[0], [.. list.Skip(1)]) : new None();
+
+    public static NonEmptyList<T> Of(T head, params T[] tail) => new(head, tail);
+
+    public static NonEmptyList<T> OfInitLast(List<T> list, T lastItem) => new(list[0], [.. list.Skip(1), lastItem]);
+
+    public static NonEmptyList<T> One(T item) => new(item);
+
+    public NonEmptyList<T> Prepend(T item) => new(item, [Head, .. Tail]);
 
     public T[] ToArray() => ToList().ToArray();
 
     public List<T> ToList()
     {
-        List<T> list = new(Count) { Head, };
-        list.AddRange(Tail);
+        List<T> list = [with(Count), Head, .. Tail];
         return list;
     }
 }

@@ -8,8 +8,7 @@ namespace MyManager.Modules.ProjectBoard.Features.Boards.CreateBoard;
 public sealed class CreateBoardValidator : IValidator<CreateBoardRequest, CreateBoardCommand>
 {
     public Validated<ValidationError, CreateBoardCommand> Validate(CreateBoardRequest request) =>
-        (ValidateName(request.Body.Name), ValidateDescription(request.Body.Description.ToOption())).MapN(
-            CreateBoardCommand.Apply);
+        (ValidateName(request.Body.Name), ValidateDescription(request.Body.Description.ToOption())).MapN(CreateBoardCommand.Apply);
 
     private static Validated<ValidationError, Option<string>> ValidateDescription(Option<string> description)
     {
@@ -17,9 +16,7 @@ public sealed class CreateBoardValidator : IValidator<CreateBoardRequest, Create
 
         return d switch
         {
-            Some<string>({ Length: > 255, }) => new ValidationError(
-                "description",
-                "Board description cannot exceed 255 characters."),
+            Some<string>({ Length: > 255 }) => new ValidationError("description", "Board description cannot exceed 255 characters."),
             _ => d,
         };
     }

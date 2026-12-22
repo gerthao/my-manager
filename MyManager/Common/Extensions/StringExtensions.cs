@@ -20,14 +20,12 @@ public static class StringExtensions
         public Option<decimal> ToDecimalOption(NumberStyles style, IFormatProvider? provider = null) =>
             decimal.TryParse(str, style, provider, out var result) ? new Some<decimal>(result) : new None();
 
-        public Option<double> ToDoubleOption(IFormatProvider? provider = null) =>
-            double.TryParse(str, provider, out var result) ? new Some<double>(result) : new None();
+        public Option<double> ToDoubleOption(IFormatProvider? provider = null) => double.TryParse(str, provider, out var result) ? new Some<double>(result) : new None();
 
         public Option<double> ToDoubleOption(NumberStyles style, IFormatProvider? provider = null) =>
             double.TryParse(str, style, provider, out var result) ? new Some<double>(result) : new None();
 
-        public Option<float> ToFloatOption(IFormatProvider? provider = null) =>
-            float.TryParse(str, provider, out var result) ? new Some<float>(result) : new None();
+        public Option<float> ToFloatOption(IFormatProvider? provider = null) => float.TryParse(str, provider, out var result) ? new Some<float>(result) : new None();
 
         public Option<float> ToFloatOption(NumberStyles style, IFormatProvider? provider = null) =>
             float.TryParse(str, style, provider, out var result) ? new Some<float>(result) : new None();
@@ -55,10 +53,8 @@ public static class StringExtensions
         public Option<TimeSpan> ToTimeSpanOption(IFormatProvider? provider = null) =>
             TimeSpan.TryParse(str, provider, out var result) ? new Some<TimeSpan>(result) : new None();
 
-        public Option<Uri> ToUriOption() =>
-            Uri.TryCreate(str, UriKind.Absolute, out var result) ? new Some<Uri>(result) : new None();
+        public Option<Uri> ToUriOption() => Uri.TryCreate(str, UriKind.Absolute, out var result) ? new Some<Uri>(result) : new None();
 
-        public Option<Version> ToVersionOption() =>
-            Version.TryParse(str, out var result) ? new Some<Version>(result) : new None();
+        public Option<Version> ToVersionOption() => Version.TryParse(str, out var result) ? new Some<Version>(result) : new None();
     }
 }

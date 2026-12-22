@@ -27,7 +27,10 @@ public static class GetBoardByIdEndpoint
                 Title = "Board not found",
                 Detail = $"Could not find board with id {getBoardByIdRequest.BoardId}",
                 Instance = httpContext.Request.Path.Value,
-                Extensions = { ["traceId"] = Activity.Current?.Id, },
+                Extensions =
+                {
+                    ["traceId"] = Activity.Current?.Id,
+                },
             }.Pipe(TypedResults.NotFound),
             Some<GetBoardByIdResponse>(var response) => response.Pipe(TypedResults.Ok),
         };

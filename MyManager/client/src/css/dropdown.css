@@ -1,95 +1,97 @@
 .dropdown {
-    position: relative;
-    display: inline-block;
-    margin-bottom: 1rem;
+  position: relative;
+  display: inline-block;
+  margin-bottom: 1rem;
 
-    &:has(.dropdown-trigger[aria-expanded="true"]) {
-        & .dropdown-trigger {
-            background-color: var(--color-neutral-30);
-            box-shadow: 0 0 0 2px var(--color-neutral-100);
-            outline: 2px solid var(--color-neutral-100);
-            outline-offset: 4px;
-
-            & .dropdown-trigger-icon {
-                transform: rotate(-180deg);
-            }
-        }
-    }
-
+  &:has(.dropdown-trigger[aria-expanded="true"]) {
     & .dropdown-trigger {
-        border: none;
-        box-shadow: 0 0 0 2px var(--color-neutral-100),
-        4px 4px 0 0 var(--color-neutral-100);
-        background-color: var(--color-neutral-10);
-        cursor: pointer;
-        padding: 0.5rem;
-        font: inherit;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        gap: 8px;
-        border-radius: 0px;
-        transition: all 0.2s ease;
-        outline: 2px solid transparent;
+      background-color: var(--color-neutral-30);
+      box-shadow: 0 0 0 2px var(--color-neutral-100);
+      outline: 2px solid var(--color-neutral-100);
+      outline-offset: 4px;
 
-        &:hover {
-            background-color: var(--color-neutral-20);
-        }
+      & .dropdown-trigger-icon {
+        transform: rotate(-180deg);
+      }
+    }
+  }
 
-        &:focus-visible {
-            box-shadow: 0 0 0 2px var(--color-neutral-100);
-            outline: 2px solid var(--color-neutral-100);
-            outline-offset: 4px;
-        }
+  & .dropdown-trigger {
+    border: none;
+    box-shadow:
+      0 0 0 2px var(--color-neutral-100),
+      4px 4px 0 0 var(--color-neutral-100);
+    background-color: var(--color-neutral-10);
+    cursor: pointer;
+    padding: 0.5rem;
+    font: inherit;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    border-radius: 0px;
+    transition: all 0.2s ease;
+    outline: 2px solid transparent;
 
-        & .dropdown-trigger-icon {
-            transition: all 0.3s ease;
-            width: 1em;
-            height: 1em;
-        }
+    &:hover {
+      background-color: var(--color-neutral-20);
     }
 
-    & .dropdown-menu {
-        display: none;
-        position: absolute;
-        min-width: 160px;
-        box-shadow: 6px 8px 0 0 var(--color-neutral-100),
-        0 0 0 2px var(--color-neutral-100);
-        padding: 0.5rem;
-        z-index: 1;
-        background-color: white;
-        top: 100%;
-        left: 0;
-        border-radius: 2px;
-        list-style: none;
-
-        &[aria-hidden="true"] {
-            display: block;
-        }
-
-        & .dropdown-menu-item .dropdown-menu-item-action {
-            display: block;
-            padding: 0.5rem 1rem;
-            text-decoration: none;
-            color: var(--color-neutral-100);
-            white-space: nowrap;
-            border-radius: 2px;
-            cursor: pointer;
-            transition: all 0.15s ease;
-            outline: 2px solid transparent;
-
-            &:hover {
-                background-color: var(--color-neutral-20);
-            }
-
-            &:focus-within {
-                outline: 2px solid black;
-            }
-
-            &:active {
-                background-color: var(--color-neutral-30);
-                transform: translateY(2px);
-            }
-        }
+    &:focus-visible {
+      box-shadow: 0 0 0 2px var(--color-neutral-100);
+      outline: 2px solid var(--color-neutral-100);
+      outline-offset: 4px;
     }
+
+    & .dropdown-trigger-icon {
+      transition: all 0.3s ease;
+      width: 1em;
+      height: 1em;
+    }
+  }
+
+  & .dropdown-menu {
+    display: none;
+    position: absolute;
+    min-width: 160px;
+    box-shadow:
+      6px 8px 0 0 var(--color-neutral-100),
+      0 0 0 2px var(--color-neutral-100);
+    padding: 0.5rem;
+    z-index: 1;
+    background-color: white;
+    top: 100%;
+    left: 0;
+    border-radius: 2px;
+    list-style: none;
+
+    &[aria-hidden="true"] {
+      display: block;
+    }
+
+    & .dropdown-menu-item .dropdown-menu-item-action {
+      display: block;
+      padding: 0.5rem 1rem;
+      text-decoration: none;
+      color: var(--color-neutral-100);
+      white-space: nowrap;
+      border-radius: 2px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      outline: 2px solid transparent;
+
+      &:hover {
+        background-color: var(--color-neutral-20);
+      }
+
+      &:focus-within {
+        outline: 2px solid black;
+      }
+
+      &:active {
+        background-color: var(--color-neutral-30);
+        transform: translateY(2px);
+      }
+    }
+  }
 }

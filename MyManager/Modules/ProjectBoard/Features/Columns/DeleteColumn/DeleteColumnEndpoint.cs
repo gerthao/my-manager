@@ -58,28 +58,19 @@ public readonly record struct DeleteColumnError : IUnion
     public object Value { get; }
 }
 
-public readonly record struct DeleteColumnServices(
-    IRequestHandler<DeleteColumnRequest, DeleteColumnError, Unit> Handler,
-    ILogger<ProjectBoardModule> Logger);
+public readonly record struct DeleteColumnServices(IRequestHandler<DeleteColumnRequest, DeleteColumnError, Unit> Handler, ILogger<ProjectBoardModule> Logger);
 
 [RegisterScoped]
-public sealed class DeleteColumnHandler(ProjectBoardDbContext db)
-    : IRequestHandler<DeleteColumnRequest, DeleteColumnError, Unit>
+public sealed class DeleteColumnHandler(ProjectBoardDbContext db) : IRequestHandler<DeleteColumnRequest, DeleteColumnError, Unit>
 {
-    public async Task<Either<DeleteColumnError, Unit>> Handle(
-        DeleteColumnRequest request,
-        CancellationToken ct = default)
+    public async Task<Either<DeleteColumnError, Unit>> Handle(DeleteColumnRequest request, CancellationToken ct = default)
     {
-        var column = await db.Columns.FirstOrDefaultAsync(
-            c => c.BoardId == request.BoardId && c.ColumnId == request.ColumnId,
-            ct);
+        var column = await db.Columns.FirstOrDefaultAsync(c => c.BoardId == request.BoardId && c.ColumnId == request.ColumnId, ct);
 
         if (column is null)
             return new DeleteColumnError(new ColumnNotFound());
 
-        var cardsExist = await db.Cards.AnyAsync(
-            c => c.ColumnId == request.ColumnId && c.BoardId == request.BoardId,
-            ct);
+        var cardsExist = await db.Cards.AnyAsync(c => c.ColumnId == request.ColumnId && c.BoardId == request.BoardId, ct);
 
         if (cardsExist)
             return new DeleteColumnError(new ColumnToDeleteHasCards());

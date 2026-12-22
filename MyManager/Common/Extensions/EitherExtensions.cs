@@ -18,8 +18,7 @@ public static class EitherExtensions
 
         public Task<Either<TL, TR>> ToTask() => Task.FromResult(either);
 
-        public Validated<TL, TR> ToValidated() =>
-            either.Fold<Validated<TL, TR>>(left => NonEmptyList<TL>.One(left), right => right);
+        public Validated<TL, TR> ToValidated() => either.Fold<Validated<TL, TR>>(left => NonEmptyList<TL>.One(left), right => right);
 
         public Validated<TE, TR> ToValidated<TE>(Func<TL, TE> mapLeft) where TE : notnull =>
             either.Fold<Validated<TE, TR>>(left => NonEmptyList<TE>.One(mapLeft(left)), right => right);
