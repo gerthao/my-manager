@@ -27,11 +27,13 @@ export const CardLink = ({ href, children }: { href: string; children?: ReactNod
 )
 
 export const Card = ({
+  id,
   children,
   size,
   style,
   ref,
 }: {
+  id?: string
   children?: ReactNode
   size?: string
   style?: React.CSSProperties
@@ -44,7 +46,7 @@ export const Card = ({
   }
 
   return (
-    <div className={"card"} style={{ ...styles, ...style }} ref={ref}>
+    <div id={id} className={"card"} style={{ ...styles, ...style }} ref={ref}>
       {children}
     </div>
   )

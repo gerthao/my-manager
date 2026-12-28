@@ -52,4 +52,5 @@ export const useListColumnsByBoardIdQuery = (
 
       return data
     },
+    staleTime: 30_000,
   })

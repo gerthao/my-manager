@@ -19,6 +19,7 @@ import {
   useListColumnsByBoardIdQuery,
 } from "../../queries/project-board/queries.ts"
 import { useCreateColumnMutation } from "../../mutations/project-board/mutations.ts"
+import { ColumnCard } from "../../modules/project_board/components/BoardCard.tsx"
 
 export const Route = createFileRoute("/project-board/boards/$boardId/$slug")({
   component: ViewBoardBySlugComponent,
@@ -236,7 +237,8 @@ function ViewColumnsByBoardIdComponent() {
       >
         {data &&
           data.map((boardColumn) => (
-            <Card
+            <ColumnCard
+              column={boardColumn}
               key={boardColumn.columnId}
               size="300px"
               style={{ width: "300px", backgroundColor: "var(--color-neutral-10)" }}
@@ -266,7 +268,7 @@ function ViewColumnsByBoardIdComponent() {
                   </button>
                 </div>
               </CardBody>
-            </Card>
+            </ColumnCard>
           ))}
       </div>
     </div>
