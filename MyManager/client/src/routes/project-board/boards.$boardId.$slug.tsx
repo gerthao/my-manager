@@ -19,7 +19,7 @@ import {
   useListColumnsByBoardIdQuery,
 } from "../../queries/project-board/queries.ts"
 import { useCreateColumnMutation } from "../../mutations/project-board/mutations.ts"
-import { ColumnCard } from "../../modules/project_board/components/BoardCard.tsx"
+import { ColumnCard } from "../../modules/project_board/components/ColumnCard.tsx"
 
 export const Route = createFileRoute("/project-board/boards/$boardId/$slug")({
   component: ViewBoardBySlugComponent,
@@ -38,7 +38,7 @@ type AddCardForm = {
   name: string
 }
 
-function ViewBoardBySlugComponent() {
+function ViewBoardBySlugComponent(): React.JSX.Element {
   const { boardId } = Route.useParams()
   const { projectBoardApi } = Route.useRouteContext()
   const { isPending, isError, data, error } = useGetBoardByIdQuery(projectBoardApi, boardId)
@@ -57,12 +57,12 @@ function ViewBoardBySlugComponent() {
   )
 }
 
-function ViewColumnsByBoardIdComponent() {
+function ViewColumnsByBoardIdComponent(): React.JSX.Element {
   const router = useRouter()
   const [isVisible, setIsVisible] = React.useState(false)
   const { boardId } = Route.useParams()
   const { projectBoardApi } = Route.useRouteContext()
-  const { isPending, isError, data, error } = useListColumnsByBoardIdQuery(projectBoardApi, boardId)
+  // const { isPending, isError, data, error } = useListColumnsByBoardIdQuery(projectBoardApi, boardId)
   const queryClient = useQueryClient()
   const createColumn = useCreateColumnMutation(projectBoardApi)
 
@@ -102,21 +102,6 @@ function ViewColumnsByBoardIdComponent() {
           },
         },
       )
-    },
-  })
-
-  const defaultAddCardForm: AddCardForm = {
-    name: "",
-  }
-
-  const addCardFormOpts = formOptions({
-    defaultValues: defaultAddCardForm,
-  })
-
-  const addCardForm = useForm({
-    ...addCardFormOpts,
-    onSubmit: async (data) => {
-      console.log(data)
     },
   })
 
@@ -227,50 +212,71 @@ function ViewColumnsByBoardIdComponent() {
           </div>
         )}
       </div>
+      <ColumnCardsComponent />
+    </div>
+  )
+}
 
-      <div
-        style={{
-          display: "flex",
-          gap: "1rem",
-          marginBottom: "1rem",
-        }}
-      >
-        {data &&
-          data.map((boardColumn) => (
-            <ColumnCard
-              column={boardColumn}
-              key={boardColumn.columnId}
-              size="300px"
-              style={{ width: "300px", backgroundColor: "var(--color-neutral-10)" }}
-            >
-              <CardBody>
-                <CardTitle>{boardColumn.name}</CardTitle>
-                <div style={{ display: "grid", gap: "0.75rem" }}>
-                  <a className="task-card" href="#">
-                    <p className="task-card-text">Do this task right now.</p>
-                  </a>
-                  <a className="task-card" href="#">
-                    <p className="task-card-text">Do this task right now or else.</p>
-                  </a>
-                  <a className="task-card" href="#">
-                    <p className="task-card-text">Do this task right now or go die in shit.</p>
-                  </a>
-                  <button
-                    type="button"
-                    style={{
-                      border: "none",
-                      padding: "0.5em 1em",
-                      backgroundColor: "var(--color-neutral-20)",
-                      borderRadius: "2px",
-                    }}
-                  >
-                    Add a task
-                  </button>
-                </div>
-              </CardBody>
-            </ColumnCard>
-          ))}
-      </div>
+function ColumnCardsComponent(): React.JSX.Element {
+  const { boardId } = Route.useParams()
+  const { projectBoardApi } = Route.useRouteContext()
+  const { isPending, isError, data, error } = useListColumnsByBoardIdQuery(projectBoardApi, boardId)
+
+  const defaultAddCardForm: AddCardForm = {
+    name: "",
+  }
+
+  const addCardFormOpts = formOptions({
+    defaultValues: defaultAddCardForm,
+  })
+
+  const addCardForm = useForm({
+    ...addCardFormOpts,
+    onSubmit: async (data) => {
+      console.log(data)
+    },
+  })
+
+  return (
+    <div
+      style={{
+        display: "flex",
+        gap: "1rem",
+        marginBottom: "1rem",
+      }}
+    >
+      {data &&
+        data.map((boardColumn) => (
+          <ColumnCard
+            column={boardColumn}
+            key={boardColumn.columnId}
+            size="300px"
+            style={{ width: "300px", backgroundColor: "var(--color-neutral-10)" }}
+          >
+            <div style={{ display: "grid", gap: "0.75rem" }}>
+              <a className="task-card" href="#">
+                <p className="task-card-text">Do this task right now.</p>
+              </a>
+              <a className="task-card" href="#">
+                <p className="task-card-text">Do this task right now or else.</p>
+              </a>
+              <a className="task-card" href="#">
+                <p className="task-card-text">Do this task right now or go die in shit.</p>
+              </a>
+              <button
+                type="button"
+                style={{
+                  border: "none",
+                  padding: "0.5em 1em",
+                  backgroundColor: "var(--color-neutral-20)",
+                  borderRadius: "2px",
+                }}
+              >
+                Add a task
+              </button>
+            </div>
+          </ColumnCard>
+        ))}
     </div>
   )
 }

@@ -2,6 +2,7 @@ import { useDroppable } from "@dnd-kit/react"
 import type { ListBoardsResponse, ListColumnsResponse } from "../../../api/gen/Api"
 import { CollisionPriority } from "@dnd-kit/abstract"
 import { useSortable } from "@dnd-kit/react/sortable"
+import { Card, CardBody, CardTitle } from "../../../components/card.tsx"
 
 export function ColumnCard({ column, children }: { column: ListColumnsResponse; children: any }) {
   //   const { isDropTarget, ref } = useDroppable({
@@ -22,17 +23,19 @@ export function ColumnCard({ column, children }: { column: ListColumnsResponse; 
   })
 
   return (
-    <div
+    <Card
       ref={ref}
       data-dragging={isDragging}
       data-dropping={isDropTarget}
       id={column.columnId.toLocaleString()}
       className="board-card"
-      style={{ padding: "1rem;", backgroundColor: "red", color: "white" }}
+      style={{ backgroundColor: "var(--color-neutral-0)" }}
+      size={"300px"}
     >
-      <h3>{column.name}</h3>
-      <div>hello world</div>
-      <div>{children}</div>
-    </div>
+      <CardBody>
+        <CardTitle>{column.name}</CardTitle>
+        <div>{children}</div>
+      </CardBody>
+    </Card>
   )
 }

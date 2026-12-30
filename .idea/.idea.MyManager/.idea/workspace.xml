@@ -17,200 +17,19 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="71d41a01-1966-40b0-a4b2-dc27c40faae0" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/MyManager/client/src/modules/project_board/components/Column.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/MyManager/client/src/modules/project_board/components/Item.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/MyManager/client/src/mutations/project-board/mutations.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/MyManager/client/src/queries/project-board/queries.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/MyManager/client/src/routes/test/index.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/.idea.MyManager/.idea/codeStyles/codeStyleConfig.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.MyManager/.idea/codeStyles/codeStyleConfig.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/MyManager/client/src/modules/project_board/components/CreateBoardForm.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/MyManager/client/src/routes/project-board/-createBoardForm.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/MyManager/client/src/routes/project-board/-createCardForm.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/MyManager/client/src/routes/project-board/-createColumnForm.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/MyManager/client/src/routes/project-board/-updateBoardForm.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/MyManager/client/src/routes/project-board/-updateCardForm.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/MyManager/client/src/routes/project-board/-updateColumnForm.tsx" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/.idea.MyManager/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.MyManager/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager.sln.DotSettings.user" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager.sln.DotSettings.user" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/Attributes/GenerateApplyAttribute.cs" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/Attributes/GenerateApplyAttribute.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/Attributes/GenerateBuilderAttribute.cs" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/Attributes/GenerateBuilderAttribute.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/Attributes/GenerateChangedFieldsAttribute.cs" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/Attributes/GenerateChangedFieldsAttribute.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/Attributes/GenerateCopyAttribute.cs" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/Attributes/GenerateCopyAttribute.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/Attributes/GenerateMapperAttribute.cs" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/Attributes/GenerateMapperAttribute.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/Attributes/RegisterDbContextAttribute.cs" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/Attributes/RegisterDbContextAttribute.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/Attributes/RegisterServicesAttributes.cs" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/Attributes/RegisterServicesAttributes.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/Common/Domain/Entities/ICreateTimestampedEntity.cs" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/Common/Domain/Entities/ICreateTimestampedEntity.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/Common/Domain/Entities/IModifyTimestampedEntity.cs" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/Common/Domain/Entities/IModifyTimestampedEntity.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/Common/Either.cs" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/Common/Either.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/Common/Error.cs" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/Common/Error.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/Common/ErrorDetails.cs" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/Common/ErrorDetails.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/Common/Extensions/DbSetExtensions.cs" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/Common/Extensions/DbSetExtensions.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/Common/Extensions/EitherExtensions.cs" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/Common/Extensions/EitherExtensions.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/Common/Extensions/EitherLinqExtensions.cs" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/Common/Extensions/EitherLinqExtensions.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/Common/Extensions/ExceptionExtensions.cs" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/Common/Extensions/ExceptionExtensions.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/Common/Extensions/FunctionExtensions.cs" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/Common/Extensions/FunctionExtensions.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/Common/Extensions/NonEmptyListExtensions.cs" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/Common/Extensions/NonEmptyListExtensions.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/Common/Extensions/OptionExtensions.cs" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/Common/Extensions/OptionExtensions.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/Common/Extensions/OptionLinqExtensions.cs" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/Common/Extensions/OptionLinqExtensions.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/Common/Extensions/QueryableExtensions.cs" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/Common/Extensions/QueryableExtensions.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/Common/Extensions/ResultExtensions.cs" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/Common/Extensions/ResultExtensions.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/Common/Extensions/ResultLinqExtensions.cs" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/Common/Extensions/ResultLinqExtensions.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/Common/Extensions/StringExtensions.cs" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/Common/Extensions/StringExtensions.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/Common/Extensions/TaskExtensions.cs" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/Common/Extensions/TaskExtensions.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/Common/Extensions/ValidatedExtensions.cs" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/Common/Extensions/ValidatedExtensions.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/Common/IValidator.cs" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/Common/IValidator.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/Common/NonEmptyList.cs" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/Common/NonEmptyList.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/Common/Option.cs" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/Common/Option.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/Common/Result.cs" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/Common/Result.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/Common/Slug.cs" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/Common/Slug.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/Common/Unit.cs" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/Common/Unit.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/Common/Validated.cs" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/Common/Validated.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/Common/ValidationError.cs" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/Common/ValidationError.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/Http/IEndpoint.cs" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/Http/IEndpoint.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/Http/IEndpointHandler.cs" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/Http/IEndpointHandler.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/Http/IModule.cs" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/Http/IModule.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/Http/IRequestBinder.cs" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/Http/IRequestBinder.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/Http/IRequestHandler.cs" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/Http/IRequestHandler.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/Http/IRequestValidator.cs" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/Http/IRequestValidator.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/Http/ModuleExtensions.cs" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/Http/ModuleExtensions.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/Modules/Home/HomeEndpoint.cs" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/Modules/Home/HomeEndpoint.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/Modules/ProjectBoard/Domain/Entities/Board.cs" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/Modules/ProjectBoard/Domain/Entities/Board.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/Modules/ProjectBoard/Domain/Entities/Card.cs" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/Modules/ProjectBoard/Domain/Entities/Card.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/Modules/ProjectBoard/Domain/Entities/Column.cs" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/Modules/ProjectBoard/Domain/Entities/Column.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/Modules/ProjectBoard/Domain/Errors/BoardErrors.cs" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/Modules/ProjectBoard/Domain/Errors/BoardErrors.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/Modules/ProjectBoard/Domain/Errors/CardErrors.cs" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/Modules/ProjectBoard/Domain/Errors/CardErrors.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/Modules/ProjectBoard/Domain/Errors/ColumnErrors.cs" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/Modules/ProjectBoard/Domain/Errors/ColumnErrors.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/Modules/ProjectBoard/Features/Boards/BoardLogs.cs" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/Modules/ProjectBoard/Features/Boards/BoardLogs.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/Modules/ProjectBoard/Features/Boards/CreateBoard/CreateBoardCommand.cs" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/Modules/ProjectBoard/Features/Boards/CreateBoard/CreateBoardCommand.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/Modules/ProjectBoard/Features/Boards/CreateBoard/CreateBoardEndpoint.cs" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/Modules/ProjectBoard/Features/Boards/CreateBoard/CreateBoardEndpoint.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/Modules/ProjectBoard/Features/Boards/CreateBoard/CreateBoardHandler.cs" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/Modules/ProjectBoard/Features/Boards/CreateBoard/CreateBoardHandler.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/Modules/ProjectBoard/Features/Boards/CreateBoard/CreateBoardRequest.cs" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/Modules/ProjectBoard/Features/Boards/CreateBoard/CreateBoardRequest.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/Modules/ProjectBoard/Features/Boards/CreateBoard/CreateBoardResponse.cs" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/Modules/ProjectBoard/Features/Boards/CreateBoard/CreateBoardResponse.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/Modules/ProjectBoard/Features/Boards/CreateBoard/CreateBoardServices.cs" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/Modules/ProjectBoard/Features/Boards/CreateBoard/CreateBoardServices.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/Modules/ProjectBoard/Features/Boards/CreateBoard/CreateBoardValidator.cs" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/Modules/ProjectBoard/Features/Boards/CreateBoard/CreateBoardValidator.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/Modules/ProjectBoard/Features/Boards/DeleteBoard/DeleteBoardCommand.cs" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/Modules/ProjectBoard/Features/Boards/DeleteBoard/DeleteBoardCommand.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/Modules/ProjectBoard/Features/Boards/DeleteBoard/DeleteBoardEndpoint.cs" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/Modules/ProjectBoard/Features/Boards/DeleteBoard/DeleteBoardEndpoint.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/Modules/ProjectBoard/Features/Boards/DeleteBoard/DeleteBoardHandler.cs" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/Modules/ProjectBoard/Features/Boards/DeleteBoard/DeleteBoardHandler.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/Modules/ProjectBoard/Features/Boards/DeleteBoard/DeleteBoardLogs.cs" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/Modules/ProjectBoard/Features/Boards/DeleteBoard/DeleteBoardLogs.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/Modules/ProjectBoard/Features/Boards/DeleteBoard/DeleteBoardRequest.cs" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/Modules/ProjectBoard/Features/Boards/DeleteBoard/DeleteBoardRequest.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/Modules/ProjectBoard/Features/Boards/DeleteBoard/DeleteBoardResponse.cs" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/Modules/ProjectBoard/Features/Boards/DeleteBoard/DeleteBoardResponse.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/Modules/ProjectBoard/Features/Boards/DeleteBoard/DeleteBoardServices.cs" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/Modules/ProjectBoard/Features/Boards/DeleteBoard/DeleteBoardServices.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/Modules/ProjectBoard/Features/Boards/GetBoardById/GetBoardByIdEndpoint.cs" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/Modules/ProjectBoard/Features/Boards/GetBoardById/GetBoardByIdEndpoint.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/Modules/ProjectBoard/Features/Boards/GetBoardById/GetBoardByIdHandler.cs" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/Modules/ProjectBoard/Features/Boards/GetBoardById/GetBoardByIdHandler.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/Modules/ProjectBoard/Features/Boards/GetBoardById/GetBoardByIdQuery.cs" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/Modules/ProjectBoard/Features/Boards/GetBoardById/GetBoardByIdQuery.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/Modules/ProjectBoard/Features/Boards/GetBoardById/GetBoardByIdRequest.cs" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/Modules/ProjectBoard/Features/Boards/GetBoardById/GetBoardByIdRequest.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/Modules/ProjectBoard/Features/Boards/GetBoardById/GetBoardByIdResponse.cs" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/Modules/ProjectBoard/Features/Boards/GetBoardById/GetBoardByIdResponse.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/Modules/ProjectBoard/Features/Boards/GetBoardById/GetBoardByIdServices.cs" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/Modules/ProjectBoard/Features/Boards/GetBoardById/GetBoardByIdServices.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/Modules/ProjectBoard/Features/Boards/GetBoardBySlug/GetBoardBySlugEndpoint.cs" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/Modules/ProjectBoard/Features/Boards/GetBoardBySlug/GetBoardBySlugEndpoint.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/Modules/ProjectBoard/Features/Boards/GetBoardBySlug/GetBoardBySlugHandler.cs" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/Modules/ProjectBoard/Features/Boards/GetBoardBySlug/GetBoardBySlugHandler.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/Modules/ProjectBoard/Features/Boards/GetBoardBySlug/GetBoardBySlugQuery.cs" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/Modules/ProjectBoard/Features/Boards/GetBoardBySlug/GetBoardBySlugQuery.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/Modules/ProjectBoard/Features/Boards/GetBoardBySlug/GetBoardBySlugRequest.cs" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/Modules/ProjectBoard/Features/Boards/GetBoardBySlug/GetBoardBySlugRequest.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/Modules/ProjectBoard/Features/Boards/GetBoardBySlug/GetBoardBySlugResponse.cs" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/Modules/ProjectBoard/Features/Boards/GetBoardBySlug/GetBoardBySlugResponse.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/Modules/ProjectBoard/Features/Boards/GetBoardBySlug/GetBoardBySlugServices.cs" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/Modules/ProjectBoard/Features/Boards/GetBoardBySlug/GetBoardBySlugServices.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/Modules/ProjectBoard/Features/Boards/ListBoards/ListBoardsEndpoint.cs" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/Modules/ProjectBoard/Features/Boards/ListBoards/ListBoardsEndpoint.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/Modules/ProjectBoard/Features/Boards/ListBoards/ListBoardsHandler.cs" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/Modules/ProjectBoard/Features/Boards/ListBoards/ListBoardsHandler.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/Modules/ProjectBoard/Features/Boards/ListBoards/ListBoardsQuery.cs" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/Modules/ProjectBoard/Features/Boards/ListBoards/ListBoardsQuery.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/Modules/ProjectBoard/Features/Boards/ListBoards/ListBoardsRequest.cs" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/Modules/ProjectBoard/Features/Boards/ListBoards/ListBoardsRequest.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/Modules/ProjectBoard/Features/Boards/ListBoards/ListBoardsResponse.cs" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/Modules/ProjectBoard/Features/Boards/ListBoards/ListBoardsResponse.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/Modules/ProjectBoard/Features/Boards/ListBoards/ListBoardsServices.cs" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/Modules/ProjectBoard/Features/Boards/ListBoards/ListBoardsServices.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/Modules/ProjectBoard/Features/Boards/UpdateBoard/UpdateBoardCommand.cs" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/Modules/ProjectBoard/Features/Boards/UpdateBoard/UpdateBoardCommand.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/Modules/ProjectBoard/Features/Boards/UpdateBoard/UpdateBoardEndpoint.cs" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/Modules/ProjectBoard/Features/Boards/UpdateBoard/UpdateBoardEndpoint.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/Modules/ProjectBoard/Features/Boards/UpdateBoard/UpdateBoardError.cs" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/Modules/ProjectBoard/Features/Boards/UpdateBoard/UpdateBoardError.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/Modules/ProjectBoard/Features/Boards/UpdateBoard/UpdateBoardHandler.cs" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/Modules/ProjectBoard/Features/Boards/UpdateBoard/UpdateBoardHandler.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/Modules/ProjectBoard/Features/Boards/UpdateBoard/UpdateBoardLogs.cs" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/Modules/ProjectBoard/Features/Boards/UpdateBoard/UpdateBoardLogs.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/Modules/ProjectBoard/Features/Boards/UpdateBoard/UpdateBoardRequest.cs" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/Modules/ProjectBoard/Features/Boards/UpdateBoard/UpdateBoardRequest.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/Modules/ProjectBoard/Features/Boards/UpdateBoard/UpdateBoardResponse.cs" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/Modules/ProjectBoard/Features/Boards/UpdateBoard/UpdateBoardResponse.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/Modules/ProjectBoard/Features/Boards/UpdateBoard/UpdateBoardServices.cs" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/Modules/ProjectBoard/Features/Boards/UpdateBoard/UpdateBoardServices.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/Modules/ProjectBoard/Features/Boards/UpdateBoard/UpdateBoardValidator.cs" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/Modules/ProjectBoard/Features/Boards/UpdateBoard/UpdateBoardValidator.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/Modules/ProjectBoard/Features/Cards/CardLogs.cs" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/Modules/ProjectBoard/Features/Cards/CardLogs.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/Modules/ProjectBoard/Features/Cards/CreateCardEndpoint.cs" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/Modules/ProjectBoard/Features/Cards/CreateCardEndpoint.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/Modules/ProjectBoard/Features/Cards/DeleteCardEndpoint.cs" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/Modules/ProjectBoard/Features/Cards/DeleteCardEndpoint.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/Modules/ProjectBoard/Features/Cards/GetCardByIdEndpoint.cs" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/Modules/ProjectBoard/Features/Cards/GetCardByIdEndpoint.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/Modules/ProjectBoard/Features/Cards/ListCardsEndpoint.cs" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/Modules/ProjectBoard/Features/Cards/ListCardsEndpoint.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/Modules/ProjectBoard/Features/Cards/MoveCardEndpoint.cs" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/Modules/ProjectBoard/Features/Cards/MoveCardEndpoint.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/Modules/ProjectBoard/Features/Cards/UpdateCardEndpoint.cs" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/Modules/ProjectBoard/Features/Cards/UpdateCardEndpoint.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/Modules/ProjectBoard/Features/Columns/ColumnLogs.cs" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/Modules/ProjectBoard/Features/Columns/ColumnLogs.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/Modules/ProjectBoard/Features/Columns/CreateColumn/CreateColumnCommand.cs" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/Modules/ProjectBoard/Features/Columns/CreateColumn/CreateColumnCommand.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/Modules/ProjectBoard/Features/Columns/CreateColumn/CreateColumnEndpoint.cs" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/Modules/ProjectBoard/Features/Columns/CreateColumn/CreateColumnEndpoint.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/Modules/ProjectBoard/Features/Columns/CreateColumn/CreateColumnError.cs" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/Modules/ProjectBoard/Features/Columns/CreateColumn/CreateColumnError.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/Modules/ProjectBoard/Features/Columns/CreateColumn/CreateColumnHandler.cs" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/Modules/ProjectBoard/Features/Columns/CreateColumn/CreateColumnHandler.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/Modules/ProjectBoard/Features/Columns/CreateColumn/CreateColumnRequest.cs" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/Modules/ProjectBoard/Features/Columns/CreateColumn/CreateColumnRequest.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/Modules/ProjectBoard/Features/Columns/CreateColumn/CreateColumnResponse.cs" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/Modules/ProjectBoard/Features/Columns/CreateColumn/CreateColumnResponse.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/Modules/ProjectBoard/Features/Columns/CreateColumn/CreateColumnServices.cs" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/Modules/ProjectBoard/Features/Columns/CreateColumn/CreateColumnServices.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/Modules/ProjectBoard/Features/Columns/CreateColumn/CreateColumnValidator.cs" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/Modules/ProjectBoard/Features/Columns/CreateColumn/CreateColumnValidator.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/Modules/ProjectBoard/Features/Columns/DeleteColumn/DeleteColumnEndpoint.cs" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/Modules/ProjectBoard/Features/Columns/DeleteColumn/DeleteColumnEndpoint.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/Modules/ProjectBoard/Features/Columns/GetColumnById/GetColumnByIdEndpoint.cs" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/Modules/ProjectBoard/Features/Columns/GetColumnById/GetColumnByIdEndpoint.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/Modules/ProjectBoard/Features/Columns/GetColumnById/GetColumnByIdHandler.cs" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/Modules/ProjectBoard/Features/Columns/GetColumnById/GetColumnByIdHandler.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/Modules/ProjectBoard/Features/Columns/GetColumnById/GetColumnByIdRequest.cs" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/Modules/ProjectBoard/Features/Columns/GetColumnById/GetColumnByIdRequest.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/Modules/ProjectBoard/Features/Columns/GetColumnById/GetColumnByIdResponse.cs" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/Modules/ProjectBoard/Features/Columns/GetColumnById/GetColumnByIdResponse.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/Modules/ProjectBoard/Features/Columns/GetColumnById/GetColumnByIdServices.cs" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/Modules/ProjectBoard/Features/Columns/GetColumnById/GetColumnByIdServices.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/Modules/ProjectBoard/Features/Columns/ListColumns/ListColumnsEndpoint.cs" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/Modules/ProjectBoard/Features/Columns/ListColumns/ListColumnsEndpoint.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/Modules/ProjectBoard/Features/Columns/ListColumns/ListColumnsHandler.cs" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/Modules/ProjectBoard/Features/Columns/ListColumns/ListColumnsHandler.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/Modules/ProjectBoard/Features/Columns/ListColumns/ListColumnsQuery.cs" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/Modules/ProjectBoard/Features/Columns/ListColumns/ListColumnsQuery.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/Modules/ProjectBoard/Features/Columns/ListColumns/ListColumnsRequest.cs" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/Modules/ProjectBoard/Features/Columns/ListColumns/ListColumnsRequest.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/Modules/ProjectBoard/Features/Columns/ListColumns/ListColumnsResponse.cs" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/Modules/ProjectBoard/Features/Columns/ListColumns/ListColumnsResponse.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/Modules/ProjectBoard/Features/Columns/MoveColumn/MoveColumnEndpoint.cs" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/Modules/ProjectBoard/Features/Columns/MoveColumn/MoveColumnEndpoint.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/Modules/ProjectBoard/Features/Columns/UpdateColumn/UpdateColumnEndpoint.cs" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/Modules/ProjectBoard/Features/Columns/UpdateColumn/UpdateColumnEndpoint.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/Modules/ProjectBoard/ProjectBoardDbContext.cs" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/Modules/ProjectBoard/ProjectBoardDbContext.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/Modules/ProjectBoard/ProjectBoardModule.cs" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/Modules/ProjectBoard/ProjectBoardModule.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/MyManager.csproj" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/MyManager.csproj" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/Polyfills/ClosedAttribute.cs" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/Polyfills/ClosedAttribute.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/Routing/Attributes/MapRouteAttributes.cs" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/Routing/Attributes/MapRouteAttributes.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/client/.oxlintrc.json" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/client/.oxlintrc.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/client/index.html" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/client/index.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/client/lib/query-keys.ts" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/client/lib/query-keys.ts" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/MyManager/client/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/client/package.json" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/MyManager/client/pnpm-lock.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/client/pnpm-lock.yaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/client/src/App.css" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/client/src/App.css" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/client/src/App.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/client/src/App.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/client/src/api/Api.ts" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/client/src/common/either.ts" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/client/src/common/either.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/client/src/common/functions.ts" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/client/src/common/functions.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/client/src/common/http_result.ts" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/client/src/common/http_result.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/client/src/common/ior.ts" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/client/src/common/ior.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/client/src/common/option.ts" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/client/src/common/option.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/client/src/common/result.ts" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/client/src/common/result.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/client/src/common/unknown_error.ts" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/client/src/common/unknown_error.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/client/src/components/alert.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/client/src/components/alert.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/client/src/components/button.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/client/src/components/button.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/client/src/components/card.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/client/src/components/card.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/client/src/components/dialog.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/client/src/components/dialog.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/client/src/components/dropdown.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/client/src/components/dropdown.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/client/src/components/form.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/client/src/components/form.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/client/src/css/button.css" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/client/src/css/button.css" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/client/src/css/card.css" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/client/src/css/card.css" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/client/src/css/colors.css" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/client/src/css/colors.css" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/client/src/css/components/badge/GtBadge.ts" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/client/src/css/components/badge/GtBadge.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/client/src/css/components/button/GtButton.ts" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/client/src/css/components/button/GtButton.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/client/src/css/components/button/GtButtonGroup.ts" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/client/src/css/components/button/GtButtonGroup.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/client/src/css/components/card/GtCard.ts" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/client/src/css/components/card/GtCard.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/client/src/css/components/card/GtCardActions.ts" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/client/src/css/components/card/GtCardActions.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/client/src/css/components/card/GtCardContent.ts" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/client/src/css/components/card/GtCardContent.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/client/src/css/components/card/GtCardHeader.ts" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/client/src/css/components/card/GtCardHeader.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/client/src/css/components/dropdown/GtDropdown.ts" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/client/src/css/components/dropdown/GtDropdown.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/client/src/css/components/dropdown/GtDropdownDivider.ts" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/client/src/css/components/dropdown/GtDropdownDivider.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/client/src/css/components/dropdown/GtDropdownHeader.ts" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/client/src/css/components/dropdown/GtDropdownHeader.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/client/src/css/components/dropdown/GtDropdownItem.ts" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/client/src/css/components/dropdown/GtDropdownItem.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/client/src/css/components/dropdown/GtDropdownMenu.ts" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/client/src/css/components/dropdown/GtDropdownMenu.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/client/src/css/components/icon/GtIcon.ts" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/client/src/css/components/icon/GtIcon.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/client/src/css/components/icon/Icons.ts" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/client/src/css/components/icon/Icons.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/client/src/css/components/input/GtInput.ts" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/client/src/css/components/input/GtInput.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/client/src/css/components/input/GtNumberInput.ts" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/client/src/css/components/input/GtNumberInput.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/client/src/css/components/input/GtPasswordInput.ts" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/client/src/css/components/input/GtPasswordInput.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/client/src/css/dropdown.css" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/client/src/css/dropdown.css" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/client/src/css/form.css" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/client/src/css/form.css" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/client/src/css/main.css" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/client/src/css/main.css" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/client/src/css/theme.css" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/client/src/css/theme.css" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/client/src/css/wrapper.css" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/client/src/css/wrapper.css" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/client/src/hooks/useClickOutside.ts" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/client/src/hooks/useClickOutside.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/client/src/index.css" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/client/src/index.css" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/client/src/main.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/client/src/main.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/client/src/mutations/project-board/boards/boardMutations.ts" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/client/src/queries/project-board/boards/boardQueries.ts" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/client/src/routeTree.gen.ts" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/client/src/routeTree.gen.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/client/src/routes/__root.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/client/src/routes/__root.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/client/src/routes/about.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/client/src/routes/about.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/client/src/routes/example.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/client/src/routes/example.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/client/src/routes/index.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/client/src/routes/index.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/MyManager/client/src/modules/project_board/components/ColumnCard.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/client/src/modules/project_board/components/ColumnCard.tsx" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/MyManager/client/src/routes/project-board/boards.$boardId.$slug.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/client/src/routes/project-board/boards.$boardId.$slug.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/client/src/routes/project-board/boards.index.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/client/src/routes/project-board/boards.index.tsx" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/MyManager/client/src/routes/project-board/boards.new.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/client/src/routes/project-board/boards.new.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/client/tsconfig.app.json" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/client/tsconfig.app.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/client/tsconfig.node.json" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/client/tsconfig.node.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MyManager/client/vite.config.ts" beforeDir="false" afterPath="$PROJECT_DIR$/MyManager/client/vite.config.ts" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -253,6 +72,9 @@
     <setting file="file://$PROJECT_DIR$/MyManager/bin/Debug/net11.0/appsettings.json" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/MyManager/client/package-lock.json" root0="SKIP_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/MyManager/obj/project.assets.json" root0="FORCE_HIGHLIGHTING" />
+    <setting file="mock:///home/gthao/projects/my-manager/MyManager/Modules/ProjectBoard/Features/Boards/GetBoardById/GetBoardByIdQuery.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///home/gthao/projects/my-manager/MyManager/Modules/ProjectBoard/Features/Boards/UpdateBoard/UpdateBoardServices.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///home/gthao/projects/my-manager/MyManager/Modules/ProjectBoard/Features/Cards/MoveCardEndpoint.cs" root0="SKIP_HIGHLIGHTING" />
   </component>
   <component name="McpProjectServerCommands">
     <commands />
@@ -261,62 +83,65 @@
   <component name="MetaFilesCheckinStateConfiguration" checkMetaFiles="true" />
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0" />
-      <entry key="MS500" value="1.0" />
-      <entry key="S2" value="1.0" />
-      <entry key="S5" value="1.0" />
-      <entry key="S10" value="1.0" />
-      <entry key="S30" value="1.0" />
-      <entry key="S60" value="1.0" />
-      <entry key="M2" value="1.0" />
-      <entry key="M5" value="1.000000000003344" />
-      <entry key="M10" value="1.0000199157517875" />
-      <entry key="M15" value="1.0038717613897832" />
-      <entry key="M30" value="1.8110281865965534" />
-      <entry key="H1" value="13.891975733523875" />
-      <entry key="H2" value="60.32216648295203" />
-      <entry key="H4" value="191.93740517122893" />
-      <entry key="D1" value="2425.150218863759" />
-      <entry key="W1" value="9963.869008311867" />
+      <entry key="MS100" value="1.0000000000070282" />
+      <entry key="MS500" value="1.005879870107085" />
+      <entry key="S2" value="1.2772317985028645" />
+      <entry key="S5" value="1.6383094068357071" />
+      <entry key="S10" value="1.9734766801580317" />
+      <entry key="S30" value="2.5027247766139595" />
+      <entry key="S60" value="2.722801700534803" />
+      <entry key="M2" value="2.8532979933631983" />
+      <entry key="M5" value="2.9392359410268494" />
+      <entry key="M10" value="2.969258507115486" />
+      <entry key="M15" value="2.9794248564773644" />
+      <entry key="M30" value="2.989674406182521" />
+      <entry key="H1" value="3.007626220720758" />
+      <entry key="H2" value="3.9409145666501297" />
+      <entry key="H4" value="15.628270004093062" />
+      <entry key="D1" value="1361.1985585234556" />
+      <entry key="W1" value="9199.53861089237" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="0.0" />
-      <entry key="MS500" value="0.0" />
-      <entry key="S2" value="0.0" />
-      <entry key="S5" value="0.0" />
-      <entry key="S10" value="0.0" />
-      <entry key="S30" value="9.051899030590808E-134" />
-      <entry key="S60" value="3.163209637688681E-67" />
-      <entry key="M2" value="6.754749973234973E-34" />
-      <entry key="M5" value="8.428893353024267E-14" />
-      <entry key="M10" value="5.241973131088582E-7" />
-      <entry key="M15" value="1.0450610469159245E-4" />
-      <entry key="M30" value="0.024131015368212837" />
-      <entry key="H1" value="0.4976461952794356" />
-      <entry key="H2" value="3.3393766044055573" />
-      <entry key="H4" value="20.21653876865828" />
-      <entry key="D1" value="438.8076130659444" />
-      <entry key="W1" value="1467.0729978968495" />
+      <entry key="MS100" value="6.676918162065238E-67" />
+      <entry key="MS500" value="5.819895821039382E-14" />
+      <entry key="S2" value="4.911665730159248E-4" />
+      <entry key="S5" value="0.04747790215160673" />
+      <entry key="S10" value="0.2178942453384364" />
+      <entry key="S30" value="0.6017488285808218" />
+      <entry key="S60" value="0.7757247118539035" />
+      <entry key="M2" value="0.8807523555766987" />
+      <entry key="M5" value="0.9504768101291502" />
+      <entry key="M10" value="0.9749240022325588" />
+      <entry key="M15" value="0.9832120106119098" />
+      <entry key="M30" value="0.9915706425979792" />
+      <entry key="H1" value="0.9965905299838088" />
+      <entry key="H2" value="1.0568741045393721" />
+      <entry key="H4" value="1.9623966475252832" />
+      <entry key="D1" value="239.52127729772795" />
+      <entry key="W1" value="1347.2469865585483" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="4.8828124999999995E-4" />
-      <entry key="MS500" value="0.21763764082403103" />
-      <entry key="S2" value="0.6830201283771977" />
-      <entry key="S5" value="0.8585654364377537" />
-      <entry key="S10" value="0.9265880618903709" />
-      <entry key="S30" value="0.9749048557222403" />
-      <entry key="S60" value="0.9873727035533443" />
-      <entry key="M2" value="0.9936662938599378" />
-      <entry key="M5" value="0.9974616873188827" />
-      <entry key="M10" value="0.9987504515287742" />
-      <entry key="M15" value="1.0031263283069833" />
-      <entry key="M30" value="1.8344338366635184" />
-      <entry key="H1" value="14.3871301133377" />
-      <entry key="H2" value="63.656428643684215" />
-      <entry key="H4" value="212.14641613036815" />
-      <entry key="D1" value="2863.9423896995404" />
-      <entry key="W1" value="11430.934070455012" />
+      <entry key="MS100" value="0.5703818579343224" />
+      <entry key="MS500" value="0.8963480749634327" />
+      <entry key="S2" value="1.1979564909718292" />
+      <entry key="S5" value="1.6193782767827234" />
+      <entry key="S10" value="2.136194176525508" />
+      <entry key="S30" value="3.0728178671668642" />
+      <entry key="S60" value="3.4798367595413042" />
+      <entry key="M2" value="3.7238503951573976" />
+      <entry key="M5" value="3.885406720348013" />
+      <entry key="M10" value="3.9419899458562404" />
+      <entry key="M15" value="3.961166225635669" />
+      <entry key="M30" value="3.980505223848612" />
+      <entry key="H1" value="4.003842209797377" />
+      <entry key="H2" value="4.9974783292327665" />
+      <entry key="H4" value="17.589883700961884" />
+      <entry key="D1" value="1600.7110213643837" />
+      <entry key="W1" value="10546.778235718744" />
     </decayedShown>
+  </component>
+  <component name="ProblemsViewState">
+    <option name="selectedTabId" value="SWEA" />
   </component>
   <component name="ProjectColorInfo">{
   &quot;customColor&quot;: &quot;&quot;,
@@ -327,37 +152,38 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    ".NET Launch Settings Profile.MyManager: http.executor": "Run",
-    "ModuleVcsDetector.initialDetectionPerformed": "true",
-    "RunOnceActivity.MCP Project settings loaded": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.cidr.known.project.marker": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "RunOnceActivity.readMode.enableVisualFormatting": "true",
-    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
-    "SearchEverywhere.PersistedScope.FileSearchEverywhereContributor": "Solution",
-    "cidr.known.project.marker": "true",
-    "codeWithMe.voiceChat.enabledByDefault": "false",
-    "git-widget-placeholder": "master",
-    "ignore.virus.scanning.warn.message": "true",
-    "list.type.of.created.stylesheet": "CSS",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.jshint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.jshint": "",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "rider.code.cleanup.on.save": "true",
-    "rider.code.cleanup.on.save.profile": "Built-in: Reformat & Apply Syntax Style",
-    "rider.solution.caches.last.open.build": "RD-263.9005.99",
-    "rider.solution.caches.last.open.time": "1797889925320",
-    "settings.editor.selected.configurable": "HotReloadSettingsPage",
-    "ts.external.directory.path": "/home/gthao/projects/my-manager/MyManager/client/node_modules/typescript/lib"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;.NET Launch Settings Profile.MyManager: http.executor&quot;: &quot;Run&quot;,
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.MCP Project settings loaded&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.cidr.known.project.marker&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.readMode.enableVisualFormatting&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;SearchEverywhere.PersistedScope.FileSearchEverywhereContributor&quot;: &quot;Solution&quot;,
+    &quot;cidr.known.project.marker&quot;: &quot;true&quot;,
+    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;master&quot;,
+    &quot;git.auto.fetch.suggestion.counter&quot;: &quot;1&quot;,
+    &quot;ignore.virus.scanning.warn.message&quot;: &quot;true&quot;,
+    &quot;list.type.of.created.stylesheet&quot;: &quot;CSS&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.jshint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.jshint&quot;: &quot;&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;rider.code.cleanup.on.save&quot;: &quot;true&quot;,
+    &quot;rider.code.cleanup.on.save.profile&quot;: &quot;Built-in: Reformat &amp; Apply Syntax Style&quot;,
+    &quot;rider.solution.caches.last.open.build&quot;: &quot;RD-263.9005.99&quot;,
+    &quot;rider.solution.caches.last.open.time&quot;: &quot;1798563013109&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;HotReloadSettingsPage&quot;,
+    &quot;ts.external.directory.path&quot;: &quot;/home/gthao/projects/my-manager/MyManager/client/node_modules/typescript/lib&quot;
   }
-}]]></component>
+}</component>
   <component name="RunManager" selected=".NET Launch Settings Profile.MyManager: http">
     <configuration name="MyManager: http" type="LaunchSettings" factoryName=".NET Launch Settings Profile">
       <option name="LAUNCH_PROFILE_PROJECT_FILE_PATH" value="$PROJECT_DIR$/MyManager/MyManager.csproj" />
@@ -428,7 +254,8 @@
   <component name="VcsManagerConfiguration">
     <option name="CLEAR_INITIAL_COMMIT_MESSAGE" value="true" />
     <MESSAGE value="Implement more features for project board, add another request handler interface to reduce boilerplate, add attribute for registering db context," />
-    <option name="LAST_COMMIT_MESSAGE" value="Implement more features for project board, add another request handler interface to reduce boilerplate, add attribute for registering db context," />
+    <MESSAGE value="reformat code, move mutations and queries into their own directories." />
+    <option name="LAST_COMMIT_MESSAGE" value="reformat code, move mutations and queries into their own directories." />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
